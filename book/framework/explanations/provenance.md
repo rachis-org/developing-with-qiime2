@@ -24,7 +24,7 @@ Retrospective provenance, on the other hand, is captured when the result is gene
 ```{note}
 *When and if* `Results` are saved as `.qza` or `.qzv` ZIP archives is dependent on the interface that is being used to run QIIME 2.
 For example, results are saved automatically by rachis-cli (QIIME 2's command line interface) every time a user runs a command.
-Results must be saved manually by users of the [Python 3 API](https://docs.qiime2.org/2021.4/interfaces/artifact-api/), if they want a `.qza` or `.qzv` ZIP archives (but importantly, provenance will be complete even if some intermediate results are not saved).
+Results must be saved manually by users of the {term}`Python 3 API`, if they want a `.qza` or `.qzv` ZIP archives (but importantly, provenance will be complete even if some intermediate results are not saved).
 This allows API users to reduce I/O, and keeps things simpler for CLI users.
 ```
 
