@@ -19,8 +19,8 @@ sphinx:
   config:
     html_theme_options:
       logo:
-        image_light: _static/dwq2-light.png
-        image_dark: _static/dwq2-dark.png
+        image_light: _static/rachis-logo-lightmode.png
+        image_dark: _static/rachis-logo-darkmode.png
       show_navbar_depth: 2
 
     # Don't include the prompt (or outputs) in the copied text
