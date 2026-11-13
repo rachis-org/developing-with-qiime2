@@ -1,6 +1,6 @@
 (Citations-api-docs)=
 # Citations
-QIIME 2 can automatically track citations as a user performs an analysis.
+`rachis` can automatically track citations as a user performs an analysis.
 This is done via <project:#CitationRecord> and lists of them
 (<inv:python:py:class:#list> and <project:#Citations>).
 

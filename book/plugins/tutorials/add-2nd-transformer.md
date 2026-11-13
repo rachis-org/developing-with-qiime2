@@ -2,7 +2,7 @@
 # Add a second transformer
 
 A couple of sections back (in [](plugin-tutorial-add-artifact-class)), I noted that adding transformers was an obscure step for a lot of new plugin developers.
-Let's circle back to that now with the goal of developing a better understanding of the role of transformers in QIIME 2, and also to simplify the code for generating usage examples that we just wrote.
+Let's circle back to that now with the goal of developing a better understanding of the role of transformers in `rachis`, and also to simplify the code for generating usage examples that we just wrote.
 
 Take a minute to review the helper function we defined in our `_examples.py` file, and try to describe in a sentence or two what that code is doing.
 Here it is again, for reference:
@@ -16,10 +16,10 @@ def _create_seq_artifact(seq: skbio.DNA):
 
 ```{dropdown} Here's my description of what this is doing, but come up with your own before looking at this.
 
-This code is transforming (or converting) an `skbio.DNA` object into a `q2_dwq2.SingleRecordDNAFASTAFormat` object, and then importing that format into a QIIME 2 artifact.
+This code is transforming (or converting) an `skbio.DNA` object into a `q2_dwq2.SingleRecordDNAFASTAFormat` object, and then importing that format into a `rachis` artifact.
 ```
 
-Transformers in QIIME 2 are designed to handle converstions between objects behind the scenes, so that users don't ever have to think about this, and developers can think about it as infrequently as possible.
+Transformers in `rachis` are designed to handle converstions between objects behind the scenes, so that users don't ever have to think about this, and developers can think about it as infrequently as possible.
 In this section, we'll do a small refactor of the code we wrote in the previous section.
 
 ```{admonition} tl;dr
@@ -32,7 +32,7 @@ The code that I wrote for this section can be found here: {{ dwq2_add_2nd_transf
 The first transformer that we wrote transforms our `q2_dwq2.SingleRecordDNAFASTAFormat` object to an `skbio.DNA` object, so that we can view artifacts of class `SingleDNASequence` as `skbio.DNA` objects when we work with them.
 As a developer, `skbio.DNA` objects are easier to create and use than `q2_dwq2.SingleRecordDNAFASTAFormat` objects, because they have convenient APIs.
 Once we have a helper function for creating `q2_dwq2.SingleRecordDNAFASTAFormat` objects from `skbio.DNA` objects, like the `_create_seq_artifact` function we wrote, `q2_dwq2.SingleRecordDNAFASTAFormat` objects are also trivial to create, but it still tends to be more convenient to create and use those via an `skbio.DNA` object since we then don't have to directly deal with reading and writing files.
-QIIME 2 enables us to define and register functions that convert between object types as transformers, making them universally accessible in deployments where the plugin that defines and registers them is installed.
+`rachis` enables us to define and register functions that convert between object types as transformers, making them universally accessible in deployments where the plugin that defines and registers them is installed.
 
 We can adapt the code from our `_create_seq_artifact` function into a new transformer in our `_transformers.py` file as follows:
 
@@ -63,7 +63,7 @@ def seq2_factory():
 ```
 
 With this code, we're still importing to a `SingleDNASequence` artifact class, but this time we're doing it directly from an `skbio.DNA` view type.
-Under the hood, QIIME 2 checks to see if any transfomers are registered that transform a `skbio.DNA` to a `skbio.SingleRecordDNAFASTADirectoryFormat` (the format we [associated with our artifact class](register-artifact-class)).
+Under the hood, `rachis` checks to see if any transfomers are registered that transform a `skbio.DNA` to a `skbio.SingleRecordDNAFASTADirectoryFormat` (the format we [associated with our artifact class](register-artifact-class)).
 It finds a transformer from `skbio.DNA` to `skbio.SingleRecordDNAFASTAFormat`, and a transformer from `skbio.SingleRecordDNAFASTAFormat` to `skbio.SingleRecordDNAFASTADirectoryFormat`, so it applies that chain of transformers to import into the `SingleDNASequence` artifact class with the `skbio.DNA` object that we provided.
 Cool! 😎
 

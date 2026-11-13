@@ -1,9 +1,9 @@
 # Add a first (real) Method
 
-At the most basic level, a QIIME 2 {term}`Action` is simply an annotation of a Python function that describes in detail the inputs and outputs to that function.
+At the most basic level, a `rachis` {term}`Action` is simply an annotation of a Python function that describes in detail the inputs and outputs to that function.
 Here we'll create a powerful action that illustrates this idea.
 
-The type of action that we'll create is a {term}`method`, meaning that it will take zero or more QIIME 2 {term}`artifacts <Artifact>` as input, and it will generate one or more QIIME 2 artifacts as output.
+The type of action that we'll create is a {term}`method`, meaning that it will take zero or more `rachis` {term}`artifacts <Artifact>` as input, and it will generate one or more `rachis` artifacts as output.
 
 (add-nw-align-method-commit)=
 ```{admonition} tl;dr
@@ -45,7 +45,7 @@ That may seem counter-intuitive if you've never done it before, but it's a power
 ````
 
 Technically we don't need to write a wrapper function of `skbio.alignment.global_pairwise_align_nucleotide`, but rather we could register that function directly.
-But for our first pass at this action there are a couple of things we're going to need to do to get data from QIIME 2 into `skbio.alignment.global_pairwise_align_nucleotide`.
+But for our first pass at this action there are a couple of things we're going to need to do to get data from `rachis` into `skbio.alignment.global_pairwise_align_nucleotide`.
 Let's add this wrapper to our `q2-dwq2/q2_dwq2/_methods.py`.
 (Remember that my package name is `q2-dwq2`, and my module name is `q2_dwq2`.
 If yours are different, you'll need to adjust that relative file path accordingly.)
@@ -88,17 +88,17 @@ def nw_align(seq1: DNAIterator,
 
 Here I defined a new function, `nw_align` (for *Needleman-Wunsch Alignment*).
 At its core, what this function is doing is passing some inputs through to `skbio.alignment.global_pairwise_align_nucleotide`.
-The aspects of this that might make this look different from what you typically see in a Python function definition are the [type hints](https://docs.python.org/3/library/typing.html), which are not used by Python directly, but are intended to be used by other tools (like QIIME 2).
+The aspects of this that might make this look different from what you typically see in a Python function definition are the [type hints](https://docs.python.org/3/library/typing.html), which are not used by Python directly, but are intended to be used by other tools (like `rachis`).
 
-The type hints define the [data type](types-of-types) associated with each input and output from our function, and are one of the ways that we annotate a function so that QIIME 2 knows how to interact with it.
+The type hints define the [data type](types-of-types) associated with each input and output from our function, and are one of the ways that we annotate a function so that `rachis` knows how to interact with it.
 Some of these are built-in types (in this case, we are providing four `float` values).
-The others, `DNAIterator` and `TabularMSA`, are defined in the q2-types QIIME 2 plugin and in scikit-bio, respectively.
+The others, `DNAIterator` and `TabularMSA`, are defined in the q2-types `rachis` plugin and in scikit-bio, respectively.
 A `DNAIterator` is a Python object that enables iteration over a collection of zero or more `skbio.DNA` objects (which represent DNA sequences), and a `TabularMSA` object represents a **m**ultiple **s**equence **a**lignment.
 A little bit later we'll come back to how you decide what type hints to provide here.
 
 (suboptimal-initial-types)=
-The first couple of lines in this function are a little bit odd, and stem from the fact that (as of this writing) there isn't an existing QIIME 2 {term}`artifact class` for individual DNA sequences, but rather only for collections of DNA sequences.
-We are therefore going to work-around this right now, and in a subsequent lesson we'll define our own QIIME 2 artifact class to represent a single DNA sequence.
+The first couple of lines in this function are a little bit odd, and stem from the fact that (as of this writing) there isn't an existing `rachis` {term}`artifact class` for individual DNA sequences, but rather only for collections of DNA sequences.
+We are therefore going to work-around this right now, and in a subsequent lesson we'll define our own `rachis` artifact class to represent a single DNA sequence.
 We need two sequences as input to pairwise sequence alignment (by definition), and we'll take those as inputs through the `seq1` and `seq2` parameters.
 These will come in as `DNAIterator` objects, and our work-around is that we read the first sequence from each of these two input sequence collections by getting the `next()` item from each collection, one time each, and reassigning them to the variables `seq1` and `seq2`.
 
@@ -112,7 +112,7 @@ So for the most part, this works like a normal Python function.
 The unusual aspects are the type hints, and our workaround for getting the first sequence out of each of our input `DNAIterators`.
 
 ```{note}
-Note that in defining this wrapper function, we haven't yet touched the concept of QIIME 2 {term}`Artifacts <Artifact>`.
+Note that in defining this wrapper function, we haven't yet touched the concept of `rachis` {term}`Artifacts <Artifact>`.
 The underlying functions that we register as methods or visualizers don't know anything about Artifacts.
 You can also use this function just as you would any other Python function - as mentioned above, Python itself ignores the type hints, so you could just consider these detailed documentation of the input and output types of your function.
 ```
@@ -205,15 +205,15 @@ Here's what each is:
    We defined ours above as `nw_align`.
    If you add the import statement `from q2_dwq2._methods import nw_align` to the top of this file, you can provide `nw_align`.
  - `inputs`: This is a Python `dict` mapping the variable names of the {term}`inputs <Input>` to the plugin action to the artifact classes of the inputs.
-   As mentioned above, QIIME 2 doesn't define an artifact class for a single DNA sequence, so we're going to use the type that is commonly used for defining collections of DNA sequences, and we'll just end up working with the first sequence in each input.
+   As mentioned above, `rachis` doesn't define an artifact class for a single DNA sequence, so we're going to use the type that is commonly used for defining collections of DNA sequences, and we'll just end up working with the first sequence in each input.
    The type we use here is `FeatureData[Sequence]`.
    [A little bit later](plugin-tutorial-add-artifact-class) we'll come back to how you identify the artifact classes that should be assigned to your input, and how to define your own artifact class if there isn't already a relevant one.
-   {term}`Inputs <Input>` to QIIME 2 actions are data in the form of {term}`Artifacts <Artifact>`, and these are different than {term}`Parameters <Parameter>`.
+   {term}`Inputs <Input>` to `rachis` actions are data in the form of {term}`Artifacts <Artifact>`, and these are different than {term}`Parameters <Parameter>`.
    It is at this stage, when registering a function as an action, that this distinction is made.
    The artifact classes we're using here need to be imported from q2-types.
    To do this, add the line `from q2_types.feature_data import FeatureData, Sequence` to the top of the file.
 - `parameters`: This is a Python `dict` mapping the names of parameters to their {term}`Primitive Type`.
-  This information is used to validate input provided by users of your plugin, but more importantly to allow QIIME 2 interfaces to determine how this information should be collected from a user.
+  This information is used to validate input provided by users of your plugin, but more importantly to allow `rachis` interfaces to determine how this information should be collected from a user.
   For example, in a graphical interface the value of a `Boolean` parameter could be collected from a user using a checkbox, while a `Float` parameter could be collected using a text field that only accepts numbers.
   Our four parameters are all `Floats`, and each has a `Range` that values must fall in.
   Import these primitive types for use here by adding the line `from qiime2.plugin import Float, Range` to the top of the file.
@@ -383,7 +383,7 @@ Take a minute to review both the command line and Python help text, and relate i
 
 Your code is *not ready for use* until you write unit tests, to ensure that it's doing what you expect.
 We'll write unit tests for `nw_align` in `q2_dwq2/tests/test_methods.py`.
-QIIME 2 provides a class, `TestPluginBase`, that facilitates unit testing plugins.
+`rachis` provides a class, `TestPluginBase`, that facilitates unit testing plugins.
 
 ```{warning}
 *Developing with `rachis`* assumes that you have some background in software engineering.
@@ -396,7 +396,7 @@ Topic 41 discusses software testing, but the whole book is worth reading if you'
 
 #### What to test and what not to test
 
-When testing a QIIME 2 plugin, your goal is to confirm that the functionality that you developed works as expected.
+When testing a `rachis` plugin, your goal is to confirm that the functionality that you developed works as expected.
 You can't test that *every* possible input produces its expected output, so instead you need to think about what tests will convince you that it's working across the range of inputs that would be expected.
 It's also a good idea to test that invalid input results in a failure, and ideally also provides an informative error message.
 
@@ -404,7 +404,7 @@ If you're simply wrapping a function, like we are here, you don't need to test t
 (If that's not the case, you should reconsider whether this function is the one that you want to use!)
 
 You also don't need to test things such as whether your method works through rachis-cli, the Python 3 API, and Galaxy.
-That is functionality that you get for free when developing QIIME 2 plugins: the developers of `rachis` and the other related tools have already tested this, and this should work as long as you're not adopting any [plugin development antipatterns](plugin-antipatterns).
+That is functionality that you get for free when developing `rachis` plugins: the developers of `rachis` and the other related tools have already tested this, and this should work as long as you're not adopting any [plugin development antipatterns](plugin-antipatterns).
 
 #### A first test of our plugin action
 
@@ -448,7 +448,7 @@ class NWAlignTests(TestPluginBase):
 ```
 
 First, we import some functions and classes that we'll use in our tests.
-Then, we define a class, `NWAlignTests`, that inherits from `TestPluginBase`, a class used to facilitate testing of QIIME 2 plugins.
+Then, we define a class, `NWAlignTests`, that inherits from `TestPluginBase`, a class used to facilitate testing of `rachis` plugins.
 `TestPluginBase` has you define a class variable, `package`, defining the submodule that we're working in - we'll come back to how this is used shortly.
 Finally, we're ready to start defining unit tests.
 
@@ -466,11 +466,11 @@ In this case, that's a pairwise alignment of `sequence1` and `sequence2` with a 
 
 Finally, we compare our `observed` output to our `expected` output.
 
-An important thing to note here is that I didn't need to load any data from file or use any QIIME 2 artifacts when testing my method.
+An important thing to note here is that I didn't need to load any data from file or use any `rachis` artifacts when testing my method.
 Because my method is just a Python function that I registered with my `Plugin`, I can provide input objects as I would to any other Python function.
-It is possible to store QIIME 2 Artifacts in the repository and load them for use in the tests, but that gets a little clunky so it's best avoided when possible.
+It is possible to store `rachis` Artifacts in the repository and load them for use in the tests, but that gets a little clunky so it's best avoided when possible.
 For example, you'll often want to test multiple minor variations on the input to test edge cases (i.e., boundary conditions).
-That's much easier to do if you're working with Python objects as input, rather than if you need to create a whole bunch of different QIIME 2 artifacts and store them in the repository.
+That's much easier to do if you're working with Python objects as input, rather than if you need to create a whole bunch of different `rachis` artifacts and store them in the repository.
 Storing artifacts in the repository to use as inputs in unit tests can also increase the repository size, and it's not straight-forward to compare how inputs have changed across different revisions of the code.
 
 We can now run the test using `make test` on the command line from your `q2-dwq2` directory.
@@ -518,7 +518,7 @@ The following unit test illustrates how this can be achieved.
 ```
 
 In this example, data is loaded from a file path that is relative to the `TestPluginBase.package` variable that we set above.
-In this case, the data needs to be transformed from a fasta file, which QIIME 2 represents as an instance of `q2-type`'s `DNAFASTAFormat` object to a `DNAIterator`, so it can be provided as input to `nw_align`.
+In this case, the data needs to be transformed from a fasta file, which `rachis` represents as an instance of `q2-type`'s `DNAFASTAFormat` object to a `DNAIterator`, so it can be provided as input to `nw_align`.
 Here we use the `qiime2.plugin.util.transform` method to perform the transformation.
 After loading the files and transforming them, the test looks identical to the previous test case that we defined, except that the `expected` output is different, because the sequences we loaded differ from those used in the `test_simple1` method.
 
@@ -691,7 +691,7 @@ If your tests pass, and you can see the action on the command line, you should b
 ## Trying the new action
 
 To run the new action, you'll need two input files, each containing a DNA sequence to align.
-At this stage, your inputs need to be QIIME 2 artifacts.
+At this stage, your inputs need to be `rachis` artifacts.
 You should be able to do this with any `FeatureData[Sequence]` artifacts you have access to.
 If you don't have any, you can use the ones that we used in `test_simple2` by importing.
 
@@ -711,7 +711,7 @@ qiime dwq2 nw-align --i-seq1 seq-1.qza --i-seq2 seq-2.qza --o-aligned-sequences 
 
 This should create a new output, `aligned-seqs.qza`.
 Since this is a method, it's generating a new artifact as an output.
-As always, artifacts aren't intended for human consumption, but rather to be used as input to other QIIME 2 actions or exported for use with other (non-QIIME 2) tools.
+As always, artifacts aren't intended for human consumption, but rather to be used as input to other `rachis` actions or exported for use with other (non-`rachis`) tools.
 If you want to take a peek at what's in there, you can export it:
 
 ```bash
@@ -729,9 +729,9 @@ ACCGGTGGAACCGG-TAACACCCAC
 ACCGGT--AACCGGTTAACACCCAC
 ```
 
-So there you have it - a first (real) action in our QIIME 2 plugin. ✅
+So there you have it - a first (real) action in our `rachis` plugin. ✅
 
-As a next step, let's make this a little more user-friendly by [adding a {term}`Visualizer`](add-alignment-visualizer) that will let us look at the outcome of our pairwise alignment directly, without having to export it from QIIME 2.
+As a next step, let's make this a little more user-friendly by [adding a {term}`Visualizer`](add-alignment-visualizer) that will let us look at the outcome of our pairwise alignment directly, without having to export it from `rachis`.
 
 ## An optional exercise
 

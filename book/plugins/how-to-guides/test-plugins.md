@@ -1,13 +1,13 @@
 (how-to-test-plugins)=
-# How to test QIIME 2 plugins
+# How to test `rachis` plugins
 
 This document is a placeholder at the moment.
 
-Briefly, QIIME 2 provides a test harness to simplify a few of the more repetitive parts of testing.
+Briefly, `rachis` provides a test harness to simplify a few of the more repetitive parts of testing.
 This is the `TestPluginBase` class (`qiime2.plugin.testing.TestPluginBase`).
 
 ## Examples
-Pending full documentation, here are some references where you can see how aspects of QIIME 2 plugins can be tested:
+Pending full documentation, here are some references where you can see how aspects of `rachis` plugins can be tested:
 - [Formats](https://github.com/qiime2/q2-types/blob/master/q2_types/feature_data/tests/test_format.py)
 - [Semantic Types](https://github.com/qiime2/q2-types/blob/master/q2_types/feature_data/tests/test_type.py)
 - [Transformers](https://github.com/qiime2/q2-types/blob/master/q2_types/feature_data/tests/test_transformer.py)

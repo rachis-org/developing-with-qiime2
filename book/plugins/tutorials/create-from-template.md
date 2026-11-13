@@ -1,8 +1,8 @@
 (plugin-from-template)=
 # Create your plugin from a template
 
-The easiest way to create a new QIIME 2 plugin is using our [Copier template](https://copier.readthedocs.io/en/stable/), which can be found at https://github.com/caporaso-lab/plugin-template.
-Here we'll work through building your QIIME 2 plugin from this template.
+The easiest way to create a new `rachis` plugin is using our [Copier template](https://copier.readthedocs.io/en/stable/), which can be found at https://github.com/caporaso-lab/plugin-template.
+Here we'll work through building your `rachis` plugin from this template.
 
 ## Install the tools needed for templating your plugin
 
@@ -24,7 +24,7 @@ copier copy https://github.com/caporaso-lab/plugin-template.git .
 ```
 
 During the plugin templating process, you'll be prompted for information on your new plugin.
-For the questions about the *Target distribution* and whether you're *targeting the stable or latest development QIIME 2 release*, use the default values unless you have a specific reason not to.
+For the questions about the *Target distribution* and whether you're *targeting the stable or latest development `rachis` release*, use the default values unless you have a specific reason not to.
 For all of the other questions, feel free to customize your plugin by providing whatever values you'd like.
 
 The plugin I'm going to create will be called `q2-dwq2` (for *Developing with QIIME 2*).
@@ -42,7 +42,7 @@ For me, that's `q2-dwq2/`.
 In that directory, you'll find a file called `README.md`, which has a section in it containing *Installation instructions*.
 Follow all of the installation instructions, and then follow the instructions in that file for testing and using your new plugin.
 
-After completing all of those steps, you now have a QIIME 2 {term}`deployment` on your computer that includes your new plugin.
+After completing all of those steps, you now have a `rachis` {term}`deployment` on your computer that includes your new plugin.
 When you requested help text on your plugin (e.g., `qiime dwq2 --help`), you should have seen some of the information you provided when creating the plugin.
 
 The template plugin includes a simple (and silly) action called `duplicate-table`, along with associated unit tests.
@@ -74,7 +74,7 @@ Miscellaneous:
   --help                  Show this message and exit.
 ```
 
-If you'd like to try the action out, you can call your `duplicate-table` action on any QIIME 2 `FeatureTable[Frequency]` artifact (e.g., you can download one from the QIIME 2 user documentation with [this link](https://gut-to-soil-tutorial.readthedocs.io/en/latest/data/gut-to-soil/asv-table.qza)).
+If you'd like to try the action out, you can call your `duplicate-table` action on any `rachis` `FeatureTable[Frequency]` artifact (e.g., you can download one from the QIIME 2 user documentation with [this link](https://gut-to-soil-tutorial.readthedocs.io/en/latest/data/gut-to-soil/asv-table.qza)).
 Load your duplicated table with [rachis-view](https://view.rachis.org), and poke through its Provenance to see how data provenance is recorded for your plugin.
 
 ## Initialize a git repository (optional but recommended)
@@ -105,9 +105,9 @@ If you'd like to learn how to share your plugins, see [](share-on-github).
 
 ## Next steps
 
-Congratulations - you've created a working QIIME 2 plugin from a template!
-If you'd like to learn QIIME 2 plugin development, in the next step of the tutorial we'll [](add-nw-align-method).
-If you're already comfortable with QIIME 2 plugin development, you're all set to make this plugin your own.
+Congratulations - you've created a working `rachis` plugin from a template!
+If you'd like to learn `rachis` plugin development, in the next step of the tutorial we'll [](add-nw-align-method).
+If you're already comfortable with `rachis` plugin development, you're all set to make this plugin your own.
 In either case, if you'd like to host your plugin in a GitHub repository, you can refer to [](share-on-github).
 
 ```{tip}

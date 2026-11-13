@@ -39,12 +39,12 @@ The new visualizer, `tabulate_las_results` (where `las` is an abbreviation of *l
 Finally, the new pipeline, `search_and_summarize`, will link `local_alignment_search` and `tabulate_las_results` together, returning both the `LocalAlignmentSearchResults` data artifact and the human-readable visualization.
 
 Since you've already done all of this type of work before for other functionality in your plugin, we won't go through this in detail.
-Use this as an opportunity to read and interpret QIIME 2 plugin code.
+Use this as an opportunity to read and interpret `rachis` plugin code.
 Review the code added in {{ dwq2_add_parallel_pipeline_commit_1_url }} and add it to your plugin.
 
 ## Add parallel computing support to `search_and_summarize`
 
-QIIME 2's formal support for parallel computing makes use of [Parsl](https://parsl-project.org/), and enables developers to create parallel `Pipelines` that can run on compute resources ranging from multi-core laptops to multi-node high performance computer clusters.
+`rachis`'s formal support for parallel computing makes use of [Parsl](https://parsl-project.org/), and enables developers to create parallel `Pipelines` that can run on compute resources ranging from multi-core laptops to multi-node high performance computer clusters.
 Parallel `Pipelines` follow the *split-apply-combine* strategy.
 In the *split* stage, input data is divided into smaller data sets, generally of the same type as the input.
 Then, in the *apply* stage, the intended operation of the `Pipeline` is applied to each of the smaller data sets in parallel.
@@ -60,7 +60,7 @@ This enables the slow step in this workflow - `local_alignment_search` - to be r
 
 Parsl takes care of all of the work of sending each *apply* job out to different processors and monitoring them to see when they're all done.
 Our work on the plugin development side, after we've already defined the *apply* operation (`local_alignment_search`, in this example), is to define the actions that will perform the *split* and *combine* operations.
-These operations will be new QIIME 2 `Methods`.
+These operations will be new `rachis` `Methods`.
 
 (split-apply-combine-flowchart)=
 ````{admonition} *split-apply-combine* flowchart for search and summarize
@@ -128,7 +128,7 @@ end
 
 ### Defining a *split* Method
 
-The *split*, *apply*, and *combine* actions are all QIIME 2 Methods, like any others.
+The *split*, *apply*, and *combine* actions are all `rachis` Methods, like any others.
 Our *split* method will build on a function that takes sequences as input, along with a variable defining the number of sequences that should go in each split, and it will result a dictionary mapping an arbitrary split identifier to a split of sequences.
 This can look like the following:
 
@@ -208,7 +208,7 @@ The resulting object is a single `DataFrame`, which we'll return from this funct
 
 ```{note}
 Something you might notice when looking at this function's signature is that the {term}`view` type for the collection of local alignment search reports (the `reports` variable) is `pd.DataFrame`, not a collection of `DataFrames` as you might expect.
-QIIME 2 doesn't differentiate between single inputs and collections of inputs in the type annotations of functions to be registered as Actions.
+`rachis` doesn't differentiate between single inputs and collections of inputs in the type annotations of functions to be registered as Actions.
 This was also apparent above, when `split_sequences` was annotated as returning a `DNAIterator`, which will always be a Python dictionary where `DNAIterator` objects are the values.
 This is just something to be aware of.
 ```
@@ -268,8 +268,8 @@ las_results, = combine_action(las_results)
 ```
 
 Under the hood is where the magic happens here.
-Because we're iterating over a collection of QIIME 2 Artifacts (the `for` loop above) in a QIIME 2 `Pipeline`, each `las_result` object is a proxy for a real QIIME 2 artifact.
-The jobs to create them are distributed as indicated in the user's [QIIME 2 parallel configuration](https://use.rachis.org/en/latest/references/parallel-configuration.html).
+Because we're iterating over a collection of `rachis` Artifacts (the `for` loop above) in a `rachis` `Pipeline`, each `las_result` object is a proxy for a real `rachis` artifact.
+The jobs to create them are distributed as indicated in the user's [`rachis` parallel configuration](https://use.rachis.org/en/latest/references/parallel-configuration.html).
 The code continues executing as if these were real Artifacts, not proxy Artifacts, until something is needed from them.
 At that point, the code will block (i.e., wait) until the proxy Artifacts become real Artifacts, and then continue processing.
 

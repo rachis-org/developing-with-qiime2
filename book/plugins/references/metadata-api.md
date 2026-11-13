@@ -2,7 +2,7 @@
 # User Metadata API
 
 This documents the `qiime2.Metadata` API.
-This may be used by QIIME 2 plugin developers or users of the QIIME 2 Python 3 API.
+This may be used by `rachis` plugin developers or users of the `rachis` Python 3 API.
 
 ## The `qiime.Metadata` class
 

@@ -1,10 +1,10 @@
 # *Developing with `rachis`*
 
-**Your guide for writing, testing, and distributing QIIME 2 plugins, interfaces, and documentation.**
+**Your guide for writing, testing, and distributing `rachis` plugins, interfaces, and documentation.**
 
 ```{admonition} Setting up your development environment
 :class: tip, dropdown
-If you just want to find instructions for creating your QIIME 2 development environment, see [](setup-dev-environment).
+If you just want to find instructions for creating your `rachis` development environment, see [](setup-dev-environment).
 ```
 
 ```{admonition} Development status of this content
@@ -19,12 +19,12 @@ You'll also find content in [](framework-explanations) and various other chapter
 Please [let us know](https://github.com/rachis-org/developing-with-qiime2/issues) if you find anything that is inaccurate or outdated.
 ```
 
-**D**eveloping **w**ith **Q**IIME **2** (DWQ2) is split into multiple *Parts* covering topics in QIIME 2 development, including [](plugin-intro), [](interface-intro), and [](documentation-intro).
-You do not need to read all of these parts to develop with QIIME 2.
+**D**eveloping **w**ith **Q**IIME **2** (DWQ2) is split into multiple *Parts* covering topics in `rachis` development, including [](plugin-intro), [](interface-intro), and [](documentation-intro).
+You do not need to read all of these parts to develop with `rachis`.
 If you are interested in creating plugins, then the only part you need to concern yourself with is [](plugin-intro).
 Similarly, if you want to build an interface, you only need [](interface-intro).
 Other parts, such as [](framework-intro) and [](ci-intro), are currently targeted primarily for the development team in the [Caporaso Lab](https://cap-lab.bio).
-[](documentation-intro) isn't really written yet, but you will find relevant and up-to-date (as of 2 July 2025) information here if you're interested in writing documentation for developers or users of QIIME 2.
+[](documentation-intro) isn't really written yet, but you will find relevant and up-to-date (as of 2 July 2025) information here if you're interested in writing documentation for developers or users of `rachis`.
 
 
 The content in each part of this book is organized under the {{ diataxis }} framework.
@@ -51,7 +51,7 @@ Each serves a different goal for the reader:
 ```
 
 Chapters are generally broken up into *Sections*.
-For example, the [](plugin-tutorial-intro) chapter works through building a new QIIME 2 plugin from scratch.
+For example, the [](plugin-tutorial-intro) chapter works through building a new `rachis` plugin from scratch.
 It does this in a series of sections that focus on different plugin components.
 
 (acknowledgements)=
@@ -78,7 +78,7 @@ Initial support for the development of QIIME 2 was provided through a [grant](ht
 
 <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/rachis-org/developing-with-qiime2/">Developing with <code>rachis</code> (DWQ2)</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://cap-lab.bio">Greg Caporaso and Evan Bolyen</a> is made available under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-ND 4.0 license<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nd.svg?ref=chooser-v1" alt=""></a>.</p>
 
-The QIIME 2 plugin [cookiecutter template](https://github.com/caporaso-lab/cookiecutter-qiime2-plugin) is made available under the BSD 3-Clause license.
+The `rachis` plugin [cookiecutter template](https://github.com/caporaso-lab/cookiecutter-qiime2-plugin) is made available under the BSD 3-Clause license.
 Unlike DWQ2, derivative works of that template *are* allowed (i.e., you can build real plugins that you intend to distribute for any purpose, including commercial, from the template).
 
 [^old-docs]: The "old developer documentation", which was previously hosted at `https://dev.qiime2.org`, is now deprecated.

@@ -1,19 +1,19 @@
 (setup-dev-environment)=
 # Set up your development environment
 
-This how-to guide describes how to install and set up a QIIME 2 development environment.
-The development environment you create will be suitable for creating new or contributing to existing QIIME 2 plugins or interfaces, or contributing to the development of `rachis`.
+This how-to guide describes how to install and set up a `rachis` development environment.
+The development environment you create will be suitable for creating new or contributing to existing `rachis` plugins or interfaces, or contributing to the development of `rachis`.
 
 ```{warning}
-QIIME 2 support for Windows is restricted to Windows Subsystem for Linux (WSL).
-The QIIME 2 development team doesn't have much experience developing QIIME 2 in the context of Windows.
+`rachis` support for Windows is restricted to Windows Subsystem for Linux (WSL).
+The QIIME 2 development team doesn't have much experience developing `rachis` in the context of Windows.
 If you're comfortable with creating development environments with WSL, we expect that it should work just fine.
 If you expect that you might need help setting up your development environment, we'll be able to provide better assistance if you're developing on a Linux or macOS system.
 ```
 
 ## Install Prerequisites
 
-{{ miniconda_url }} provides the ``conda`` environment and package manager, and is currently the only supported way to install QIIME 2.
+{{ miniconda_url }} provides the ``conda`` environment and package manager, and is currently the only supported way to install `rachis`.
 Follow the instructions for downloading and installing Miniconda.
 
 ```{note}
@@ -28,9 +28,9 @@ After installing and opening a new terminal, make sure you're running the latest
 conda update conda
 ```
 
-## Install the latest development version of the QIIME 2 "Tiny Distribution" and activate its environment
+## Install the latest development version of the `rachis` "Tiny Distribution" and activate its environment
 
-The QIIME 2 "Tiny Distribution" is a minimal set of QIIME 2 functionality for building and using plugins through the QIIME 2 command line, and is intended for use by developers who want a minimal QIIME 2 environment to work in.
+The `rachis` "Tiny Distribution" is a minimal set of `rachis` functionality for building and using plugins through the `rachis` command line, and is intended for use by developers who want a minimal `rachis` environment to work in.
 
 ```{note}
 We recommend starting your development with the "Tiny Distribution", unless you specifically need plugins that are installed in other rachis distributions, such as the QIIME 2 Distribution or MOSHPIT (previously known as the Metagenome Distribution), in which case see [](other-distros).
@@ -38,7 +38,7 @@ We recommend starting your development with the "Tiny Distribution", unless you 
 
 ```{note}
 The commands on this page add the current date to the conda environment names, which can be helpful for managing development environments.
-QIIME 2 keeps track of the versions of all dependencies in data provenance (including specific git commits for packages in the QIIME 2 ecosystem) so that information -- not the conda environment name -- is the definitive source of specific versions that were used to generate a result.
+`rachis` keeps track of the versions of all dependencies in data provenance (including specific git commits for packages in the `rachis` ecosystem) so that information -- not the conda environment name -- is the definitive source of specific versions that were used to generate a result.
 Things change relatively quickly with development environments, so it doesn't hurt to remove old ones and create new ones regularly (e.g., every few weeks).
 ```
 
@@ -133,7 +133,7 @@ make test
 ```
 
 (other-distros)=
-## Installing other QIIME 2 distributions
+## Installing other `rachis` distributions
 
 ### qiime2 (previously known as the *Amplicon distribution*)
 

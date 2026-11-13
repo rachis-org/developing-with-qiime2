@@ -5,21 +5,21 @@ Automating testing of your plugin is a good way to ensure that you are alerted t
 This How-to guide provides instructions on automating testing of your plugin using GitHub Actions, and assumes that have configured installation of your plugin as described in [](facilitating-installation).
 
 ```{important}
-You will need to adjust the environment file versions in the two Github Actions described below with each new QIIME 2 release.
+You will need to adjust the environment file versions in the two Github Actions described below with each new `rachis` release.
 These are specified as `ci-<repository-name>` and `cron-<repository-name>` in the text below.
 We plan to develop functionality as part of rachis-library that will help to automate this process for plugin developers, but as of now (16 August 2024) this process is manual.
 ```
 
 ## Automated Testing using Continuous Integration (CI) and Github Actions (GHA)
 
-The weekly development builds of the QIIME 2 distributions can help you make sure your code stays current with the distribution(s) you are targeting as you can automate your testing against them.
+The weekly development builds of the `rachis` distributions can help you make sure your code stays current with the distribution(s) you are targeting as you can automate your testing against them.
 [](setup-dev-environment) will help you install the most recent successful development metapackage build (again, usually weekly, but sometimes the builds fail and take time to debug).
 
-There are a couple of things that we recommend implementing to help you ensure that your plugin remains compatible within the QIIME 2 ecosystem (discussed below).
+There are a couple of things that we recommend implementing to help you ensure that your plugin remains compatible within the `rachis` ecosystem (discussed below).
 
 ### Configure Continuous Integration (CI) testing
 
-Continuous Integration testing is designed to regularly install and run your plugin's unit tests in the targeted QIIME 2 distributions or your custom distribution.
+Continuous Integration testing is designed to regularly install and run your plugin's unit tests in the targeted `rachis` distributions or your custom distribution.
 
 To implement this, you'll need to create a Github Action (GHA) that will be triggered each time you make a commit to your repository - either through a pull request (PR) or a direct commit to one of your remote branches.
 Github Actions can be a bit confusing to set up.
@@ -70,11 +70,11 @@ Unfortunately, software is never "done", and that's important to understand if y
 It's going to require maintenance because software is always changing, and the more dependencies your plugin has, the more likely it is that updates to one of your dependencies will necessitate changes to your plugin (e.g., due to an API change in the dependency).
 Performing automated weekly test builds of your plugin will help you keep your package up to date and alert you as issues arise so you can discover them and address them on your own schedule, before it becomes a problem for your users.
 
-In addition to running your unit tests for each commit and/or pull request against your plugin's `<target-branch>`, we recommend implementing regularly scheduled testing of your plugin against the development environments for the QIIME 2 distributions and/or plugins that it relies on.
+In addition to running your unit tests for each commit and/or pull request against your plugin's `<target-branch>`, we recommend implementing regularly scheduled testing of your plugin against the development environments for the `rachis` distributions and/or plugins that it relies on.
 
 The process for this will be very similar to the GHA discussed above.
 The main differences are that your plugin's environment will be configured with the latest development version of the relevant distribution(s), rather than a specified release version, and that the GHA will be triggered at specific times rather than based on specific events (commits or pull requests).
-We suggest having these tests run on a weekly basis to make sure you have ample time between QIIME 2 releases to fix any dependency conflicts or issues from code changes that may arise.
+We suggest having these tests run on a weekly basis to make sure you have ample time between `rachis` releases to fix any dependency conflicts or issues from code changes that may arise.
 
 Here's the basic structure of the GHA you'll create to initiate these scheduled tests against your target distribution's development environment:
 ```
@@ -100,8 +100,8 @@ Relative to the GHA example above, the differences are:
   You can adjust the schedule to any frequency you'd prefer, but we recommend weekly testing to ensure you catch anything that may have fallen out of sync well in advance of the upcoming release.
   More information on the formatting for cron scheduling can be found [here](https://www.ibm.com/docs/en/db2/11.5?topic=task-unix-cron-format).
   - The environment file that is targeted by this action is different than what's used in your CI testing (`development` vs `<target-epoch>`).
-  The idea here is that your CI testing is targeting official release versions of your QIIME 2 environment, while these scheduled tests are targeting the current development environment.
-  In order to support this, you'll need to create a new 'development' environment file with each QIIME 2 release that looks like the following:
+  The idea here is that your CI testing is targeting official release versions of your `rachis` environment, while these scheduled tests are targeting the current development environment.
+  In order to support this, you'll need to create a new 'development' environment file with each `rachis` release that looks like the following:
 
 ```
 channels:
@@ -116,10 +116,10 @@ dependencies:
 ```
 
 With the bracketed terms defined as:
-- `<next-epoch>`: the next QIIME 2 release epoch.
+- `<next-epoch>`: the next `rachis` release epoch.
 QIIME 2 releases are scheduled for the first Wednesday of April and October, so this value is always predictable.
 For example, if the most recent release was 2024.10, your `<next-epoch>` would be 2025.4.
-- `<target-distribution>`: the QIIME 2 distribution that your plugin should be installed under (e.g., `qiime2` or `moshpit`).
+- `<target-distribution>`: the `rachis` distribution that your plugin should be installed under (e.g., `qiime2` or `moshpit`).
 - `<target-branch>` (optional): the branch of your repository that testing will be performed against. If not specified, this will default to your repository's *Default branch* (e.g., `main`). If you don't include this, you should leave off the `@` symbol following `.git`.
 
 You can set up any additional GHAs on your repository that you feel will be beneficial to your plugin and general development workflow.

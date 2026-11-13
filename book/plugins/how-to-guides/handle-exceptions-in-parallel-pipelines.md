@@ -1,6 +1,6 @@
 # Handling exceptions in parallel Pipelines
 
-In developing parallel computing support in QIIME 2, we tried to minimize the edits that are required to existing Pipelines to enable them to run in parallel.
+In developing parallel computing support in `rachis`, we tried to minimize the edits that are required to existing Pipelines to enable them to run in parallel.
 In the code we developed in the [plugin tutorial](plugin-tutorial-parallel-pipeline), for example, the modifications we made were primarily to support the splitting and combining steps - we didn't add anything to explicitly integrate parallel computing.
 There is one minor exception to this though.
 

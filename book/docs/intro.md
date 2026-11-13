@@ -1,7 +1,7 @@
 (documentation-intro)=
 # Docs Development
 
-The *Docs Development* Part of *Developing with `rachis`* isn't really written yet, but you will find relevant and up-to-date (as of 2 July 2025) information here if you're interested in writing documentation for developers or users of QIIME 2.
+The *Docs Development* Part of *Developing with `rachis`* isn't really written yet, but you will find relevant and up-to-date (as of 2 July 2025) information here if you're interested in writing documentation for developers or users of `rachis`.
 
 Most of our documentation is being built using [Jupyter Book 2](https://next.jupyterbook.org)[^jb1-dwq2] and our [usage example API](usage-example-api).
 

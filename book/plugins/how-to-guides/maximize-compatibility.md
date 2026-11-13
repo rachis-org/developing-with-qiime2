@@ -1,13 +1,13 @@
 (plugin-how-to-maximize-compatibility)=
-# Maximize compatibility between your plugin(s) and existing QIIME 2 distribution(s)
+# Maximize compatibility between your plugin(s) and existing `rachis` distribution(s)
 
-You can build your QIIME 2 tools in your own way.
-Your new tool doesn't need to live in the [QIIME 2 GitHub organization](https://github.com/qiime2) or be part of one of the QIIME 2 distributions developed and maintained in the [Caporaso Lab](https://cap-lab.bio).
+You can build your `rachis` tools in your own way.
+Your new tool doesn't need to live in the [QIIME 2 GitHub organization](https://github.com/qiime2) or be part of one of the `rachis` distributions developed and maintained in the [Caporaso Lab](https://cap-lab.bio).
 
-If you want your QIIME 2 plugin(s) or other tools to work with existing QIIME 2 {term}`distribution(s) <Distribution>`, your focus should be on maximizing compatibility between your plugin(s) and the relevant QIIME 2 distribution(s).
+If you want your `rachis` plugin(s) or other tools to work with existing `rachis` {term}`distribution(s) <Distribution>`, your focus should be on maximizing compatibility between your plugin(s) and the relevant `rachis` distribution(s).
 To do this, you can observe the {term}`artifact classes <Artifact class>` that are used in the target distribution(s), and make your functionality compatible with those.
 Avoid defining new artifact classes when you can reuse existing ones, to maximize compatibility and interoperability (as well as reducing your own software development time!).
-A complete list of artifact classes and formats available in a deployment of QIIME 2 can be accessed with the `qiime tools list-types` and `qiime tools list-formats` commands.
+A complete list of artifact classes and formats available in a deployment of `rachis` can be accessed with the `qiime tools list-types` and `qiime tools list-formats` commands.
 (Some are missing documentation - we'd [love your help addressing that](https://github.com/rachis-org/developing-with-qiime2/issues/97).)
 If you do need to create new artifact classes, you can add these in your own plugin(s).
 
@@ -26,7 +26,7 @@ With the above information in mind, refer to [](facilitating-installation) for i
 
 ## Getting Feedback on your Plugin
 
-You can request feedback on your plugin as a whole from more experienced QIIME 2 developers by reaching out through the {{ developer_discussion }}.
+You can request feedback on your plugin as a whole from more experienced `rachis` developers by reaching out through the {{ developer_discussion }}.
 However, be cognizant of the fact that doing code review takes a long time to do well: you should only request this when you feel like you have a final draft of the plugin that you'd like to release, and expect that the reviewer may point out that there is a bunch more work that should be done before you release.
-Please have others who you work closely with -- ideally experienced software developers, and even more ideally experienced QIIME 2 plugin developers -- review it first.
+Please have others who you work closely with -- ideally experienced software developers, and even more ideally experienced `rachis` plugin developers -- review it first.
 If you have questions along the way, you can ask those whenever - just be sure to review *[Developing with `rachis`](https://develop.rachis.org/)* and search the forum in case your question has already been answered previously.

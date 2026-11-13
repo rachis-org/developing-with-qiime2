@@ -1,9 +1,9 @@
 (howto-create-register-visualizer)=
 # Create and register a visualizer
 
-A `Visualizer` accepts some combination of QIIME 2 `Artifacts` and parameters as input, and produces exactly one `Visualization` as output.
-Visualizations are visual representations of analytical results (e.g., plots, statistical results, summary tables) and by definition cannot be used as input to other QIIME 2 methods or visualizers.
-Thus, visualizers can only produce terminal output in a QIIME 2 analysis.
+A `Visualizer` accepts some combination of `rachis` `Artifacts` and parameters as input, and produces exactly one `Visualization` as output.
+Visualizations are visual representations of analytical results (e.g., plots, statistical results, summary tables) and by definition cannot be used as input to other `rachis` methods or visualizers.
+Thus, visualizers can only produce terminal output in a `rachis` analysis.
 
 ## Create a function to register as a Visualizer
 
