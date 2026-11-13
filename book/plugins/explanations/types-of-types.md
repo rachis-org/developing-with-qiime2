@@ -83,5 +83,5 @@ Sorry for the confusion!
 
 An artifact class is a kind of `rachis` artifact that can exist, and is defined by the association of a semantic type with a format (e.g., this is done in our example plugin when we [create the `SingleDNASequence` artifact class](register-artifact-class)).
 Together, these indicate what an artifact is intended to represent, and how its data is stored internally.
-You can see the artifact classes that your deployment of `rachis` is aware of by calling `qiime tools list-types`.
+You can see the artifact classes that your deployment of `rachis` is aware of by calling `rachis tools list-types`.
 Artifact classes (not semantic types) are associated with input and output from `rachis` actions.

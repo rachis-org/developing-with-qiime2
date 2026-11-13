@@ -7,7 +7,7 @@ Your new tool doesn't need to live in the [QIIME 2 GitHub organization](https://
 If you want your `rachis` plugin(s) or other tools to work with existing `rachis` {term}`distribution(s) <Distribution>`, your focus should be on maximizing compatibility between your plugin(s) and the relevant `rachis` distribution(s).
 To do this, you can observe the {term}`artifact classes <Artifact class>` that are used in the target distribution(s), and make your functionality compatible with those.
 Avoid defining new artifact classes when you can reuse existing ones, to maximize compatibility and interoperability (as well as reducing your own software development time!).
-A complete list of artifact classes and formats available in a deployment of `rachis` can be accessed with the `qiime tools list-types` and `qiime tools list-formats` commands.
+A complete list of artifact classes and formats available in a deployment of `rachis` can be accessed with the `rachis tools list-types` and `rachis tools list-formats` commands.
 (Some are missing documentation - we'd [love your help addressing that](https://github.com/rachis-org/developing-with-qiime2/issues/97).)
 If you do need to create new artifact classes, you can add these in your own plugin(s).
 

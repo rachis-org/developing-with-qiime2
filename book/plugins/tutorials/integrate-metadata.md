@@ -140,7 +140,7 @@ _tabulate_las_parameter_descriptions = {
 Recall that we reuse these dictionaries when we register `search-and-summarize`, so we only need to add this parameter and description in this one place.
 
 At this point, you should be ready to use this new functionality with your plugin.
-Open a terminal in a environment where your implementation of `q2-dwq2` is installed, run `qiime dev refresh-cache`, and you should see the new parameter in calls to `qiime dwq2 tabulate-las-results --help` and `qiime dwq2 search-and-summarize --help`.
+Open a terminal in a environment where your implementation of `q2-dwq2` is installed, run `rachis dev refresh-cache`, and you should see the new parameter in calls to `rachis dwq2 tabulate-las-results --help` and `rachis dwq2 search-and-summarize --help`.
 
 ## Add unit tests and update the `search-and-summarize` usage example
 

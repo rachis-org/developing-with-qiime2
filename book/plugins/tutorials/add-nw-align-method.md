@@ -243,8 +243,8 @@ from q2_dwq2._methods import nw_align
 
 ### Calling the action with {term}`rachis-cli` and the {term}`Python 3 API`
 
-Activate your development environment and run `qiime dev refresh-cache`.
-If your code doesn't have any syntax errors, and you addressed all of the additions described in this document, you should then be able to run `qiime dwq2 --help` (replacing `dwq2` with your plugin's name, if it's different), and see your new `nw-align` action show up in the list of actions associated with your plugin.
+Activate your development environment and run `rachis dev refresh-cache`.
+If your code doesn't have any syntax errors, and you addressed all of the additions described in this document, you should then be able to run `rachis dwq2 --help` (replacing `dwq2` with your plugin's name, if it's different), and see your new `nw-align` action show up in the list of actions associated with your plugin.
 It should look something like this:
 
 ````{margin}
@@ -254,8 +254,8 @@ When I present command line calls and their output, I'll use `$` to indicate the
 ````
 
 ```shell
-$ qiime dwq2 --help
-Usage: qiime dwq2 [OPTIONS] COMMAND [ARGS]...
+$ rachis dwq2 --help
+Usage: rachis dwq2 [OPTIONS] COMMAND [ARGS]...
 
   Description: A prototype of a demonstration plugin for use by readers of
   *Developing with QIIME 2* (DWQ2).
@@ -275,12 +275,12 @@ Commands:
   nw-align  Pairwise global sequence alignment.
 ```
 
-If you call `qiime dwq2 nw-align --help`, you'll see the more detailed help text for the `nw-align` action.
+If you call `rachis dwq2 nw-align --help`, you'll see the more detailed help text for the `nw-align` action.
 It should look something like this:
 
 ```shell
-$ qiime dwq2 nw-align --help
-Usage: qiime dwq2 nw-align [OPTIONS]
+$ rachis dwq2 nw-align --help
+Usage: rachis dwq2 nw-align [OPTIONS]
 
   Align two DNA sequences using Needleman-Wunsch (NW). This is a Python
   implementation of NW, so it is very slow! This action is for demonstration
@@ -699,14 +699,14 @@ To do this, change to a temporary directory and copy the two files referenced in
 You should then be able to run the following commands to import those files:
 
 ```bash
-qiime tools import --input-path seq-1.fasta --type "FeatureData[Sequence]" --output-path seq-1.qza
-qiime tools import --input-path seq-2.fasta --type "FeatureData[Sequence]" --output-path seq-2.qza
+rachis tools import --input-path seq-1.fasta --type "FeatureData[Sequence]" --output-path seq-1.qza
+rachis tools import --input-path seq-2.fasta --type "FeatureData[Sequence]" --output-path seq-2.qza
 ```
 
 Then, you can apply your new action to these two inputs as follows:
 
 ```bash
-qiime dwq2 nw-align --i-seq1 seq-1.qza --i-seq2 seq-2.qza --o-aligned-sequences aligned-seqs.qza
+rachis dwq2 nw-align --i-seq1 seq-1.qza --i-seq2 seq-2.qza --o-aligned-sequences aligned-seqs.qza
 ```
 
 This should create a new output, `aligned-seqs.qza`.
@@ -715,7 +715,7 @@ As always, artifacts aren't intended for human consumption, but rather to be use
 If you want to take a peek at what's in there, you can export it:
 
 ```bash
-qiime tools export --input-path aligned-seqs.qza --output-path aligned-seqs
+rachis tools export --input-path aligned-seqs.qza --output-path aligned-seqs
 ```
 
 Then, you can view the file contents as you would with any .fasta file.

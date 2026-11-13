@@ -43,17 +43,17 @@ In that directory, you'll find a file called `README.md`, which has a section in
 Follow all of the installation instructions, and then follow the instructions in that file for testing and using your new plugin.
 
 After completing all of those steps, you now have a `rachis` {term}`deployment` on your computer that includes your new plugin.
-When you requested help text on your plugin (e.g., `qiime dwq2 --help`), you should have seen some of the information you provided when creating the plugin.
+When you requested help text on your plugin (e.g., `rachis dwq2 --help`), you should have seen some of the information you provided when creating the plugin.
 
 The template plugin includes a simple (and silly) action called `duplicate-table`, along with associated unit tests.
 This provides an example action and example unit tests.
 You'll ultimately want to delete this action, but for now let's use it to make sure everything is working as expected.
 
-Call your plugin's `duplicate-table` action with the `--help` parameter (e.g., `qiime dwq2 duplicate-table --help`).
+Call your plugin's `duplicate-table` action with the `--help` parameter (e.g., `rachis dwq2 duplicate-table --help`).
 You should see text that looks like the following:
 
 ```shell
-Usage: qiime dwq2 duplicate-table [OPTIONS]
+Usage: rachis dwq2 duplicate-table [OPTIONS]
 
   Create a copy of a feature table with a new uuid. This is for demonstration
   purposes only. 🧐
