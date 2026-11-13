@@ -74,7 +74,7 @@ conda activate $__RACHISDEV_ENV_NAME
 After activating your new environment, you can test it by running:
 
 ```bash
-qiime info
+rachis info
 ```
 
 You should see something like the following, though the version numbers you'll see will be different:

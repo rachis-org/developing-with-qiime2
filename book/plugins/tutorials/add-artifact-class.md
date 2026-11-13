@@ -50,11 +50,11 @@ The main way that plugin developers become aware of the existing artifact classe
 For example, if you're planning to add a new method for feature table normalization, you may know that you start with the same feature table artifact class that is used by the `rarefy` action in the `q2-feature-table` plugin.
 That gives you a lead on the artifact class you're going to use.
 
-On the other hand, if you're searching to see what artifact classes are available, the best approach right now is to call `qiime tools list-types`, which lists the artifact classes that are available.
+On the other hand, if you're searching to see what artifact classes are available, the best approach right now is to call `rachis tools list-types`, which lists the artifact classes that are available.
 If you do this in your development environment, you should see something like the following:
 
 ```shell
-$ qiime tools list-types
+$ rachis tools list-types
 
 Bowtie2Index
 	No description
@@ -302,12 +302,12 @@ The final method call in that block is the one we've been working toward - it's 
 At this point, your plugin has defined a new artifact class and you should see it in the list of artifact classes if you run the following commands:
 
 ```shell
-qiime dev refresh-cache
-qiime tools list-types
+rachis dev refresh-cache
+rachis tools list-types
 ```
 
 ```{note}
-As mentioned earlier, when you add or update actions, types, or formats you'll need to run `qiime dev refresh-cache` to see those modifications through {term}`rachis-cli`.
+As mentioned earlier, when you add or update actions, types, or formats you'll need to run `rachis dev refresh-cache` to see those modifications through {term}`rachis-cli`.
 ```
 
 ## Defining and registering a transformer
@@ -596,7 +596,7 @@ plugin.methods.register_function(
 ```
 
 After making the changes that I made, all tests should pass when you run `make tests`.
-Once all tests are passing, run `qiime dev refresh-cache` and call help on your plugin's `nw-align` action.
+Once all tests are passing, run `rachis dev refresh-cache` and call help on your plugin's `nw-align` action.
 You should see the new types associated with the `seq1` and `seq2` inputs.
 Refer back to [where we tried out the nw-align action](trying-nw-align) for the first time.
 Using those same fasta files (or any others you'd like), adapt the commands in that section to import sequence data into artifacts of our new artifact class, and run `nw-align` on them.

@@ -222,14 +222,14 @@ We'll pretend that we just wrote the ``q2-feature-table`` usage examples above.
    Re-running that command now, I see the version has changed,
    indicating that my conda environment knows about the changes I made.
 3. I'll check things out first with rachis-cli, so I need to refresh the cache with
-   ``qiime dev refresh-cache``.
-4. Finally, I run the specific version of ``qiime <plugin name> <action> --help``
+   ``rachis dev refresh-cache``.
+4. Finally, I run the specific version of ``rachis <plugin name> <action> --help``
    that I'm curious about.
 
 .. code-block:: bash
 
-    >>> qiime feature-table merge --help
-    Usage: qiime feature-table merge [OPTIONS]
+    >>> rachis feature-table merge --help
+    Usage: rachis feature-table merge [OPTIONS]
 
         Combines feature tables using the `overlap_method` provided.
 
@@ -237,11 +237,11 @@ We'll pretend that we just wrote the ``q2-feature-table`` usage examples above.
 
     Examples:
     # ### example: basic ###
-    qiime feature-table merge \
+    rachis feature-table merge \
         --i-tables feature_table1.qza feature_table2.qza \
         --o-merged-table merged_table.qza
     # ### example: three tables ###
-    qiime feature-table merge \
+    rachis feature-table merge \
         --i-tables feature_table1.qza feature_table2.qza feature_table3.qza \
         --p-overlap-method sum \
         --o-merged-table merged_table.qza

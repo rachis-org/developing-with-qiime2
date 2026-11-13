@@ -106,7 +106,7 @@ De-facto collections of parameters and inputs may also be created on the CLI by 
 For example, the following will create a collection of foo.qza and bar.qza for the ints input.
 
 ```bash
-qiime plugin action --i-ints foo.qza --i-ints bar.qza
+rachis plugin action --i-ints foo.qza --i-ints bar.qza
 ```
 
 The collection will be loaded in the order the arguments are presented to the command line in so in this case `[foo, bar]` if ints wants a list or `{'0': foo, '1': bar}` if it wants a dict.
@@ -114,7 +114,7 @@ The collection will be loaded in the order the arguments are presented to the co
 You may also explicitly key the values as follows:
 
 ```bash
-qiime plugin action --i-ints foo:foo.qza --i-ints bar:bar.qza
+rachis plugin action --i-ints foo:foo.qza --i-ints bar:bar.qza
 ```
 
 As you might imagine, this would look like `{'foo': foo, 'bar': bar}` internally if ints wanted a dict.

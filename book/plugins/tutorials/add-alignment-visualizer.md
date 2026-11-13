@@ -173,7 +173,7 @@ plugin.visualizers.register_function(
 This is very similar to how we registered our `nw_align` function, except that because this is a `visualizer`, we're calling `plugin.`**`visualizers`**`.register_function`, rather than `plugin.`**`methods`**`.register_function`.
 We still provide the `function` we want to register, `inputs` and `input_descriptions`, `parameters` and `parameter_descriptions`, a `name`, a `description`, and `citations` if we had any (but we don't here).
 
-If you now save this file, and call `qiime dev refresh-cache`, you should be able to see and use your visualizer.
+If you now save this file, and call `rachis dev refresh-cache`, you should be able to see and use your visualizer.
 Try out your new visualizer by providing one of the `FeatureData[AlignedSequence]` artifacts that you generated as output from calling your `nw-align` action.
 To see what it looks like, load the visualizer with [rachis-view](https://view.rachis.org).
 You should see something like this at rachis-view:

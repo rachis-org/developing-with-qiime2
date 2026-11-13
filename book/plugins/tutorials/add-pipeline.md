@@ -165,7 +165,7 @@ plugin.pipelines.register_function(
 As a **required exercise** after adding this code to your `plugin_setup.py` file, define the variables used in this code block in such a way that it avoids the DRY violation mentioned above.
 If you get stuck, refer to [the code that I added for this section](add-pipeline-commit).
 
-After you're done, you should be able to refresh your cache (`qiime dev refresh-cache`), and then call `--help` on your plugin to see your new `Pipeline` in the list.
+After you're done, you should be able to refresh your cache (`rachis dev refresh-cache`), and then call `--help` on your plugin to see your new `Pipeline` in the list.
 Try it out using the `SingleDNASequence` Artifacts that you previously passed to the `nw_align` action.
 
 ## Add tests and documentation
