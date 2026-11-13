@@ -46,7 +46,7 @@ Directory Format
 
 Distribution
   A collection of QIIME 2 plugins that are installed together through a single {term}`conda metapackage`.
-  These are generally grouped by a theme. For example, the *amplicon distribution* provides a collection of plugins for analysis of microbiome amplicon data, while MOSHPIT (previously the *metagenome distribution*) provides a collection of plugins for analysis of microbiome shotgun metagenomics data.
+  These are generally grouped by a theme. For example, the *QIIME 2 distribution* provides a collection of plugins for analysis of microbiome amplicon data, while MOSHPIT (previously the *metagenome distribution*) provides a collection of plugins for analysis of microbiome shotgun metagenomics data.
   When a distribution is installed, that particular installation of QIIME 2 is an example of a {term}`deployment`.
 
 DRY
@@ -128,8 +128,8 @@ Provenance Replay
 Python 3 API
   When *the Python 3 API* is referred to in the context of QIIME 2, this refers to the interface that allows users to work with QIIME 2 plugins and actions natively in Python 3 (for example in a Jupyter Notebook environment). This was formerly referred to as the Artifact API.
 
-q2cli
-  [q2cli](https://github.com/qiime2/q2cli) is the original (and still primary, as of March 2024) command line interface for QIIME 2.
+rachis-cli
+  [rachis-cli](https://github.com/rachis-org/rachis-cli) is the original (and still primary, as of March 2024) command line interface for QIIME 2.
 
 Result
   A generic term for either a {term}`Visualization` or an {term}`Artifact`.

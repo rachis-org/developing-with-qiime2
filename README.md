@@ -1,15 +1,15 @@
-[![Jupyter Book Badge](https://jupyterbook.org/badge.svg)](https://develop.qiime2.org)
+[![Jupyter Book Badge](https://jupyterbook.org/badge.svg)](https://develop.rachis.org)
 
-The canonical URL for *Developing with QIIME 2* is https://develop.qiime2.org.
+The canonical URL for *Developing with `rachis`* is https://develop.rachis.org.
 
-This repository contains the source for *Developing with QIIME 2*. 📖
+This repository contains the source for *Developing with `rachis`*. 📖
 
 # Building this documentation
 
 1. Clone the repository and change to its top-level directory:
 
 ```bash
-git clone https://github.com/caporaso-lab/developing-with-qiime2.git
+git clone https://github.com/rachis-org/developing-with-qiime2.git
 cd developing-with-qiime2
 ```
 

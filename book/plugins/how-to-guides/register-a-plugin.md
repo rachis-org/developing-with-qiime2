@@ -1,7 +1,7 @@
 (howto-register-plugin)=
 # Register a QIIME 2 plugin
 
-This document will describe how to `register` a plugin, allowing this plugin to interact with the QIIME 2 framework.
+This document will describe how to `register` a plugin, allowing this plugin to interact with `rachis`.
 
 ## Overview
 
@@ -60,7 +60,7 @@ It should be a "command-line-friendly" name, so should not contain spaces or pun
 `package` should be the Python package name for your plugin.
 
 `description` should give a brief description of this plugin's functionality.
-This will be displayed when that plugin's help documentation is accessed via the QIIME 2 framework.
+This will be displayed when that plugin's help documentation is accessed via `rachis`.
 
 `short_description` should give a very brief description of this plugin's functionality.
 This will be displayed when the QIIME 2 help documentation is accessed.

@@ -9,7 +9,7 @@ I generally find that I'm the first person to benefit from my documentation, and
 QIIME 2 provides a framework for defining *usage examples* for plugins.
 Usage examples are defined abstractly, rather than based on a specific QIIME 2 interface, and QIIME 2 interfaces can define *usage drivers* that know how to translate those abstract definitions into instructions for their application through a specific interface.
 For example, the framework contains a usage driver for the {term}`Python 3 API`, and therefore can turn abstract usage examples into a series of Python 3 commands.
-{term}`q2cli` contains a usage driver that translates abstract usage examples into a series of shell commands.
+{term}`rachis-cli` contains a usage driver that translates abstract usage examples into a series of shell commands.
 And [q2galaxy](https://github.com/qiime2/q2galaxy) contains a usage driver that turns examples into text-based instructions for running them through {term}`Galaxy`.
 So, by writing a single usage example, your documentatation is targeted toward users with different levels of computational expertise, and as new interfaces become available you don't need to update your usage examples for users to be able to work with your examples through them.
 This is one way the framework supports our goal of meeting users where they are in terms of their computational experience, and it's one of the big benefits that you as a plugin developer gets by developing with QIIME 2.
@@ -82,7 +82,7 @@ It makes my code more self-documenting.
 `_create_seq_artifact` takes an `skbio.DNA` sequence object as input.
 Internally, it creates a `SingleRecordDNAFASTAFormat` object which is assigned to the variable `ff` (for *file format*).
 Our sequence is written to `ff.path` (i.e., the file format's `path` object, which we cast to a string) using `seq.write`.
-In the final step, we use `qiime2.Artifact.import_data`, which allows us to import data in a similar way as if we were calling `qiime tools import` through q2cli (incidentally, `qiime tools import` calls `qiime2.Artifact.import_data`, under the hood).
+In the final step, we use `qiime2.Artifact.import_data`, which allows us to import data in a similar way as if we were calling `qiime tools import` through rachis-cli (incidentally, `qiime tools import` calls `qiime2.Artifact.import_data`, under the hood).
 We provide the artifact class that we want to import into, and the file format (`ff`) that we want to import from, and we get a QIIME 2 artifact back.
 That artifact is returned by the helper function, and in turn is returned by the factory function that called it. 🛠️
 
@@ -144,7 +144,7 @@ That completes the definition and registration of our `nw-align` usage example.
 ## Displaying usage examples
 
 In this section we'll work through some user-facing commands that allow you or your users to view your usage examples.
-First, and most straight-forward, is to do this through q2cli.
+First, and most straight-forward, is to do this through rachis-cli.
 If you call your action with the `--help` parameter, you will now see the usage example at the bottom of the resulting help text.
 
 ### Command line interface
@@ -163,7 +163,7 @@ Examples:
     --o-aligned-sequences msa.qza
 ```
 
-You can test this command by having QIIME 2 write the example data we defined to file using the following q2cli command:
+You can test this command by having QIIME 2 write the example data we defined to file using the following rachis-cli command:
 
 ```shell
 $ qiime dwq2 nw-align --example-data usage-example-data/
@@ -243,7 +243,7 @@ Ideally the tutorial also provides a small data set that can be analysed quickly
 I credit a lot of the popularity of QIIME 1 and QIIME 2 to its tutorials and to our support forums.
 
 Writing tutorials is out of scope of this document for now, though we may add a *How to* article in the future that discusses writing and automating testing of tutorials.
-As a general recommendation though, I highly recommend writing your tutorials using [Jupyter Book](https://jupyterbook.org), which is what *Developing with QIIME 2* is written with.
+As a general recommendation though, I highly recommend writing your tutorials using [Jupyter Book](https://jupyterbook.org), which is what *Developing with `rachis`* is written with.
 It's very feature rich, easily deployed with GitHub Actions, and it makes it straight-forward to create nice looking documentation.
 [Diataxis](https://diataxis.fr/) is also great reading material on how your tutorials can be structured, and if you get excited about writing documentation (it's fun!) the [Write the Docs community](https://www.writethedocs.org/) is a group of like-minded folks.
 

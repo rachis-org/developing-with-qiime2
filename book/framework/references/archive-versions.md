@@ -1,14 +1,14 @@
 (archive-versions)=
 # Archive versions
 The structure of QIIME 2 {term}`archives<Archive>` has evolved as QIIME 2 has been developed.
-This section describes each historical version of the QIIME 2 Archive format, and may be useful to interface developers whose code depends on guarantees made by that format ([source code](https://github.com/qiime2/qiime2/blob/master/qiime2/core/archive/)).
+This section describes each historical version of the QIIME 2 Archive format, and may be useful to interface developers whose code depends on guarantees made by that format ([source code](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/)).
 
 
 ## Version-agnostic format guarantees
 
 Though there is significant variability in the format of QIIME 2 Archives across archive versions, all archive versions share some common traits.
 
-These shared characteristics, defined in the `_Archive` class in [`qiime2/core/archive/archiver.py`](https://github.com/qiime2/qiime2/blob/master/qiime2/core/archive/archiver.py), must be consistent across all formats over time as they allow archive versions to be checked, and archives with different formats to be dispatched to the appropriate version-specific parsers.
+These shared characteristics, defined in the `_Archive` class in [`rachis/core/archive/archiver.py`](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/archiver.py), must be consistent across all formats over time as they allow archive versions to be checked, and archives with different formats to be dispatched to the appropriate version-specific parsers.
 
 All QIIME 2 Archives have:
 - a directory named with the Archive UUID, directly under the archive root at `/<UUID>/`, and
@@ -31,7 +31,7 @@ V0 Archives were produced by alpha versions of the QIIME 2 framework, and were s
 
 - {term}`Result` data files are written in the directory `/<UUID>/data`
 - Result UUID, semantic type, and format information are saved in `/<UUID>/metadata.yaml`.
-- The `ArchiveFormat` class in [`v0.py`](https://github.com/qiime2/qiime2/blob/master/qiime2/core/archive/format/v0.py) offers convenience methods for loading and parsing `metadata.yaml` files.
+- The `ArchiveFormat` class in [`v0.py`](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/format/v0.py) offers convenience methods for loading and parsing `metadata.yaml` files.
 
 {numref}`v0-archive-format` illustrates the format of a Version 0 Archive.
 
@@ -44,8 +44,8 @@ Box and arrow diagram of a v0 archive.
 (archive-version-1)=
 ## Archive Version 1
 
-Released in QIIME 2 [version 2.0.6](https://github.com/qiime2/qiime2/releases/tag/2.0.6), [commit `bdc8aed`](https://github.com/qiime2/qiime2/commit/bdc8aed08a7ce323a0f9901c6ff634680e58c7f3), Version 1 Archives introduce decentralized provenance tracking to QIIME 2.
-[ArchiveFormat V1](https://github.com/qiime2/qiime2/blob/master/qiime2/core/archive/format/v1.py) inherits all traits of v0, modifying its `__init__()` and `write()` methods only to add provenance capture.
+Released in QIIME 2 [version 2.0.6](https://github.com/rachis-org/rachis/releases/tag/2.0.6), [commit `bdc8aed`](https://github.com/rachis-org/rachis/commit/bdc8aed08a7ce323a0f9901c6ff634680e58c7f3), Version 1 Archives introduce decentralized provenance tracking to QIIME 2.
+[ArchiveFormat V1](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/format/v1.py) inherits all traits of v0, modifying its `__init__()` and `write()` methods only to add provenance capture.
 
 ```{note}
 All `ArchiveFormat` versions subclass their predecessor.
@@ -82,16 +82,16 @@ V0 Archives do not capture provenance data. As a result, if a V0 artifact is an 
 
 (archive-version-2)=
 ## Archive Version 2
-Released across QIIME 2 versions [2017.9](https://github.com/qiime2/qiime2/releases/tag/2017.9.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-9-release-is-now-live/1160)) and [2017.10](https://github.com/qiime2/qiime2/releases/tag/2017.10.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-10-release-is-now-live/1626)), the directory structure of this format is identical to v1, but the `action.yaml` file has changed.
+Released across QIIME 2 versions [2017.9](https://github.com/rachis-org/rachis/releases/tag/2017.9.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-9-release-is-now-live/1160)) and [2017.10](https://github.com/rachis-org/rachis/releases/tag/2017.10.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-10-release-is-now-live/1626)), the directory structure of this format is identical to v1, but the `action.yaml` file has changed.
 
-In [commit `4389a0b`](https://github.com/qiime2/qiime2/commit/4389a0b4ec41151144188ea230c8c56c1940c368) the Version 2 `ArchiveFormat` adds an `output-name` key to the `action` section of `action.yaml` (unless the action type is `import`), assigning it the output name registered to the relevant action.
+In [commit `4389a0b`](https://github.com/rachis-org/rachis/commit/4389a0b4ec41151144188ea230c8c56c1940c368) the Version 2 `ArchiveFormat` adds an `output-name` key to the `action` section of `action.yaml` (unless the action type is `import`), assigning it the output name registered to the relevant action.
 Prior to this change, if one action returned multiple artifacts of the same {term}`artifact class`, it was not possible to differentiate between them using provenance alone.
 
-In [commit `e072706`](https://github.com/qiime2/qiime2/commit/e07270659bd4089afdeef744868f8b7ac9c698a9), it adds provenance support for {term}`Pipelines <Pipeline>`, adding the `alias-of` key to the `action` section of `action.yaml`.
+In [commit `e072706`](https://github.com/rachis-org/rachis/commit/e07270659bd4089afdeef744868f8b7ac9c698a9), it adds provenance support for {term}`Pipelines <Pipeline>`, adding the `alias-of` key to the `action` section of `action.yaml`.
 
 (archive-version-3)=
 ## Archive Version 3
-Released in QIIME 2 version [2017.12](https://github.com/qiime2/qiime2/releases/tag/2017.12.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-12-release-is-now-live/2308)), [commit `684b8b7`](https://github.com/qiime2/qiime2/commit/684b8b77276bd8fc7228042c674a166669bb5bef), the directory structure of this format is identical to v1 and v2.
+Released in QIIME 2 version [2017.12](https://github.com/rachis-org/rachis/releases/tag/2017.12.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-12-release-is-now-live/2308)), [commit `684b8b7`](https://github.com/rachis-org/rachis/commit/684b8b77276bd8fc7228042c674a166669bb5bef), the directory structure of this format is identical to v1 and v2.
 
 With this release, QIIME 2 Actions are able to take variadic arguments, allowing users to pass collections of Artifacts (`List`s and `Set`s).
 A YAML representer has been added so that `action.yaml` can represent `Set`s of Artifact inputs.
@@ -99,7 +99,7 @@ These will show up in `action.yaml` as custom `!set` tags.
 
 (archive-version-4)=
 ## Archive Version 4
-Released in QIIME 2 version [2018.4](https://github.com/qiime2/qiime2/releases/tag/2018.4.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2018-4-release-is-now-live/3946)), [commit `00a294c`](https://github.com/qiime2/qiime2/commit/00a294cbfc8737c1a2f57d695615098dc9beb4ad), this format adds citations to the directory format, adds a `transformers` section to `action.yaml`, and aligns the structure of `environment:framework` (also in `action.yaml`) to match the structure of `environment::plugins::<some_plugin>`.
+Released in QIIME 2 version [2018.4](https://github.com/rachis-org/rachis/releases/tag/2018.4.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2018-4-release-is-now-live/3946)), [commit `00a294c`](https://github.com/rachis-org/rachis/commit/00a294cbfc8737c1a2f57d695615098dc9beb4ad), this format adds citations to the directory format, adds a `transformers` section to `action.yaml`, and aligns the structure of `environment:framework` (also in `action.yaml`) to match the structure of `environment::plugins::<some_plugin>`.
 
 Whenever an `Action` is run, its registered citations are captured.
 When saved, they are written to a `citations.bib` file inside the Archive's `provenance` directory.
@@ -150,10 +150,10 @@ plugins:
 
 (archive-version-5)=
 ## Archive Version 5
-Released in QIIME 2 version [2018.11](https://github.com/qiime2/qiime2/releases/tag/2018.11.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2018-11-release-is-now-live/6879)) [commit `f95f324`](https://github.com/qiime2/qiime2/commit/f95f3246517e8c79bdab6b000d23f801030485e2), this format version adds archive checksums to the directory structure.
+Released in QIIME 2 version [2018.11](https://github.com/rachis-org/rachis/releases/tag/2018.11.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2018-11-release-is-now-live/6879)) [commit `f95f324`](https://github.com/rachis-org/rachis/commit/f95f3246517e8c79bdab6b000d23f801030485e2), this format version adds archive checksums to the directory structure.
 
 A new, md5sum-formatted checksum file has been added at `/<root_UUID>/checksums.md5`, with one md5sum and one filename on each line. For a more detailed specification, see the
-[QIIME 2 Pull Request #414](https://github.com/qiime2/qiime2/pull/414).
+[QIIME 2 Pull Request #414](https://github.com/rachis-org/rachis/pull/414).
 
 `checksums.md` looks like the following:
 
@@ -177,7 +177,7 @@ Box and arrow diagram of a v5 archive.
 
 (archive-version-6)=
 ## Archive Version 6
-Released in QIIME 2 version [2023.5](https://github.com/qiime2/qiime2/releases/tag/2023.5.1) ([changelog](https://forum.qiime2.org/t/qiime-2-2023-5-is-now-available/26579)) [commit `85f7111`](https://github.com/qiime2/qiime2/commit/85f71118c0394647779397ebf116480b9498426a), this version adds `execution_context` to the `execution` section of `action.yaml` and adds support for {term}`input`, {term}`parameter`, and {term}`output` {term}`Collections <Collection>` in `action.yaml`.
+Released in QIIME 2 version [2023.5](https://github.com/rachis-org/rachis/releases/tag/2023.5.1) ([changelog](https://forum.qiime2.org/t/qiime-2-2023-5-is-now-available/26579)) [commit `85f7111`](https://github.com/rachis-org/rachis/commit/85f71118c0394647779397ebf116480b9498426a), this version adds `execution_context` to the `execution` section of `action.yaml` and adds support for {term}`input`, {term}`parameter`, and {term}`output` {term}`Collections <Collection>` in `action.yaml`.
 
 The `execution_context` goes at the bottom of the `execution` section of `action.yaml` and gives some details about how the {term}`Action` that produced this {term}`Result` was executed. It indicates whether the {term}`Action` was executed synchronously, asynchronously, or using Parsl. If Parsl was used it indicates what type of Parsl executor was used to run it. If more execution contexts are added in the future, the possibilities here may expand.
 ```yaml
@@ -240,7 +240,7 @@ action:
 
 (archive-version-7)=
 ## Archive Version 7
-Starting with QIIME 2 version [2025.4](https://github.com/qiime2/qiime2/releases/tag/2025.4.0), QIIME 2 {term}`Archive` versions 7+ utilize semantic versioning.
+Starting with QIIME 2 version [2025.4](https://github.com/rachis-org/rachis/releases/tag/2025.4.0), QIIME 2 {term}`Archive` versions 7+ utilize semantic versioning.
 What this means is each new QIIME 2 {term}`Archive` version is broken up into a major version and a minor version.
 Major version updates (i.e. version 6.x -> 7.x) include a significantly different internal structure, such as new files within the zip archive.
 Backward compatibility across major versions is not guaranteed (such that a version 7.0 archive will not be compatible with older software versions that didn't yet know about that version).
@@ -248,7 +248,7 @@ Minor version updates (i.e. 7.n -> 7.n+1) include minor differing internal struc
 These will be backwards compatible to the nearest major version (such that a version 7.1 or 7.2 archive will be compatible with other software versions as long as they knew about 7.0).
 
 ### Archive Version 7.0
-Released in QIIME 2 version [2025.4](https://github.com/qiime2/qiime2/releases/tag/2025.4.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2025-4-is-now-available/33088)) [commit `0d2c8ec`](https://github.com/qiime2/qiime2/commit/0d2c8ec7d0cb6e3b81c4ab621e78bd0df74c11a0), this version adds:
+Released in QIIME 2 version [2025.4](https://github.com/rachis-org/rachis/releases/tag/2025.4.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2025-4-is-now-available/33088)) [commit `0d2c8ec`](https://github.com/rachis-org/rachis/commit/0d2c8ec7d0cb6e3b81c4ab621e78bd0df74c11a0), this version adds:
  - support for creation of {term}`Annotations <Annotation>` (of sub-type {term}`Note`) to a QIIME 2 {term}`Result`;
  - an all-new `conda-env.yaml` file containing all environment dependencies a {term}`Result` was created from;
  - updated checksum calculations from `md5` to `sha512`;
@@ -315,8 +315,8 @@ dependencies:
 Each entry matches the pattern: `<package-name>=<package-version>=<build-number>`.
 
 ### Archive Version 7.1
-Released in QIIME 2 version [2025.10](https://github.com/qiime2/qiime2/releases/tag/2025.10.1) ([changelog](https://forum.qiime2.org/t/qiime-2-2025-10-is-now-available/33760))
-[commit `7d2a9b1`](https://github.com/qiime2/qiime2/commit/7d2a9b12d98666200b370de89e9e633b33e9acb8), this version adds {term}`Signatures <Signature>`, a new {term}`Annotation` sub-type that provides support for cryptographically signing a QIIME 2 {term}`Result`.
+Released in QIIME 2 version [2025.10](https://github.com/rachis-org/rachis/releases/tag/2025.10.1) ([changelog](https://forum.qiime2.org/t/qiime-2-2025-10-is-now-available/33760))
+[commit `7d2a9b1`](https://github.com/rachis-org/rachis/commit/7d2a9b12d98666200b370de89e9e633b33e9acb8), this version adds {term}`Signatures <Signature>`, a new {term}`Annotation` sub-type that provides support for cryptographically signing a QIIME 2 {term}`Result`.
 
 A new {term}`Signature` is created by using the fingerprint of an existing GnuPG keypair to cryptographically sign a {term}`Result`, thus providing a verifiable identity associated with that {term}`Result`.
 
@@ -357,7 +357,7 @@ The {term}`Signature`-specific fields are defined as follows:
 - `signer_name` and `signer_email` refer to the GnuPG uid credentials associated with the keypair used for creating the {term}`Signature`.
 - `fingerprint` refers to the fingerprint associated with the GnuPG keypair used for creating the {term}`Signature`.
 
-More details on {term}`Signature` creation and verification, along with information on installing and using GnuPG for this purpose, can be found in [How to sign and verify Results](https://use.qiime2.org/en/latest/how-to-guides/sign-and-verify-artifacts.html).
+More details on {term}`Signature` creation and verification, along with information on installing and using GnuPG for this purpose, can be found in [How to sign and verify Results](https://use.rachis.org/en/latest/how-to-guides/sign-and-verify-artifacts.html).
 
 ### Archive Version 7.2
 Archive Version 7.2 development is currently being planned.

@@ -2,7 +2,7 @@
 
 In the last section we created a first method for our plugin which performed pairwise alignment of DNA sequences.
 We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from QIIME 2.
-In this lesson we'll address that by adding a simple {term}`Visualizer` to our plugin which takes a `TabularMSA` artifact as input (which is what our previous action generated as output), and generates a `Visualization` that we can review using [QIIME 2 View](https://view.qiime2.org).
+In this lesson we'll address that by adding a simple {term}`Visualizer` to our plugin which takes a `TabularMSA` artifact as input (which is what our previous action generated as output), and generates a `Visualization` that we can review using [rachis-view](https://view.rachis.org).
 
 (add-alignment-visualizer-commit)=
 ```{admonition} tl;dr
@@ -18,7 +18,7 @@ Our action will take the sequence alignment artifact that we generated as input,
 
 The main function of a visualizer is to write some content to `output_dir`.
 This information will all be packaged as part of the output {term}`Visualization` that QIIME 2 creates when the visualizer is called.
-When the visualization is viewed by a user using a QIIME 2 result viewer (such as [QIIME 2 View](https://view.qiime2.org)), the viewer looks for an `index` file in the directory content created by the visualization, and presents that through the viewer.
+When the visualization is viewed by a user using a QIIME 2 result viewer (such as [rachis-view](https://view.rachis.org)), the viewer looks for an `index` file in the directory content created by the visualization, and presents that through the viewer.
 Most often, the `index` file is an HTML file (`index.html`), though technically other file types are possible.
 Visualizers are intentionally very flexible.
 As long as content can be packaged as HTML content and doesn't require a server, it should work ok in the visualizer.
@@ -175,8 +175,8 @@ We still provide the `function` we want to register, `inputs` and `input_descrip
 
 If you now save this file, and call `qiime dev refresh-cache`, you should be able to see and use your visualizer.
 Try out your new visualizer by providing one of the `FeatureData[AlignedSequence]` artifacts that you generated as output from calling your `nw-align` action.
-To see what it looks like, load the visualizer with [QIIME 2 View](https://view.qiime2.org).
-You should see something like this at QIIME 2 View:
+To see what it looks like, load the visualizer with [rachis-view](https://view.rachis.org).
+You should see something like this at rachis-view:
 
 ```
 TabularMSA[DNA]
