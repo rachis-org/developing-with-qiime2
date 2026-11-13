@@ -217,7 +217,7 @@ The last remaining things to do before we parallelize `search-and-summarize` is 
 Complete these steps as an exercise now, and then refer to my code ({{ dwq2_add_parallel_pipeline_commit_2_url }}) to check your work.
 
 One thing that I hope is evident from this section is that *split* and *combine* functions tend to be pretty simple.
-These operations can be more complex in some cases (at some point, I'll [add an example](https://github.com/caporaso-lab/developing-with-qiime2/issues/69) of that), but often they're very simple.
+These operations can be more complex in some cases (at some point, I'll [add an example](https://github.com/rachis-org/developing-with-qiime2/issues/69) of that), but often they're very simple.
 
 ### Update `search-and-summarize` to use *split* and *combine* Methods
 
@@ -269,7 +269,7 @@ las_results, = combine_action(las_results)
 
 Under the hood is where the magic happens here.
 Because we're iterating over a collection of QIIME 2 Artifacts (the `for` loop above) in a QIIME 2 `Pipeline`, each `las_result` object is a proxy for a real QIIME 2 artifact.
-The jobs to create them are distributed as indicated in the user's [QIIME 2 parallel configuration](https://use.qiime2.org/en/latest/references/parallel-configuration.html).
+The jobs to create them are distributed as indicated in the user's [QIIME 2 parallel configuration](https://use.rachis.org/en/latest/references/parallel-configuration.html).
 The code continues executing as if these were real Artifacts, not proxy Artifacts, until something is needed from them.
 At that point, the code will block (i.e., wait) until the proxy Artifacts become real Artifacts, and then continue processing.
 

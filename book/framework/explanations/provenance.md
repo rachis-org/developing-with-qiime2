@@ -23,7 +23,7 @@ Retrospective provenance, on the other hand, is captured when the result is gene
 
 ```{note}
 *When and if* `Results` are saved as `.qza` or `.qzv` ZIP archives is dependent on the interface that is being used to run QIIME 2.
-For example, results are saved automatically by `q2cli` (QIIME 2's command line interface) every time a user runs a command.
+For example, results are saved automatically by rachis-cli (QIIME 2's command line interface) every time a user runs a command.
 Results must be saved manually by users of the [Python 3 API](https://docs.qiime2.org/2021.4/interfaces/artifact-api/), if they want a `.qza` or `.qzv` ZIP archives (but importantly, provenance will be complete even if some intermediate results are not saved).
 This allows API users to reduce I/O, and keeps things simpler for CLI users.
 ```
@@ -36,7 +36,7 @@ Among the benefits of this model are:
 
 - Analyses are fully reproducible.
 - Analyses self-document, reducing the reliance on the (possibly incomplete or incomprehensible) notes of the individual who ran the analysis.
-  For example, q2view produces directed provenance graphs, [like this one](https://view.qiime2.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv), that allow any consummer of that result to understand exactly how it was created.
+  For example, q2view produces directed provenance graphs, [like this one](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv), that allow any consummer of that result to understand exactly how it was created.
 - QIIME 2 Artifacts bring their citations with them.
 - Methods-section text could theoretically be generated from a collection of QIIME 2 Artifacts. (If you're interested in contributing that functionality, please feel free to get in touch - large language models (LLMs) should make this easier than ever!)
 - Analyses are automatically replay-able {cite}`Keefe2023-oy`, meaning that you can generate new code from existing results.
@@ -97,7 +97,7 @@ The `action.yaml` files are broken into three top-level sections, in this order:
 - `action`: Action type, plugin, action, inputs, parameters, etc.
 - `environment`: a description of the system and the Python environment where this action was executed
 
-The sample Visualization we're referring to can be viewed [here](https://view.qiime2.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv).
+The sample Visualization we're referring to can be viewed [here](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv).
 That link will open directly to the *Provenance* tab where you can click on the bottom square in that provenance graph (not the circle within the square!) to cross-reference the information provided here.
 
 #### The `execution` block
@@ -167,7 +167,7 @@ action:
 
 - The `type` field describes the *type of the Action*: a {term}`Method`, {term}`Visualizer`, or {term}`Pipeline`.
 - The `plugin` field describes the plugin which registered the Action, details about which can be found in `action.yaml`'s `environment:plugins` section.
-  `!ref` is a custom YAML tag defined [here](https://github.com/qiime2/qiime2/blob/6d8932eda130d4a9356f977fece2e252c135d0b9/qiime2/core/archive/provenance.py#L84).
+  `!ref` is a custom YAML tag defined [here](https://github.com/rachis-org/rachis/blob/6d8932eda130d4a9356f977fece2e252c135d0b9/qiime2/core/archive/provenance.py#L84).
   Generally, these custom tags provide a way to express a structure not easily described by basic YAML.
 - `inputs` lists the registered names of all {term}`inputs<Input>` to the Action, as well as the UUIDs of the passed inputs.
   Note the distinction between inputs and parameters.
@@ -193,7 +193,7 @@ For this reason, per-Action logging of system characteristics is useful.
 ```{warning}
 QIIME 2 currently captures only Python package information in the environment block, and therefore doesn't collect complete information about the environment.
 We plan to expand this to include all relevant packages in the environment regardless of language.
-See [GitHub issue #587](http://github.com/qiime2/qiime2/issues/587) if you are interested in contributing to this effort.
+See [GitHub issue #587](https://github.com/rachis-org/rachis/issues/587) if you are interested in contributing to this effort.
 ```
 
 ```yaml
@@ -234,7 +234,7 @@ Most Pipelines wrap one or more {term}`Methods<Method>` or {term}`Visualizers<Vi
 Pipeline users are often concerned primarily with ease of use and interpretation, rather than the fine-grained details of the Actions "nested" within the Pipeline.
 With this in mind, provenance viewing interfaces may choose to abstract away nested Actions, displaying only the Pipeline used to run those Actions.
 
-QIIME 2 View works in this way, and the simple graph shown in our [provenance example](https://view.qiime2.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv) is the result of hiding ten nested Actions from view behind the two pipelines that use them.
+rachis-view works in this way, and the simple graph shown in our [provenance example](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv) is the result of hiding ten nested Actions from view behind the two pipelines that use them.
 The user sees only five of the fifteen captured Results, each of which they ran themselves.
 Because the bottom two are pipelines, this view simply but completely represents the provenance of the Archive being viewed.
 
@@ -243,7 +243,7 @@ These terminal outputs are of the same {term}`artifact class` as the Results the
 
 #### Pipeline provenance example
 
-This Artifact's root-level `metadata.yaml`, which can be accessed by clicking the circle within the bottom box of our [example provenance DAG](https://view.qiime2.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv), tells us it's a Visualization:
+This Artifact's root-level `metadata.yaml`, which can be accessed by clicking the circle within the bottom box of our [example provenance DAG](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv), tells us it's a Visualization:
 
 ```yaml
 uuid: 87058ae3-e168-4e2f-a416-81b130d538c3

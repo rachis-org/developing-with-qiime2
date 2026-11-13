@@ -1,4 +1,4 @@
-title: Developing with QIIME 2
+title: Developing with rachis
 author: Greg Caporaso and Evan Bolyen
 copyright: "2024"
 exclude_patterns: [_build, Thumbs.db, .DS_Store, "**.ipynb_checkpoints"]
@@ -62,7 +62,7 @@ bibtex_bibfiles:
   - _static/references.bib
 
 repository:
-  url: https://github.com/caporaso-lab/developing-with-qiime2
+  url: https://github.com/rachis-org/developing-with-qiime2
   path_to_book: book
   branch: main
 

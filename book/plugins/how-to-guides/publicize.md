@@ -25,8 +25,8 @@ If not, don't oversell your results - it can backfire.
 Regardless of how it works, learn from the process and use it to improve your tool and your marketing approach.
 As your tool helps others with their work, their [word-of-mouth](https://en.wikipedia.org/wiki/Word-of-mouth_marketing) and their publications will market your work.
 
-## QIIME 2 Library
-We are currently (23 April 2024) working on a simplified set of tools for sharing your plugins with the QIIME 2 community, and this will ultimately replace the [QIIME 2 Library](https://library.qiime2.org).
+## rachis-library
+We are currently (23 April 2024) working on a simplified set of tools for sharing your plugins with the QIIME 2 community, and this will ultimately replace [rachis-library](https://library.rachis.org).
 Our end goals are to help you get your software discovered by the large QIIME 2 user community, and to help you make it clear how your tools can be installed, used, and cited.
 It will also enable users to make informed choices about which plugins they want to use by helping them understand if plugins are under active development, if and to what extent they are unit tested, and if they're well-supported by the developers.
 We expect incremental progress on this over the next year.

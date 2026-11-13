@@ -2,7 +2,7 @@
 # Set up your development environment
 
 This how-to guide describes how to install and set up a QIIME 2 development environment.
-The development environment you create will be suitable for creating new or contributing to existing QIIME 2 plugins or interfaces, or contributing to the development of the QIIME 2 framework.
+The development environment you create will be suitable for creating new or contributing to existing QIIME 2 plugins or interfaces, or contributing to the development of `rachis`.
 
 ```{warning}
 QIIME 2 support for Windows is restricted to Windows Subsystem for Linux (WSL).
@@ -98,7 +98,7 @@ Config Source: /opt/conda/envs/tiny-dev-2026-04-23/etc/qiime2_config.toml
 
 Getting help
 To find help and learning resources, visit https://qiime2.org.
-To get help with configuring and/or understanding QIIME 2 parallelization, visit https://use.qiime2.org/en/stable/references/parallel-configuration.html
+To get help with configuring and/or understanding QIIME 2 parallelization, visit https://use.rachis.org/en/stable/references/parallel-configuration.html
 ```
 
 The versions listed here, for QIIME 2, q2cli, q2-types, and q2-metadata are development versions as defined by [versioneer](https://github.com/python-versioneer/python-versioneer), and these indicate that you're working in a QIIME 2 development environment (as opposed to working with a specific release version of QIIME 2).
@@ -112,7 +112,7 @@ At this stage you should now have a working development environment - time to st
 If you're creating your first plugin, you can now move on to [](plugin-tutorial-intro).
 
 ### Contributing to existing plugins
-If you want to make changes to the QIIME 2 framework, q2cli, or any existing plugins, follow these steps (for the sake of this example, we will focus on the example of contributing to developing ``q2-types``):
+If you want to make changes to `rachis`, rachis-cli, or any existing plugins, follow these steps (for the sake of this example, we will focus on the example of contributing to developing ``q2-types``):
 
 ```bash
 # Grab the package source from the relevant source repository.

@@ -87,7 +87,7 @@ Some of these are self-explanatory and some are a bit opaque.
 Take a minute to review this list to identify artifact classes that you've used before, and any others that might be relevant in your work.
 
 ```{note}
-A how-to article is [planned](https://github.com/caporaso-lab/developing-with-qiime2/issues/58) that will provide additional detail on identifying an existing artifact class for use in your plugin.
+A how-to article is [planned](https://github.com/rachis-org/developing-with-qiime2/issues/58) that will provide additional detail on identifying an existing artifact class for use in your plugin.
 In the meantime, please feel free to reach out through the {{ developer_discussion }} if you're struggling to identify a relevant semantic type - we know this can be challenging, and we don't mind helping.
 ```
 
@@ -307,7 +307,7 @@ qiime tools list-types
 ```
 
 ```{note}
-As mentioned earlier, when you add or update actions, types, or formats you'll need to run `qiime dev refresh-cache` to see those modifications through {term}`q2cli`.
+As mentioned earlier, when you add or update actions, types, or formats you'll need to run `qiime dev refresh-cache` to see those modifications through {term}`rachis-cli`.
 ```
 
 ## Defining and registering a transformer
@@ -556,7 +556,7 @@ Start by looking at the changes in `test_methods.py`, and adapt your code in the
 Notice that in the second test case (`test_simple2`), we're using `qiime2.plugin.util.transform` to load files stored in our `tests/data` directory into `skbio.DNA` objects for use in the tests.
 
 ```{note}
-Pending [a fix for an oversight in `TestPluginBase`](https://github.com/qiime2/qiime2/issues/757), it will be possible to use `qiime2.plugin.testing.TestPluginBase.transform_format` for performing the fasta file to `skbio.DNA` transformation.
+Pending [a fix for an oversight in `TestPluginBase`](https://github.com/rachis-org/rachis/issues/757), it will be possible to use `qiime2.plugin.testing.TestPluginBase.transform_format` for performing the fasta file to `skbio.DNA` transformation.
 This will enable tests of actions to use the same machinery used during testing of transformers.
 ```
 

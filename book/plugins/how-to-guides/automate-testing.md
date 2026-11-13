@@ -7,7 +7,7 @@ This How-to guide provides instructions on automating testing of your plugin usi
 ```{important}
 You will need to adjust the environment file versions in the two Github Actions described below with each new QIIME 2 release.
 These are specified as `ci-<repository-name>` and `cron-<repository-name>` in the text below.
-We plan to develop functionality as part of the QIIME 2 Library that will help to automate this process for plugin developers, but as of now (16 August 2024) this process is manual.
+We plan to develop functionality as part of rachis-library that will help to automate this process for plugin developers, but as of now (16 August 2024) this process is manual.
 ```
 
 ## Automated Testing using Continuous Integration (CI) and Github Actions (GHA)
@@ -119,7 +119,7 @@ With the bracketed terms defined as:
 - `<next-epoch>`: the next QIIME 2 release epoch.
 QIIME 2 releases are scheduled for the first Wednesday of April and October, so this value is always predictable.
 For example, if the most recent release was 2024.10, your `<next-epoch>` would be 2025.4.
-- `<target-distribution>`: the QIIME 2 distribution that your plugin should be installed under (e.g., `amplicon` or `moshpit`).
+- `<target-distribution>`: the QIIME 2 distribution that your plugin should be installed under (e.g., `qiime2` or `moshpit`).
 - `<target-branch>` (optional): the branch of your repository that testing will be performed against. If not specified, this will default to your repository's *Default branch* (e.g., `main`). If you don't include this, you should leave off the `@` symbol following `.git`.
 
 You can set up any additional GHAs on your repository that you feel will be beneficial to your plugin and general development workflow.

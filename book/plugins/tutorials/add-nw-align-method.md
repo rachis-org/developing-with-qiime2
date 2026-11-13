@@ -241,7 +241,7 @@ from q2_dwq2 import __version__
 from q2_dwq2._methods import nw_align
 ```
 
-### Calling the action with {term}`q2cli` and the {term}`Python 3 API`
+### Calling the action with {term}`rachis-cli` and the {term}`Python 3 API`
 
 Activate your development environment and run `qiime dev refresh-cache`.
 If your code doesn't have any syntax errors, and you addressed all of the additions described in this document, you should then be able to run `qiime dwq2 --help` (replacing `dwq2` with your plugin's name, if it's different), and see your new `nw-align` action show up in the list of actions associated with your plugin.
@@ -386,7 +386,7 @@ We'll write unit tests for `nw_align` in `q2_dwq2/tests/test_methods.py`.
 QIIME 2 provides a class, `TestPluginBase`, that facilitates unit testing plugins.
 
 ```{warning}
-*Developing with QIIME 2* assumes that you have some background in software engineering.
+*Developing with `rachis`* assumes that you have some background in software engineering.
 If writing unit tests or software testing in general are new to you, you should learn about these topics before developing software that you intend to use for "real" analysis.
 Small errors in code can have huge implications, including angry users, paper retractions, and even clinical errors that could impact someone's medical treatment.
 
@@ -403,8 +403,8 @@ It's also a good idea to test that invalid input results in a failure, and ideal
 If you're simply wrapping a function, like we are here, you don't need to test the underlying function in detail as that should have been tested already in the library that provides that function.
 (If that's not the case, you should reconsider whether this function is the one that you want to use!)
 
-You also don't need to test things such as whether your method works through q2cli, the Python 3 API, and Galaxy.
-That is functionality that you get for free when developing QIIME 2 plugins: the developers of the QIIME 2 framework and the other related tools have already tested this, and this should work as long as you're not adopting any [plugin development antipatterns](plugin-antipatterns).
+You also don't need to test things such as whether your method works through rachis-cli, the Python 3 API, and Galaxy.
+That is functionality that you get for free when developing QIIME 2 plugins: the developers of `rachis` and the other related tools have already tested this, and this should work as long as you're not adopting any [plugin development antipatterns](plugin-antipatterns).
 
 #### A first test of our plugin action
 
