@@ -1,7 +1,7 @@
 (plugin-how-to-support-your-users)=
 # Provide technical support for your users
 
-You are free to have your users request help on the [QIIME 2 Forum](https://forum.qiime2.org) for your `rachis`-based tools.
+You are free to have your users request help on the [QIIME 2 Forum](https://forum.qiime2.org) for your [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis)-based tools.
 This will generally take place under the [*Community Plugin Support*](https://forum.qiime2.org/c/community-plugin-support/24) category.
 We encourage this as it helps to centralize knowledge around the `rachis` ecosystem, but you are of course also free to direct users to your email, GitHub issue tracker, or another resource for technical support.
 

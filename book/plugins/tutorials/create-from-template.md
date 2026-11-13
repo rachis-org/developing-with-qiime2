@@ -1,7 +1,7 @@
 (plugin-from-template)=
 # Create your plugin from a template
 
-The easiest way to create a new `rachis` plugin is using our [Copier template](https://copier.readthedocs.io/en/stable/), which can be found at https://github.com/caporaso-lab/plugin-template.
+The easiest way to create a new [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin is using our [Copier template](https://copier.readthedocs.io/en/stable/), which can be found at https://github.com/caporaso-lab/plugin-template.
 Here we'll work through building your `rachis` plugin from this template.
 
 ## Install the tools needed for templating your plugin

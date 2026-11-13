@@ -2,7 +2,7 @@
 # Semantic types, data types, file formats, and artifact classes
 
 The term _type_ is overloaded with a few different concepts.
-The goal of this *Explanation* article is to disambiguate how it's used in `rachis`.
+The goal of this *Explanation* article is to disambiguate how it's used in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis).
 To achieve this, we'll discuss two ways that it's commonly used, and then introduce a third way that it's used less frequently but which is important to `rachis`.
 This document will then conclude with a discussion of {term}`artifact classes <artifact class>`, which is the most relevant of these concepts for new plugin developers.
 

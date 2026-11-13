@@ -1,6 +1,6 @@
 (howto-incorporate-r-software)=
 # Incorporate R Software into a Plugin
-Whether you have existing software written in the R programming language that you wish to integrate into a `rachis` plugin, or you are more comfortable writing R than writing Python, there are ways to seamlessly use R behind the scenes while retaining all the advantages of a fully functioning `rachis` plugin.
+Whether you have existing software written in the R programming language that you wish to integrate into a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin, or you are more comfortable writing R than writing Python, there are ways to seamlessly use R behind the scenes while retaining all the advantages of a fully functioning `rachis` plugin.
 In this guide we will cover the techniques for doing so, along with important considerations that should be made along the way.
 
 ## The Two Main Approahces: Separated or Embedded

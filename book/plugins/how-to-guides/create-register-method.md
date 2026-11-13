@@ -2,7 +2,7 @@
 # Create and register a Method
 
 
-A `method` accepts some combination of `rachis` `artifacts` and parameters as input, and produces one or more `rachis` artifacts as output.
+A `method` accepts some combination of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) `artifacts` and parameters as input, and produces one or more `rachis` artifacts as output.
 These output artifacts could subsequently be used as input to other `rachis` `methods` or `visualizers`.
 
 ## Create a function to register as a Method

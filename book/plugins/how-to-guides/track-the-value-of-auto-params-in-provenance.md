@@ -52,7 +52,7 @@ def random_seed_method(random_seed: CaptureHolder[int] = None) -> int:
 
 The following rules must be followed to use the {term}`CaptureHolder` object:
 
-1. The type annotation on the {term}`CaptureHolder` {term}`Parameter` must be `CaptureHolder[T]`, where `T` is the Python view type that corresponds to the `rachis` {term}`Semantic Type` used for the {term}`Parameter` at registration (e.g., `CaptureHolder[int]` for a parameter registered as `Int`).
+1. The type annotation on the {term}`CaptureHolder` {term}`Parameter` must be `CaptureHolder[T]`, where `T` is the Python view type that corresponds to the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`Semantic Type` used for the {term}`Parameter` at registration (e.g., `CaptureHolder[int]` for a parameter registered as `Int`).
 2. The default value of the {term}`CaptureHolder` {term}`Parameter` must be `None`.
 3. `CaptureHolder.get_or_set(<instance>, <callable>)` must be called exactly once per {term}`CaptureHolder` {term}`Parameter`, before the parameter is used. The return value is the resolved value that should be used in place of the {term}`CaptureHolder` going forward.
 

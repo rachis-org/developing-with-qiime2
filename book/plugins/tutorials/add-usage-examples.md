@@ -6,7 +6,7 @@ Let's do that now.
 This will ensure that users know how to use your code, and it will give them something to try after they install your plugin to convince them that it's working.
 I generally find that I'm the first person to benefit from my documentation, and in some cases I'm also the person who most frequently benefits from my documentation (e.g., if it's code that I write for my own purposes, rather than something I intend to broadly disseminate).
 
-`rachis` provides a framework for defining *usage examples* for plugins.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) provides a framework for defining *usage examples* for plugins.
 Usage examples are defined abstractly, rather than based on a specific `rachis` interface, and `rachis` interfaces can define *usage drivers* that know how to translate those abstract definitions into instructions for their application through a specific interface.
 For example, the framework contains a usage driver for the {term}`Python 3 API`, and therefore can turn abstract usage examples into a series of Python 3 commands.
 {term}`rachis-cli` contains a usage driver that translates abstract usage examples into a series of shell commands.

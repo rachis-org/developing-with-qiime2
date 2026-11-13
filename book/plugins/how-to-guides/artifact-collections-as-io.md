@@ -1,7 +1,7 @@
 (howto-artifact-collections-io)=
 # Use Artifact Collections as Action inputs or outputs
 
-Commands in `rachis` can take collections of Artifacts as singular inputs or return collections of Artifacts as singular outputs.
+Commands in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) can take collections of Artifacts as singular inputs or return collections of Artifacts as singular outputs.
 They may also take collections of primitives as single parameters.
 
 ## Registering an Action that Takes an Input Collection

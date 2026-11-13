@@ -1,7 +1,7 @@
 (garbage-collection-explanation)=
 # Garbage Collection
 
-This page does not offer any particularly deep or useful answers, but seeks to serve as a warning that this part of `rachis` is *difficult* to understand.
+This page does not offer any particularly deep or useful answers, but seeks to serve as a warning that this part of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) is *difficult* to understand.
 If you think you have a better or more robust way to manage resource allocation, we would love to hear from you!
 
 Because `rachis` {term}`Artifacts<Artifact>` are really directory structures, synchronizing filesystem state with memory can be difficult.

@@ -1,7 +1,7 @@
 (howto-register-plugin)=
 # Register a `rachis` plugin
 
-This document will describe how to `register` a plugin, allowing this plugin to interact with `rachis`.
+This document will describe how to `register` a plugin, allowing this plugin to interact with [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis).
 
 ## Overview
 

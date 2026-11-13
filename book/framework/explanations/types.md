@@ -7,7 +7,7 @@ While closely related, we're working on clarifying our language to distinguish t
 We haven't reviewed/updated this section for this yet.
 ```
 
-If you're unfamilar with the various ways that the word *type* is used in the context of `rachis`, we recommend reading [](types-of-types) before this document.
+If you're unfamilar with the various ways that the word *type* is used in the context of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), we recommend reading [](types-of-types) before this document.
 This document provides a deep dive into semantic types, primitives, and visualizations in `rachis`: in other words, descriptors of the various inputs and/or outputs to `rachis` {term}`Actions <Action>`.
 
 ```{eval-rst}

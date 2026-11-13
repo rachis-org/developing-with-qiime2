@@ -1,7 +1,7 @@
 # Add a first Visualizer
 
 In the last section we created a first method for our plugin which performed pairwise alignment of DNA sequences.
-We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from `rachis`.
+We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis).
 In this lesson we'll address that by adding a simple {term}`Visualizer` to our plugin which takes a `TabularMSA` artifact as input (which is what our previous action generated as output), and generates a `Visualization` that we can review using [rachis-view](https://view.rachis.org).
 
 (add-alignment-visualizer-commit)=

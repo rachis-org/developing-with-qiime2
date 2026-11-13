@@ -4,6 +4,10 @@ copyright: "2024"
 exclude_patterns: [_build, Thumbs.db, .DS_Store, "**.ipynb_checkpoints"]
 
 sphinx:
+  local_extensions:
+    # resolves {term} roles that book/back-matter/glossary.md doesn't define
+    # against the rachis glossary (intersphinx inventory `rachis`, below)
+    rachis_glossary: _ext
   extra_extensions:
     - sphinx.ext.autodoc
     - sphinx.ext.autosummary
@@ -50,6 +54,7 @@ sphinx:
 
     intersphinx_mapping:
       python: ['https://docs.python.org/3.9', null]
+      rachis: ['https://news.rachis.org/en/latest/', null]
 
 execute:
   execute_notebooks: force
