@@ -1,10 +1,10 @@
 (q2-architecture-overview)=
-# QIIME 2 architecture overview
+# `rachis` architecture overview
 
-The goal of this document is to give the reader a high-level understanding of the components of QIIME 2, and how they are inter-related.
+The goal of this document is to give the reader a high-level understanding of the components of `rachis`, and how they are inter-related.
 
 
-At the highest level, there are three kinds of components in QIIME 2:
+At the highest level, there are three kinds of components in `rachis`:
 
   - The interfaces, which are responsible for translating user intent into action.
   - The framework, whose behavior and purpose will be described in further detail below.
@@ -13,7 +13,7 @@ At the highest level, there are three kinds of components in QIIME 2:
 ```{figure} ../images/simple_component_diagram.svg
 :name: Box and Arrow diagram of QIIME 2 components
 
-**Box and Arrow diagram of QIIME 2 components.**
+**Box and Arrow diagram of `rachis` components.**
 Interfaces only interact with plugins through the framework, which will invoke plugin behavior as needed.
 Solid arrows are direct dependency.
 Dash-dotted arrows are a deferred dependency (via entry-point).
@@ -29,7 +29,7 @@ This means interfaces are entirely decoupled from the plugins and more important
 A developer of a plugin, does not need to concern themselves with providing any interface-specific functionality, meaning development of both plugins and interfaces can be done in parallel.
 Only changes in the framework itself require coordination between the other two component types.
 This key constraint coupled with a set of semantically rich SDK objects allows *multiple* kinds of interfaces to be dynamically generated.
-This allows QIIME 2 to adapt its UI to both the audience and the task at hand.
+This allows `rachis` to adapt its UI to both the audience and the task at hand.
 
 ## Detailed Component Diagram
 A more complete version of the above figure is found below:
@@ -37,7 +37,7 @@ A more complete version of the above figure is found below:
 ```{figure} ../images/complex_component_diagram.svg
 :name: Detailed Box and Arrow diagram of QIIME 2 components
 
-**Detailed Box and Arrow diagram of QIIME 2 components.**
+**Detailed Box and Arrow diagram of `rachis` components.**
 Solid arrows are a direct dependency.
 Dash-dotted arrows are a deferred dependency (via entry-point).
 Dashed rounded boxes surrounding other components indicate a group of like-components.
@@ -57,14 +57,14 @@ Plugins are loaded by the framework's SDK via an entry-point (more on that later
 This in turn causes the plugin code to interact with the Plugin API, which constructs SDK objects.
 These SDK objects are then introspected and manipulated by any number of Interfaces.
 
-## Following A Command Through QIIME 2
+## Following A Command Through `rachis`
 
 To get a better idea of where the responsibility of these components starts and ends, we can look at a sequence diagram describing the execution of an action by a user.
 
 ```{figure} ../images/action_call_sequence_diagram.svg
 :name: UML Sequence Diagram of an action-call in QIIME 2
 
-**UML Sequence Diagram of an action-call in QIIME 2**
+**UML Sequence Diagram of an action-call in `rachis`**
 This diagram is read from top to bottom, which indicates the passage of some non-specific amount of time.
 Components are vertical columns.
 An activated state of a component is indicated by a narrow box.
@@ -79,7 +79,7 @@ This figure has four components: a User, an Interface, the Framework, and a Plug
 We see first, a User invoking some action with some files and parameters.
 The Interface receives this and is activated.
 It locates the plugin and the action requested from the Framework, receiving SDK objects (not shown).
-Then it loads the provided files as QIIME 2 Artifacts.
+Then it loads the provided files as `rachis` Artifacts.
 It is then ready to call the action (an SDK object) with the User's artifacts and parameters.
 
 The Framework then provides some input validation (it is much faster to check that the data provided will work for the action requested than to fail halfway through a very long process, requiring the User to start over).

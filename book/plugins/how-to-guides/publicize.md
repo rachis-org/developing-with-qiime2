@@ -1,7 +1,7 @@
 (plugin-how-to-publicize)=
-# Publicize your QIIME 2 plugins (or other QIIME 2-based tools)
+# Publicize your `rachis` plugins (or other `rachis`-based tools)
 
-If you want others to use your QIIME 2-based tools, such as plugins, you have to market them.
+If you want others to use your `rachis`-based tools, such as plugins, you have to market them.
 Ultimately that's your responsibility - **you** built it, **you** know it, **you're** proud of it, so **you need to promote it**.
 
 Here are some ideas on how to market your tools.
@@ -33,7 +33,7 @@ We expect incremental progress on this over the next year.
 
 ## Community Contributions on the QIIME 2 Forum
 
-When you create a new QIIME 2-based tool and are ready to share it with the QIIME 2 community, we recommend posting a new topic in the [Community Contributions category on the QIIME 2 Forum](https://forum.qiime2.org/c/community-contributions/15).
+When you create a new `rachis`-based tool and are ready to share it with the QIIME 2 community, we recommend posting a new topic in the [Community Contributions category on the QIIME 2 Forum](https://forum.qiime2.org/c/community-contributions/15).
 This is a way to share information on your tool, including what it is and how people can start using it.
 For example, you could include information on the project's website, a brief tutorial, and how users should request technical support.
 

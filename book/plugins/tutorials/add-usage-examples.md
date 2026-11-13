@@ -6,13 +6,13 @@ Let's do that now.
 This will ensure that users know how to use your code, and it will give them something to try after they install your plugin to convince them that it's working.
 I generally find that I'm the first person to benefit from my documentation, and in some cases I'm also the person who most frequently benefits from my documentation (e.g., if it's code that I write for my own purposes, rather than something I intend to broadly disseminate).
 
-QIIME 2 provides a framework for defining *usage examples* for plugins.
-Usage examples are defined abstractly, rather than based on a specific QIIME 2 interface, and QIIME 2 interfaces can define *usage drivers* that know how to translate those abstract definitions into instructions for their application through a specific interface.
+`rachis` provides a framework for defining *usage examples* for plugins.
+Usage examples are defined abstractly, rather than based on a specific `rachis` interface, and `rachis` interfaces can define *usage drivers* that know how to translate those abstract definitions into instructions for their application through a specific interface.
 For example, the framework contains a usage driver for the {term}`Python 3 API`, and therefore can turn abstract usage examples into a series of Python 3 commands.
 {term}`rachis-cli` contains a usage driver that translates abstract usage examples into a series of shell commands.
 And [q2galaxy](https://github.com/qiime2/q2galaxy) contains a usage driver that turns examples into text-based instructions for running them through {term}`Galaxy`.
 So, by writing a single usage example, your documentatation is targeted toward users with different levels of computational expertise, and as new interfaces become available you don't need to update your usage examples for users to be able to work with your examples through them.
-This is one way the framework supports our goal of meeting users where they are in terms of their computational experience, and it's one of the big benefits that you as a plugin developer gets by developing with QIIME 2.
+This is one way the framework supports our goal of meeting users where they are in terms of their computational experience, and it's one of the big benefits that you as a plugin developer gets by developing with `rachis`.
 
 In this section of the tutorial, we'll define a usage example for our `nw-align` action.
 
@@ -29,7 +29,7 @@ This allows users to run your usage examples, explore the input and output, and 
 This also allows you to have your usage examples automatically tested every time your run your test code, which lets you make and honor a commitment to your users that the documentation you provide will work, because you can automatically run all of the usage examples you define with a single command after every change you make so you'll be the first to know if anything is broken.
 
 So let's start by defining data for use by our `nw-align` usage example.
-This is done by creating a function that returns a QIIME 2 artifact that is used as an input in the example.
+This is done by creating a function that returns a `rachis` artifact that is used as an input in the example.
 
 ### Define input data for your usage example
 
@@ -83,7 +83,7 @@ It makes my code more self-documenting.
 Internally, it creates a `SingleRecordDNAFASTAFormat` object which is assigned to the variable `ff` (for *file format*).
 Our sequence is written to `ff.path` (i.e., the file format's `path` object, which we cast to a string) using `seq.write`.
 In the final step, we use `qiime2.Artifact.import_data`, which allows us to import data in a similar way as if we were calling `qiime tools import` through rachis-cli (incidentally, `qiime tools import` calls `qiime2.Artifact.import_data`, under the hood).
-We provide the artifact class that we want to import into, and the file format (`ff`) that we want to import from, and we get a QIIME 2 artifact back.
+We provide the artifact class that we want to import into, and the file format (`ff`) that we want to import from, and we get a `rachis` artifact back.
 That artifact is returned by the helper function, and in turn is returned by the factory function that called it. 🛠️
 
 This may feel like a lot of work to define data to use in an example, but it provides a lot of flexibility in how the usage example you define can ultimately be used.
@@ -163,7 +163,7 @@ Examples:
     --o-aligned-sequences msa.qza
 ```
 
-You can test this command by having QIIME 2 write the example data we defined to file using the following rachis-cli command:
+You can test this command by having `rachis` write the example data we defined to file using the following rachis-cli command:
 
 ```shell
 $ qiime dwq2 nw-align --example-data usage-example-data/
@@ -188,7 +188,7 @@ for example in examples.values():
 ```
 
 This should display how to run this example through the Python 3 API.
-Try it out with the same example data that you generated above (you can use `qiime2.Artifact.load` to load the example files into QIIME 2 artifacts to be provided as input to this call to `nw_align`).
+Try it out with the same example data that you generated above (you can use `qiime2.Artifact.load` to load the example files into `rachis` artifacts to be provided as input to this call to `nw_align`).
 
 ```python
 import qiime2.plugins.dwq2.actions as dwq2_actions

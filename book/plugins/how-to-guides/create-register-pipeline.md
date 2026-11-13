@@ -1,6 +1,6 @@
 (howto-create-register-pipeline)=
 # Create and register a pipeline
-A `Pipeline` accepts some combination of QIIME 2 `Artifacts` and parameters as input, and produces one or more QIIME 2 artifacts and/or `Visualizations` as output.
+A `Pipeline` accepts some combination of `rachis` `Artifacts` and parameters as input, and produces one or more `rachis` artifacts and/or `Visualizations` as output.
 This is accomplished by stitching together one or more `Methods` and/or `Visualizers` into a single `Pipeline`.
 
 ## Create a function to register as a Pipeline

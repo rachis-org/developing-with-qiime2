@@ -1,16 +1,16 @@
 (archive-versions)=
 # Archive versions
-The structure of QIIME 2 {term}`archives<Archive>` has evolved as QIIME 2 has been developed.
-This section describes each historical version of the QIIME 2 Archive format, and may be useful to interface developers whose code depends on guarantees made by that format ([source code](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/)).
+The structure of `rachis` {term}`archives<Archive>` has evolved as `rachis` has been developed.
+This section describes each historical version of the `rachis` Archive format, and may be useful to interface developers whose code depends on guarantees made by that format ([source code](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/)).
 
 
 ## Version-agnostic format guarantees
 
-Though there is significant variability in the format of QIIME 2 Archives across archive versions, all archive versions share some common traits.
+Though there is significant variability in the format of `rachis` Archives across archive versions, all archive versions share some common traits.
 
 These shared characteristics, defined in the `_Archive` class in [`rachis/core/archive/archiver.py`](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/archiver.py), must be consistent across all formats over time as they allow archive versions to be checked, and archives with different formats to be dispatched to the appropriate version-specific parsers.
 
-All QIIME 2 Archives have:
+All `rachis` Archives have:
 - a directory named with the Archive UUID, directly under the archive root at `/<UUID>/`, and
 - a file `/<UUID>/VERSION` within that directory, formatted as shown below.
 
@@ -26,7 +26,7 @@ The VERSION file format is described [above](archive-version-file).
 (archive-version-0)=
 ## Archive Version 0
 
-Version 0 was the original QIIME 2 Archive format, and there aren't many V0 Archives "in the wild".
+Version 0 was the original `rachis` Archive format, and there aren't many V0 Archives "in the wild".
 V0 Archives were produced by alpha versions of the QIIME 2 framework, and were superseded in framework version 2.0.6 on 24 October 2016.
 
 - {term}`Result` data files are written in the directory `/<UUID>/data`
@@ -44,7 +44,7 @@ Box and arrow diagram of a v0 archive.
 (archive-version-1)=
 ## Archive Version 1
 
-Released in QIIME 2 [version 2.0.6](https://github.com/rachis-org/rachis/releases/tag/2.0.6), [commit `bdc8aed`](https://github.com/rachis-org/rachis/commit/bdc8aed08a7ce323a0f9901c6ff634680e58c7f3), Version 1 Archives introduce decentralized provenance tracking to QIIME 2.
+Released in QIIME 2 [version 2.0.6](https://github.com/rachis-org/rachis/releases/tag/2.0.6), [commit `bdc8aed`](https://github.com/rachis-org/rachis/commit/bdc8aed08a7ce323a0f9901c6ff634680e58c7f3), Version 1 Archives introduce decentralized provenance tracking to `rachis`.
 [ArchiveFormat V1](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/format/v1.py) inherits all traits of v0, modifying its `__init__()` and `write()` methods only to add provenance capture.
 
 ```{note}
@@ -93,7 +93,7 @@ In [commit `e072706`](https://github.com/rachis-org/rachis/commit/e07270659bd408
 ## Archive Version 3
 Released in QIIME 2 version [2017.12](https://github.com/rachis-org/rachis/releases/tag/2017.12.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2017-12-release-is-now-live/2308)), [commit `684b8b7`](https://github.com/rachis-org/rachis/commit/684b8b77276bd8fc7228042c674a166669bb5bef), the directory structure of this format is identical to v1 and v2.
 
-With this release, QIIME 2 Actions are able to take variadic arguments, allowing users to pass collections of Artifacts (`List`s and `Set`s).
+With this release, `rachis` Actions are able to take variadic arguments, allowing users to pass collections of Artifacts (`List`s and `Set`s).
 A YAML representer has been added so that `action.yaml` can represent `Set`s of Artifact inputs.
 These will show up in `action.yaml` as custom `!set` tags.
 
@@ -153,7 +153,7 @@ plugins:
 Released in QIIME 2 version [2018.11](https://github.com/rachis-org/rachis/releases/tag/2018.11.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2018-11-release-is-now-live/6879)) [commit `f95f324`](https://github.com/rachis-org/rachis/commit/f95f3246517e8c79bdab6b000d23f801030485e2), this format version adds archive checksums to the directory structure.
 
 A new, md5sum-formatted checksum file has been added at `/<root_UUID>/checksums.md5`, with one md5sum and one filename on each line. For a more detailed specification, see the
-[QIIME 2 Pull Request #414](https://github.com/rachis-org/rachis/pull/414).
+[`rachis` Pull Request #414](https://github.com/rachis-org/rachis/pull/414).
 
 `checksums.md` looks like the following:
 
@@ -240,8 +240,8 @@ action:
 
 (archive-version-7)=
 ## Archive Version 7
-Starting with QIIME 2 version [2025.4](https://github.com/rachis-org/rachis/releases/tag/2025.4.0), QIIME 2 {term}`Archive` versions 7+ utilize semantic versioning.
-What this means is each new QIIME 2 {term}`Archive` version is broken up into a major version and a minor version.
+Starting with QIIME 2 version [2025.4](https://github.com/rachis-org/rachis/releases/tag/2025.4.0), `rachis` {term}`Archive` versions 7+ utilize semantic versioning.
+What this means is each new `rachis` {term}`Archive` version is broken up into a major version and a minor version.
 Major version updates (i.e. version 6.x -> 7.x) include a significantly different internal structure, such as new files within the zip archive.
 Backward compatibility across major versions is not guaranteed (such that a version 7.0 archive will not be compatible with older software versions that didn't yet know about that version).
 Minor version updates (i.e. 7.n -> 7.n+1) include minor differing internal structure and/or features/capabilities.
@@ -249,17 +249,17 @@ These will be backwards compatible to the nearest major version (such that a ver
 
 ### Archive Version 7.0
 Released in QIIME 2 version [2025.4](https://github.com/rachis-org/rachis/releases/tag/2025.4.0) ([changelog](https://forum.qiime2.org/t/qiime-2-2025-4-is-now-available/33088)) [commit `0d2c8ec`](https://github.com/rachis-org/rachis/commit/0d2c8ec7d0cb6e3b81c4ab621e78bd0df74c11a0), this version adds:
- - support for creation of {term}`Annotations <Annotation>` (of sub-type {term}`Note`) to a QIIME 2 {term}`Result`;
+ - support for creation of {term}`Annotations <Annotation>` (of sub-type {term}`Note`) to a `rachis` {term}`Result`;
  - an all-new `conda-env.yaml` file containing all environment dependencies a {term}`Result` was created from;
  - updated checksum calculations from `md5` to `sha512`;
  - and total file size calculation for all files within the `data` directory as a new entry under the top level/provenance level `metadata.yaml` files.
 All of the new additions to the {term}`Archive` file structure are outlined below.
 
-{term}`Annotations <Annotation>` are a way of attaching additional information to a QIIME 2 {term}`Result`.
+{term}`Annotations <Annotation>` are a way of attaching additional information to a `rachis` {term}`Result`.
 In version 7.0, {term}`Note` has been added as a supported {term}`Annotation` sub-type.
 {term}`Notes <Note>` can either contain inline text or a filepath whose contents will be written to the {term}`Note`.
 
-The updated structure of a QIIME 2 {term}`Result` includes a new top-level `annotations` directory, where all {term}`Annotations <Annotation>` will be written.
+The updated structure of a `rachis` {term}`Result` includes a new top-level `annotations` directory, where all {term}`Annotations <Annotation>` will be written.
 Each {term}`Note` that is created and written to this directory will have the following structure:
 
 ```yaml
@@ -316,7 +316,7 @@ Each entry matches the pattern: `<package-name>=<package-version>=<build-number>
 
 ### Archive Version 7.1
 Released in QIIME 2 version [2025.10](https://github.com/rachis-org/rachis/releases/tag/2025.10.1) ([changelog](https://forum.qiime2.org/t/qiime-2-2025-10-is-now-available/33760))
-[commit `7d2a9b1`](https://github.com/rachis-org/rachis/commit/7d2a9b12d98666200b370de89e9e633b33e9acb8), this version adds {term}`Signatures <Signature>`, a new {term}`Annotation` sub-type that provides support for cryptographically signing a QIIME 2 {term}`Result`.
+[commit `7d2a9b1`](https://github.com/rachis-org/rachis/commit/7d2a9b12d98666200b370de89e9e633b33e9acb8), this version adds {term}`Signatures <Signature>`, a new {term}`Annotation` sub-type that provides support for cryptographically signing a `rachis` {term}`Result`.
 
 A new {term}`Signature` is created by using the fingerprint of an existing GnuPG keypair to cryptographically sign a {term}`Result`, thus providing a verifiable identity associated with that {term}`Result`.
 

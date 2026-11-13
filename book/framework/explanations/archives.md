@@ -1,7 +1,7 @@
 (archive-anatomy)=
 # Anatomy of an Archive
 
-QIIME 2 stores data in a directory structure called an {term}`Archive`.
+`rachis` stores data in a directory structure called an {term}`Archive`.
 These archives are zipped to make moving data simple and convenient.
 
 The directory structure has a single root directory named with a {term}`UUID` which serves as the {term}`identity` of the archive.
@@ -34,7 +34,7 @@ If the archive is an {term}`artifact`, then the payload is determined by the {te
 
 (provenance-goes-in-provenance)=
 ## Provenance Goes In `/provenance/`
-In addition to storing data, QIIME 2 stores *metadata* including what actions were performed to generate the current `Result`, what versions of QIIME 2 and other dependencies were used, and what references to cite if the data is used in a publication (for example)
+In addition to storing data, `rachis` stores *metadata* including what actions were performed to generate the current `Result`, what versions of `rachis` and other dependencies were used, and what references to cite if the data is used in a publication (for example)
 
 As it relates to the archive structure, the `/provenance/` directory is designed to be self-contained and self-referential.
 This means that it duplicates some of the information available in the root of the {term}`archive`, but this simplifies the code responsible for tracking and reading provenance.
@@ -44,7 +44,7 @@ This means that it duplicates some of the information available in the root of t
 ```{figure} ../images/archive-structure.svg
 :name: archive-structure
 
-Description of the QIIME 2 archive structure.
+Description of the `rachis` archive structure.
 ```
 
 Looking closely we see the previously described `/data/` directory and `metadata.yaml` file, in addition to a `VERSION` file (described below), and the `/provenance/` directory in question.
@@ -70,7 +70,7 @@ This is very convenient if you need to, for example, pull a single file out of a
 
 (identifying-an-archive)=
 ## Rules for identifying an archive
-Every QIIME 2 {term}`archive` has the following structure:
+Every `rachis` {term}`archive` has the following structure:
 
 A root directory which is named a standard representation of a UUID (version 4), and a file within that directory named `VERSION`.
 
@@ -95,12 +95,12 @@ framework: <version string>
 `<integer version>` is the version that the archive was saved with.
 This is used to identify the *schema* of the archive structure, which evolves over time to support new functionality, allowing software to dispatch appropriate parsing logic.
 
-As a historical example, [archive version `0`](archive-version-0) had no `/provenance/` directory, as QIIME 2's provenance tracking hadn't yet been implemented. 
+As a historical example, [archive version `0`](archive-version-0) had no `/provenance/` directory, as `rachis`'s provenance tracking hadn't yet been implemented. 
 The archive version `0` parser therefore doens't look for the `/provenance/` directory.
-This particular case would be easy enough to check for at runtime, but this versioning scheme allows for more complex differences between archive versions while ensuring that QIIME 2 will always be able to interpret older archives. 
+This particular case would be easy enough to check for at runtime, but this versioning scheme allows for more complex differences between archive versions while ensuring that `rachis` will always be able to interpret older archives. 
 
 ```{note}
 These rules are encoded in `qiime2.core.archive.archiver:_Archive`.
 ```
 
-The different versions of QIIME 2 Archive Formats are detailed in [](archive-versions).
+The different versions of `rachis` Archive Formats are detailed in [](archive-versions).

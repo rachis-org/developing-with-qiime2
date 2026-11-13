@@ -24,7 +24,7 @@ More information on the Semantic Versioning Specification can be found [here](ht
 
 ## Date-Based Versioning
 
-In the QIIME 2 Ecosystem, we have opted for date-based versioning rather than Semantic Versioning.
+In the `rachis` Ecosystem, we have opted for date-based versioning rather than Semantic Versioning.
 Our reasoning behind this decision was to reduce confusion from each individual plugin having separate releases and determining which ones were compatible with each other for a particular version.
 Using date-based versioning simplifies release versions for larger collections of plugins because this is all based upon when the release occurred, rather than whether it contained a particular change set.
 For the purposes of developing an individual plugin, there isn't one way that's particularly better than another, so this should be left to your preference.

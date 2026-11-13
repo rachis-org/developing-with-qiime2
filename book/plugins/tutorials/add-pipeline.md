@@ -2,7 +2,7 @@
 
 In this chapter we'll add our first {term}`Pipeline` to our plugin.
 Pipelines allow developers to define workflows composed of Methods and Visualizers that can be run as a single step.
-Pipelines are a type of {term}`Action` in QIIME 2, like {term}`Methods <Method>` and {term}`Visualizers <Visualizer>`, but they differ in a few ways.
+Pipelines are a type of {term}`Action` in `rachis`, like {term}`Methods <Method>` and {term}`Visualizers <Visualizer>`, but they differ in a few ways.
 
 * Unlike Methods, which exclusively produce one or more {term}`Artifacts <Artifact>` as output, or Visualizers, which exclusively produce one or more {term}`Visualizations <Visualization>` as output, Pipelines create one or more Artifacts *and/or* Visualizations as output.
 * To support calling other Actions from within a Pipeline, the function that is registered as a Pipeline takes `qiime2.Artifact` objects as input.
@@ -10,7 +10,7 @@ Pipelines are a type of {term}`Action` in QIIME 2, like {term}`Methods <Method>`
 * Also in support of calling other Actions from within a Pipeline, functions registered as Pipelines need to interact with a {term}`deployment's <Deployment>` {term}`Plugin Manager`, while the functions registered as `Methods` and `Visualizers` never interact with a Plugin Manager directly.
  Functions registered as Pipelines do this by taking an object that enables this communication, called `ctx` (short for *context*) by convention, as their first argument.
 * Pipelines provide formal support for parallel computing, unlike Methods or Visualizers which can only provide access to parallel computing support that they define (such as providing access to multi-threaded execution of external applications that they run).
- As a result, Pipelines are critical for supporting workflows that are computationally expensive in QIIME 2.
+ As a result, Pipelines are critical for supporting workflows that are computationally expensive in `rachis`.
 
 In this section, we'll develop our first simple Pipeline which will chain the `nw-align` and `summarize-alignment` {term}`Actions <Action>` that we previously wrote together in a new action that produces the alignment and the alignment summary from one command call.
 This will illustrate how to use Pipelines to simplify common workflows for your users.
@@ -118,12 +118,12 @@ A `qiime2.sdk.Context` object will always be the first parameter that is passed 
 
 One other difference to notice here is that we are not using type hints (such as `seq1: skbio.DNA`) when we define the function that we'll register as our Pipeline.
 That's because the functions that we register as Pipelines, unlike those that we register as Methods and Visualizers, take Artifacts as inputs.
-This is because internally they call registered {term}`Actions <Action>`, not the functions that are registered as those Actions, and all Actions in QIIME 2 take their inputs as Artifacts.
+This is because internally they call registered {term}`Actions <Action>`, not the functions that are registered as those Actions, and all Actions in `rachis` take their inputs as Artifacts.
 It's not until `seq1` (for example) is passed in to the function registered as our `nw_align` Action (`q2_dwq2._methods.nw_align`) that it is transformed to the `skbio.DNA` object that that function takes as input.
 
 The first thing we're doing in our `align_and_summarize` function is getting those actions that we'll use.
 These are retrieved using `ctx.get_action`, which takes a plugin name and an action name as input and returns the Action as a function that we can call.
-I'm assigning these to variables that end in `_action` to indicate that these are registered QIIME 2 Actions, not the underlying functions that are registered as those Actions.
+I'm assigning these to variables that end in `_action` to indicate that these are registered `rachis` Actions, not the underlying functions that are registered as those Actions.
 The plugin referred to in a call to `ctx.get_action` can either be the plugin you're working on (as in our case here), or any other plugin that your plugin has as a dependency.
 The action name can be any Method or Visualizer in that plugin.
 Here we're retrieving the two actions that we want to run in our Pipeline, `nw_align` and `summarize_alignment`, and assigning those to the variables `nw_align_action` and `summarize_alignment_action`.

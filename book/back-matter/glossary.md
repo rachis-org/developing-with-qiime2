@@ -6,15 +6,15 @@ Action
   Actions accept parameters and/or {term}`Artifacts <Artifact>` and/or {term}`Metadata`) as input, and generate one or more {term}`Results <Result>` as output.
 
 Annotation
-  Additional information that can be attached to a QIIME 2 {term}`Result`, such as a text file or cryptographic signature.
+  Additional information that can be attached to a `rachis` {term}`Result`, such as a text file or cryptographic signature.
   See {term}`Note` and {term}`Signature` for more information on the respective {term}`Annotation` types that have been implemented, and what they can contain.
 
 Archive
-  The directory structure of a QIIME 2 {term}`Result`.
+  The directory structure of a `rachis` {term}`Result`.
   Contains *at least* a root directory (named by {term}`UUID`) and a ``VERSION`` file within that directory.
 
 Artifact
-  A QIIME 2 {term}`Result` that contains data to operate on.
+  A `rachis` {term}`Result` that contains data to operate on.
 
 Artifact class
   A kind of {term}`Artifact` that can exist.
@@ -37,17 +37,17 @@ Conda metapackage
   ([source](https://docs.conda.io/projects/conda-build/en/stable/resources/commands/conda-metapackage.html))
 
 Deployment
-  An installation of QIIME 2 as well as zero-or-more {term}`interfaces <Interface>` and {term}`plugins <Plugin>`.
-  The collection of interfaces and plugins in a deployment can be defined by a {term}`distribution` of QIIME 2.
+  An installation of `rachis` as well as zero-or-more {term}`interfaces <Interface>` and {term}`plugins <Plugin>`.
+  The collection of interfaces and plugins in a deployment can be defined by a {term}`distribution` of `rachis`.
 
 Directory Format
   An object that is a subclass of `qiime2.plugin.DirectoryFormat`.
   A Directory Format represents a particular layout of a directory that contains files and/or arbitrarily nested sub-directories, and defines how the contents must be structured.
 
 Distribution
-  A collection of QIIME 2 plugins that are installed together through a single {term}`conda metapackage`.
+  A collection of `rachis` plugins that are installed together through a single {term}`conda metapackage`.
   These are generally grouped by a theme. For example, the *QIIME 2 distribution* provides a collection of plugins for analysis of microbiome amplicon data, while MOSHPIT (previously the *metagenome distribution*) provides a collection of plugins for analysis of microbiome shotgun metagenomics data.
-  When a distribution is installed, that particular installation of QIIME 2 is an example of a {term}`deployment`.
+  When a distribution is installed, that particular installation of `rachis` is an example of a {term}`deployment`.
 
 DRY
   An acronym of *Don't Repeat Yourself*, and a critical principle of software engineering.
@@ -65,14 +65,14 @@ Framework
   The engine of orchestration that enables QIIME 2 to function together as a cohesive unit.
 
 Galaxy
-  [Galaxy](https://usegalaxy.org) is a browser-based graphical interface used to access bioinformatics (and other data science tools) without having to write command line or other code. QIIME 2 provides a Galaxy interface to support access to plugins through a web browser.
+  [Galaxy](https://usegalaxy.org) is a browser-based graphical interface used to access bioinformatics (and other data science tools) without having to write command line or other code. `rachis` provides a Galaxy interface to support access to plugins through a web browser.
 
 Identifier
   A unique value that denotes an individual sample or feature.
 
 Identity
   Distinguishes a piece of data.
-  QIIME 2 does not consider a rename (like UNIX ``mv``) to change identity, however re-running a command, would change identity.
+  `rachis` does not consider a rename (like UNIX ``mv``) to change identity, however re-running a command, would change identity.
 
 Input
   Data provided to an {term}`action`. Can be an {term}`artifact` or {term}`metadata`.
@@ -84,10 +84,10 @@ Metadata
   Columnar data for annotating additional values to existing data. Operates along Sample IDs or Feature IDs.
 
 Method
-  A method accepts some combination of QIIME 2 {term}`artifacts <Artifact>` and {term}`parameters <Parameter>` as {term}`input`, and produces one or more QIIME 2 artifacts as {term}`output`.
+  A method accepts some combination of `rachis` {term}`artifacts <Artifact>` and {term}`parameters <Parameter>` as {term}`input`, and produces one or more `rachis` artifacts as {term}`output`.
 
 Note
-  A type of {term}`Annotation` that can be added to a QIIME 2 {term}`Result`.
+  A type of {term}`Annotation` that can be added to a `rachis` {term}`Result`.
   This type of {term}`Annotation` can accept inline text or a path to a file whose contents will be written to the associated {term}`Result`, with a limit of 10 MiB.
 
 Output
@@ -105,7 +105,7 @@ Payload
   Data that is meant for primary consumption or interpretation (in contrast to *metadata* which may be useful retrospectively, but is not primarily useful).
 
 Pipeline
-  A pipeline accepts some combination of QIIME 2 {term}`artifacts <Artifact>` and {term}`parameters <Parameter>` as {term}`input`, and produces one or more QIIME 2 {term}`artifacts <Artifact>` and/or {term}`visualizations <Visualization>` as {term}`output`.
+  A pipeline accepts some combination of `rachis` {term}`artifacts <Artifact>` and {term}`parameters <Parameter>` as {term}`input`, and produces one or more `rachis` {term}`artifacts <Artifact>` and/or {term}`visualizations <Visualization>` as {term}`output`.
 
 Plugin
   A discrete module that registers some form of additional functionality with the {term}`framework`, including new {term}`methods <Method>`, {term}`visualizers <Visualizer>`, {term}`formats <Format>`, or {term}`transformers <Transformer>`.
@@ -118,18 +118,18 @@ Primitive Type
   A {term}`type` that is used to communicate parameters to an {term}`interface`.  These are predefined by the {term}`framework` and cannot be extended.
 
 Provenance
-  In the context of QIIME 2, provenance or data provenance refers to the history of how a given {term}`result` was generated.
+  In the context of `rachis`, provenance or data provenance refers to the history of how a given {term}`result` was generated.
   Provenance information describes the host system, the computing environment, Actions performed, parameters passed, primary sources cited, and more.
 
 Provenance Replay
-  The QIIME 2 functionality that enables new executable code to be generated from an existing QIIME 2 {term}`result's <Result>` {term}`provenance`.
+  The `rachis` functionality that enables new executable code to be generated from an existing `rachis` {term}`result's <Result>` {term}`provenance`.
   For additional detail, refer to {cite}`Keefe2023-oy`.
 
 Python 3 API
-  When *the Python 3 API* is referred to in the context of QIIME 2, this refers to the interface that allows users to work with QIIME 2 plugins and actions natively in Python 3 (for example in a Jupyter Notebook environment). This was formerly referred to as the Artifact API.
+  When *the Python 3 API* is referred to in the context of `rachis`, this refers to the interface that allows users to work with `rachis` plugins and actions natively in Python 3 (for example in a Jupyter Notebook environment). This was formerly referred to as the Artifact API.
 
 rachis-cli
-  [rachis-cli](https://github.com/rachis-org/rachis-cli) is the original (and still primary, as of March 2024) command line interface for QIIME 2.
+  [rachis-cli](https://github.com/rachis-org/rachis-cli) is the original (and still primary, as of March 2024) command line interface for `rachis`.
 
 Result
   A generic term for either a {term}`Visualization` or an {term}`Artifact`.
@@ -140,8 +140,8 @@ Semantic Type
   These types may be extended by {term}`plugins<Plugin>`.
 
 Signature
-  A type of {term}`Annotation` that can be added to a QIIME 2 {term}`Result`.
-  This {term}`Annotation` contains a cryptographic signature, providing support to 'self-sign' QIIME 2 {term}`Results <Result>`.
+  A type of {term}`Annotation` that can be added to a `rachis` {term}`Result`.
+  This {term}`Annotation` contains a cryptographic signature, providing support to 'self-sign' `rachis` {term}`Results <Result>`.
   This allows for identity confirmation for who created a particular {term}`Result`.
 
 Single-Use Plugin (SUP)
@@ -155,23 +155,23 @@ Transformer
   A function registered on the {term}`framework` capable of converting data in one {term}`format` into data of another {term}`format`.
 
 Type
-  A term that is used to represent several different ideas in QIIME 2, and which is therefore ambiguous when used on its own.
+  A term that is used to represent several different ideas in `rachis`, and which is therefore ambiguous when used on its own.
   More specific terms are *file type*, *semantic type*, and *data type*. See [](types-of-types) for more information.
 
 UUID
-  Universally Unique IDentifier, in the context of QIIME 2, almost certainly refers to a *Version 4* UUID, which is a randomly generated ID.
+  Universally Unique IDentifier, in the context of `rachis`, almost certainly refers to a *Version 4* UUID, which is a randomly generated ID.
   See this [RFC](https://tools.ietf.org/html/rfc4122) or this [wikipedia entry](https://en.wikipedia.org/wiki/Universally_unique_identifier) for details.
 
 View
   A particular representation of data. This includes on-disk formats and in-memory data structures (objects).
 
 Visualization
-  A QIIME 2 {term}`Result` that contains an interactive visualization.
+  A `rachis` {term}`Result` that contains an interactive visualization.
 
 Visualization (Type)
   The {term}`type` of a {term}`visualization`.
   There are no subtyping relations between this type and any other (it is a singleton) and cannot be extended (because it is a singleton).
 
 Visualizer
-  A visualizer accepts some combination of QIIME 2 {term}`artifacts <Artifact>` and {term}`parameters <Parameter>` as {term}`input`, and produces exactly one {term}`visualization` as {term}`output`.
+  A visualizer accepts some combination of `rachis` {term}`artifacts <Artifact>` and {term}`parameters <Parameter>` as {term}`input`, and produces exactly one {term}`visualization` as {term}`output`.
 ```

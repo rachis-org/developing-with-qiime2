@@ -1,6 +1,6 @@
 (howto-incorporate-r-software)=
 # Incorporate R Software into a Plugin
-Whether you have existing software written in the R programming language that you wish to integrate into a QIIME 2 plugin, or you are more comfortable writing R than writing Python, there are ways to seamlessly use R behind the scenes while retaining all the advantages of a fully functioning QIIME 2 plugin.
+Whether you have existing software written in the R programming language that you wish to integrate into a `rachis` plugin, or you are more comfortable writing R than writing Python, there are ways to seamlessly use R behind the scenes while retaining all the advantages of a fully functioning `rachis` plugin.
 In this guide we will cover the techniques for doing so, along with important considerations that should be made along the way.
 
 ## The Two Main Approahces: Separated or Embedded
@@ -13,17 +13,17 @@ This approach is appropriate when one wishes to make use of pre-existing, stand-
 
 As a concrete example of this approach we will refer to the `q2-dada2` plugin, which can be visited [here](https://github.com/qiime2/q2-dada2).
 DADA2 is an R package that denoises raw sequencing data.
-To make it available to QIIME 2 users, the following steps were followed.
+To make it available to `rachis` users, the following steps were followed.
 
 First, the DADA2 dependency was specified in the `conda-recipe/meta.yaml` file.
-See the documentation about QIIME 2 plugin package structures [here](https://develop.rachis.org/en/latest/plugins/explanations/package-structure.html#plugin-package-explanation) for more information.
+See the documentation about `rachis` plugin package structures [here](https://develop.rachis.org/en/latest/plugins/explanations/package-structure.html#plugin-package-explanation) for more information.
 The DADA2 software has a conda package available through [bioconductor](https://www.bioconductor.org).
 Hosting an R package on a conda channel greatly simplifies the process of dependency installation.
 Therefore, conda packages should be the preferred method of dependency installation.
 However, of course not all R software packages that one might wish to use will have a conda package available.
 Alternative ways of packaging R dependencies are discussed below.
 
-Next, an R script was created by the plugin developers wherein the various DADA2 R functions are called as specified by the over-arching QIIME 2 action.
+Next, an R script was created by the plugin developers wherein the various DADA2 R functions are called as specified by the over-arching `rachis` action.
 This R script was written for two reasons.
 First, DADA2 does not have a command line interface that can be called directly from a shell instance within Python.
 Second, even if DADA2 did have a command line interface, it would likely have still been desirable to have the more granular control over DADA2's function that is afforded by calling them in the R language itself.
@@ -74,7 +74,7 @@ Below are some examples of when one might prefer using one approach over the oth
 - When wrapping mature R packages.
 - When wrapping R software that has a command line interface that you wish to use.
 - When you are more comfortable writing R than Python.
-- When you want the QIIME 2 plugin itself (excluding any included R software) to be as minimal as possible.
+- When you want the `rachis` plugin itself (excluding any included R software) to be as minimal as possible.
 - When you know R and don't have time to learn `rpy2`.
 
 **Embedded**
@@ -83,7 +83,7 @@ Below are some examples of when one might prefer using one approach over the oth
 - When you are more comfortable writing Python than R.
 - When you want to reduce the complexity that arises from maintaining code written in two different programming languages.
 
-## How to Include R Dependencies in QIIME 2 Plugins
+## How to Include R Dependencies in `rachis` Plugins
 ### Conda Packages
 As noted above, by the far most preferrable option is to use conda packages when they are available for the R software that you wish to include as a dependency of your plugin.
 To see whether an R package is available as a conda package your can search for it on [anaconda.org](https://anaconda.org).
@@ -109,7 +109,7 @@ Recently developed R software, smaller/niche R software, and R software that isn
 When this is the case there are a couple of ways forward.
 
 One way is to build a conda package for the R software that you wish to include as a dependency.
-This approach keeps the QIIME 2 plugin installation process as simple as posssible and has the additional benefit that the R package becomes avilable to others as a conda package.
+This approach keeps the `rachis` plugin installation process as simple as posssible and has the additional benefit that the R package becomes avilable to others as a conda package.
 However, this can be a complex process, so it will not be discussed further here.
 Documentation of this process is available [here](https://docs.conda.io/projects/conda-build/en/latest/user-guide/tutorials/building-conda-packages.html).
 

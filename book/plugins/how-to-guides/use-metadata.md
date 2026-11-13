@@ -1,8 +1,8 @@
 (how-to-use-metadata)=
 # How to use Metadata
 
-Metadata (the `qiime2.metadata.Metadata` class, internally) allows users to annotate a QIIME 2 {term}`Result` with study-specific values: age, elevation, body site, pH, etc.
-QIIME 2 offers a consistent API for developers to expose their {term}`Methods <Method>` and {term}`Visualizers <Visualizer>` to user-defined metadata.
+Metadata (the `qiime2.metadata.Metadata` class, internally) allows users to annotate a `rachis` {term}`Result` with study-specific values: age, elevation, body site, pH, etc.
+`rachis` offers a consistent API for developers to expose their {term}`Methods <Method>` and {term}`Visualizers <Visualizer>` to user-defined metadata.
 For more details about how users might create and utilize metadata in their studies, check out the [Metadata In QIIME 2](https://use.rachis.org/en/latest/explanations/metadata/) tutorial.
 
 ````{margin}
@@ -40,7 +40,7 @@ Plugin {term}`Actions <Action>` may also request one or more `MetadataColumns` (
 
 Instances of `MetadataColumn` exist as one of two concrete classes: `NumericMetadataColumn` (`qiime2.metadata.NumericMetadataColumn`) and `CategoricalMetadataColumn` (`qiime2.metadata.CategoricalMetadataColumn`).
 
-By default, QIIME 2 will attempt to infer the type of each metadata column: if the column consists only of numbers or missing data, the column is inferred to be numeric.
+By default, `rachis` will attempt to infer the type of each metadata column: if the column consists only of numbers or missing data, the column is inferred to be numeric.
 Otherwise, if the column contains any non-numeric values, the column is inferred to be categorical.
 Missing data (i.e. empty cells) are supported in categorical columns as well as numeric columns.
 
@@ -116,12 +116,12 @@ Cool!
 
 ## Generating metadata as output from visualizations
 
-In most cases, if you want to output something that looks like metadata from a QIIME 2 action, you should [assign it an artifact class that has a transformer to `Metadata`](artifacts-as-metadata).
+In most cases, if you want to output something that looks like metadata from a `rachis` action, you should [assign it an artifact class that has a transformer to `Metadata`](artifacts-as-metadata).
 However in some cases you may want to output actual metadata.
 In this case, you can create an output for your action of artifact class `ImmutableMetadata`.
 This will generate an artifact containing the metadata that your function provides as output.
 
-`ImmutableMetadata` artifacts can be [viewed as `Metadata`](artifacts-as-metadata), so they can be used anywhere that a typical metadata `.tsv` file can be provided as input in QIIME 2.
+`ImmutableMetadata` artifacts can be [viewed as `Metadata`](artifacts-as-metadata), so they can be used anywhere that a typical metadata `.tsv` file can be provided as input in `rachis`.
 This includes q2-metadata's `tabulate` visualizer.
 Additionally, if you want to obtain a `.tsv` file representation of an `ImmutableMetadata` artifact, you can [export it](https://amplicon-docs.qiime2.org/en/latest/how-to-guides/how-to-export/).
 
