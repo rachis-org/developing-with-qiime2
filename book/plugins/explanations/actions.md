@@ -1,6 +1,6 @@
 # Types of `rachis` Actions
 
-A `rachis` plugin `action` is any operation that accepts parameters and files (:term:`artifact` or metadata) as input, and generates some type of output.
+A [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin `action` is any operation that accepts parameters and files (:term:`artifact` or metadata) as input, and generates some type of output.
 `Actions` are interpreted as "commands" by `rachis` interfaces and come in three flavors:
 
 1. A `Method` accepts some combination of `rachis` `Artifacts` and `Parameters` as input, and produces one or more `rachis` artifacts as output.

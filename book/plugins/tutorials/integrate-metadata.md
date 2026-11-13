@@ -18,7 +18,7 @@ The code that I wrote for this section can be found here: {{ dwq2_integrate_meta
 
 ## The input metadata
 
-In this example, the reference metadata will be a `rachis` metadata file that has reference sequence ids as its identifiers, and some number of additional columns containing the actual metadata.
+In this example, the reference metadata will be a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) metadata file that has reference sequence ids as its identifiers, and some number of additional columns containing the actual metadata.
 For example, the tab-separated text (`.tsv`) metadata file could look like:
 
 ```text

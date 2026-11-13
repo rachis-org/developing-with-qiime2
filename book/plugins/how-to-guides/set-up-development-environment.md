@@ -1,7 +1,7 @@
 (setup-dev-environment)=
 # Set up your development environment
 
-This how-to guide describes how to install and set up a `rachis` development environment.
+This how-to guide describes how to install and set up a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) development environment.
 The development environment you create will be suitable for creating new or contributing to existing `rachis` plugins or interfaces, or contributing to the development of `rachis`.
 
 ```{warning}
@@ -112,7 +112,7 @@ At this stage you should now have a working development environment - time to st
 If you're creating your first plugin, you can now move on to [](plugin-tutorial-intro).
 
 ### Contributing to existing plugins
-If you want to make changes to `rachis`, rachis-cli, or any existing plugins, follow these steps (for the sake of this example, we will focus on the example of contributing to developing ``q2-types``):
+If you want to make changes to `rachis`, [rachis-cli](https://news.rachis.org/en/latest/glossary/#term-rachis-cli), or any existing plugins, follow these steps (for the sake of this example, we will focus on the example of contributing to developing ``q2-types``):
 
 ```bash
 # Grab the package source from the relevant source repository.

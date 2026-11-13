@@ -3,7 +3,7 @@
 
 This document is a placeholder at the moment.
 
-Briefly, `rachis` provides a test harness to simplify a few of the more repetitive parts of testing.
+Briefly, [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) provides a test harness to simplify a few of the more repetitive parts of testing.
 This is the `TestPluginBase` class (`qiime2.plugin.testing.TestPluginBase`).
 
 ## Examples

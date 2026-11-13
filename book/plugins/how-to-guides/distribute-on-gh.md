@@ -1,7 +1,7 @@
 (share-on-github)=
 # Distribute plugins on GitHub
 
-GitHub is a straight-forward way to share your `rachis` plugin.
+GitHub is a straight-forward way to share your [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin.
 This tutorial will walk you through creating a `rachis` plugin from template, and then sharing it with installation instructions on GitHub.
 
 This tutorial assumes that you have `git` and the [GitHub command line interface](https://cli.github.com/) installed on your computer.

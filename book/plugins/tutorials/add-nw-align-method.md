@@ -1,6 +1,6 @@
 # Add a first (real) Method
 
-At the most basic level, a `rachis` {term}`Action` is simply an annotation of a Python function that describes in detail the inputs and outputs to that function.
+At the most basic level, a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`Action` is simply an annotation of a Python function that describes in detail the inputs and outputs to that function.
 Here we'll create a powerful action that illustrates this idea.
 
 The type of action that we'll create is a {term}`method`, meaning that it will take zero or more `rachis` {term}`artifacts <Artifact>` as input, and it will generate one or more `rachis` artifacts as output.
@@ -403,7 +403,7 @@ It's also a good idea to test that invalid input results in a failure, and ideal
 If you're simply wrapping a function, like we are here, you don't need to test the underlying function in detail as that should have been tested already in the library that provides that function.
 (If that's not the case, you should reconsider whether this function is the one that you want to use!)
 
-You also don't need to test things such as whether your method works through rachis-cli, the Python 3 API, and Galaxy.
+You also don't need to test things such as whether your method works through [rachis-cli](https://news.rachis.org/en/latest/glossary/#term-rachis-cli), the Python 3 API, and Galaxy.
 That is functionality that you get for free when developing `rachis` plugins: the developers of `rachis` and the other related tools have already tested this, and this should work as long as you're not adopting any [plugin development antipatterns](plugin-antipatterns).
 
 #### A first test of our plugin action

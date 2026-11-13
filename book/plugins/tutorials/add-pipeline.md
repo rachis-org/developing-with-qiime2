@@ -2,7 +2,7 @@
 
 In this chapter we'll add our first {term}`Pipeline` to our plugin.
 Pipelines allow developers to define workflows composed of Methods and Visualizers that can be run as a single step.
-Pipelines are a type of {term}`Action` in `rachis`, like {term}`Methods <Method>` and {term}`Visualizers <Visualizer>`, but they differ in a few ways.
+Pipelines are a type of {term}`Action` in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), like {term}`Methods <Method>` and {term}`Visualizers <Visualizer>`, but they differ in a few ways.
 
 * Unlike Methods, which exclusively produce one or more {term}`Artifacts <Artifact>` as output, or Visualizers, which exclusively produce one or more {term}`Visualizations <Visualization>` as output, Pipelines create one or more Artifacts *and/or* Visualizations as output.
 * To support calling other Actions from within a Pipeline, the function that is registered as a Pipeline takes `qiime2.Artifact` objects as input.

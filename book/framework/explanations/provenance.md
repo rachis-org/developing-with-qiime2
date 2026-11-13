@@ -1,7 +1,7 @@
 (provenance-explanation)=
 # Decentralized retrospective provenance tracking
 
-`rachis` provides automatic, integrated, and decentralized tracking of analysis metadata, including information about the host system, the computing environment, Actions performed, parameters passed, primary sources cited, and more {cite}`Keefe2023-oy`.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) provides automatic, integrated, and decentralized tracking of analysis metadata, including information about the host system, the computing environment, Actions performed, parameters passed, primary sources cited, and more {cite}`Keefe2023-oy`.
 We describe all of this information about *how an analysis was performed to produce a result* as the result's **provenance**.
 
 The notion of a `rachis` {term}`Result` is central here.
@@ -23,7 +23,7 @@ Retrospective provenance, on the other hand, is captured when the result is gene
 
 ```{note}
 *When and if* `Results` are saved as `.qza` or `.qzv` ZIP archives is dependent on the interface that is being used to run `rachis`.
-For example, results are saved automatically by rachis-cli (`rachis`'s command line interface) every time a user runs a command.
+For example, results are saved automatically by [rachis-cli](https://news.rachis.org/en/latest/glossary/#term-rachis-cli) (`rachis`'s command line interface) every time a user runs a command.
 Results must be saved manually by users of the {term}`Python 3 API`, if they want a `.qza` or `.qzv` ZIP archives (but importantly, provenance will be complete even if some intermediate results are not saved).
 This allows API users to reduce I/O, and keeps things simpler for CLI users.
 ```
@@ -234,7 +234,7 @@ Most Pipelines wrap one or more {term}`Methods<Method>` or {term}`Visualizers<Vi
 Pipeline users are often concerned primarily with ease of use and interpretation, rather than the fine-grained details of the Actions "nested" within the Pipeline.
 With this in mind, provenance viewing interfaces may choose to abstract away nested Actions, displaying only the Pipeline used to run those Actions.
 
-rachis-view works in this way, and the simple graph shown in our [provenance example](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv) is the result of hiding ten nested Actions from view behind the two pipelines that use them.
+[rachis-view](https://news.rachis.org/en/latest/glossary/#term-rachis-view) works in this way, and the simple graph shown in our [provenance example](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv) is the result of hiding ten nested Actions from view behind the two pipelines that use them.
 The user sees only five of the fifteen captured Results, each of which they ran themselves.
 Because the bottom two are pipelines, this view simply but completely represents the provenance of the Archive being viewed.
 

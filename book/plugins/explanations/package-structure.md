@@ -1,7 +1,7 @@
 (plugin-package-explanation)=
 # The structure of `rachis` plugin packages
 
-`rachis` doesn't put restrictions on how you structure the Python package that contains your plugin, but there are some conventions that experienced developers follow.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) doesn't put restrictions on how you structure the Python package that contains your plugin, but there are some conventions that experienced developers follow.
 This *Explanation* article will discuss these conventions in the context of the plugin developed in [](plugin-tutorial-intro).
 
 ````{margin}

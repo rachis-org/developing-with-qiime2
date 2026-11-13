@@ -39,7 +39,7 @@ The new visualizer, `tabulate_las_results` (where `las` is an abbreviation of *l
 Finally, the new pipeline, `search_and_summarize`, will link `local_alignment_search` and `tabulate_las_results` together, returning both the `LocalAlignmentSearchResults` data artifact and the human-readable visualization.
 
 Since you've already done all of this type of work before for other functionality in your plugin, we won't go through this in detail.
-Use this as an opportunity to read and interpret `rachis` plugin code.
+Use this as an opportunity to read and interpret [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin code.
 Review the code added in {{ dwq2_add_parallel_pipeline_commit_1_url }} and add it to your plugin.
 
 ## Add parallel computing support to `search_and_summarize`

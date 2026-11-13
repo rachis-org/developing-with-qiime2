@@ -1,7 +1,7 @@
 (share-on-qiime2-library)=
 # Distribute plugins on rachis-library
 
-Distributing your plugin on rachis-library is a great way to share your plugin with the QIIME 2 community, and we are regularly adding new functionality to make "the Library" more useful for both users and developers.
+Distributing your plugin on [rachis-library](https://news.rachis.org/en/latest/glossary/#term-rachis-library) is a great way to share your plugin with the QIIME 2 community, and we are regularly adding new functionality to make "the Library" more useful for both users and developers.
 
 Having your plugin listed on the Library requires a few specific things, but as long as these are in place it's a simple process.
 
@@ -27,7 +27,7 @@ The *About* section of a GitHub repository.
    Only resources referenced with absolute URLs will load.
 1. Conda environment files must be provided for installation, and they must meet a few formatting requirements.
    This is the highest bar to clear to have your plugin be compatible with rachis-library.
-   * Your repository must include environment YAML files for each `rachis` release you support using the naming scheme `<plugin-name>-rachis-<distro>-<epoch>.yml`.
+   * Your repository must include environment YAML files for each [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) release you support using the naming scheme `<plugin-name>-rachis-<distro>-<epoch>.yml`.
      These files must be located in your repository's `/environment-files` folder.
      More detailed instructions on how to do this are provided in [](facilitating-installation).
      One feature that we're working on adding to the Library is a system that can automatically submit PRs against your plugin repository to add new environment files when new `rachis` releases come out, to help you keep your plugin up-to-date with `rachis` - more on this soon!

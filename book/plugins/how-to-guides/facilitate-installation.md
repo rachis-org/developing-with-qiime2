@@ -4,7 +4,7 @@
 (install-in-existing-distro)=
 ## Installing your plugin on top of an existing `rachis` Distribution (recommended)
 
-The easiest way to instruct users to install your plugin in the context of an existing `rachis` Distribution is to create a conda environment file that they can use to install a specific distribution of `rachis` including your plugin, all while using a single command.
+The easiest way to instruct users to install your plugin in the context of an existing [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) Distribution is to create a conda environment file that they can use to install a specific distribution of `rachis` including your plugin, all while using a single command.
 
 In the top-level directory of your plugin, create the following directory:
 

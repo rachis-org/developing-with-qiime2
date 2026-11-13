@@ -1,6 +1,6 @@
 # *Developing with `rachis`*
 
-**Your guide for writing, testing, and distributing `rachis` plugins, interfaces, and documentation.**
+**Your guide for writing, testing, and distributing [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugins, interfaces, and documentation.**
 
 ```{admonition} Setting up your development environment
 :class: tip, dropdown

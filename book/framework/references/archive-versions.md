@@ -1,6 +1,6 @@
 (archive-versions)=
 # Archive versions
-The structure of `rachis` {term}`archives<Archive>` has evolved as `rachis` has been developed.
+The structure of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`archives<Archive>` has evolved as `rachis` has been developed.
 This section describes each historical version of the `rachis` Archive format, and may be useful to interface developers whose code depends on guarantees made by that format ([source code](https://github.com/rachis-org/rachis/blob/dev/rachis/core/archive/)).
 
 

@@ -1,7 +1,7 @@
 (archive-anatomy)=
 # Anatomy of an Archive
 
-`rachis` stores data in a directory structure called an {term}`Archive`.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) stores data in a directory structure called an {term}`Archive`.
 These archives are zipped to make moving data simple and convenient.
 
 The directory structure has a single root directory named with a {term}`UUID` which serves as the {term}`identity` of the archive.

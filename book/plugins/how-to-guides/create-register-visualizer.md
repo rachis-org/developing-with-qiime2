@@ -1,7 +1,7 @@
 (howto-create-register-visualizer)=
 # Create and register a visualizer
 
-A `Visualizer` accepts some combination of `rachis` `Artifacts` and parameters as input, and produces exactly one `Visualization` as output.
+A `Visualizer` accepts some combination of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) `Artifacts` and parameters as input, and produces exactly one `Visualization` as output.
 Visualizations are visual representations of analytical results (e.g., plots, statistical results, summary tables) and by definition cannot be used as input to other `rachis` methods or visualizers.
 Thus, visualizers can only produce terminal output in a `rachis` analysis.
 

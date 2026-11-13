@@ -1,7 +1,7 @@
 (plugin-tutorial-conclusion)=
 # Conclusion
 
-That's the end of the `rachis` plugin development tutorial, for now.
+That's the end of the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin development tutorial, for now.
 As of this writing (22 August 2024), this tutorial is still in development, and new content is planned.
 You can see a list of content planned for the plugin tutorial on our issue tracker [here](https://github.com/rachis-org/developing-with-qiime2/issues?q=is%3Aissue+is%3Aopen+label%3Aplugins+label%3Atutorial), and more general content planned for the *Plugins* part of *Developing with `rachis`* [here](https://github.com/rachis-org/developing-with-qiime2/issues?q=is%3Aissue+is%3Aopen+label%3Aplugins).
 

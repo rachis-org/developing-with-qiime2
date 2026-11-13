@@ -1,7 +1,7 @@
 (interface-developer-api)=
 # Interface developer API reference
 
-When developing a `rachis` interface, you will use APIs defined in the `qiime2.sdk` submodule.
+When developing a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) interface, you will use APIs defined in the `qiime2.sdk` submodule.
 
 ## Interface development API
 
