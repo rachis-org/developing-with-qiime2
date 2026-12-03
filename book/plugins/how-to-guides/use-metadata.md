@@ -123,5 +123,5 @@ This will generate an artifact containing the metadata that your function provid
 
 `ImmutableMetadata` artifacts can be [viewed as `Metadata`](artifacts-as-metadata), so they can be used anywhere that a typical metadata `.tsv` file can be provided as input in `rachis`.
 This includes q2-metadata's `tabulate` visualizer.
-Additionally, if you want to obtain a `.tsv` file representation of an `ImmutableMetadata` artifact, you can [export it](https://amplicon-docs.qiime2.org/en/latest/how-to-guides/how-to-export/).
+Additionally, if you want to obtain a `.tsv` file representation of an `ImmutableMetadata` artifact, you can [export it](https://docs.qiime2.org/en/latest/how-to-guides/how-to-export/).
 

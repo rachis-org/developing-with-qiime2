@@ -46,7 +46,7 @@ For that reason, canonical targets aren't yet defined.
 
 | Name | Description | Target | URL |
 | ---- | ----------- | ------ | --- |
-| amplicon-docs | QIIME 2 user manual | *no target defined* | <https://amplicon-docs.qiime2.org/> |
+| amplicon-docs | QIIME 2 user manual | *no target defined* | <https://docs.qiime2.org/> |
 | moshpit docs | MOSHPIT user manual | *no target defined* | <https://moshpit.qiime2.org/> |
 | genome-sampler docs | `genome-sampler` documentation | *no target defined* | <https://genome-sampler.readthedocs.io/> |
 | q2-fmt docs | `q2-fmt` documentation | *no target defined* | <https://q2-fmt.readthedocs.io/> |

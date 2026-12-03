@@ -23,7 +23,7 @@ Please [let us know](https://github.com/rachis-org/developing-with-qiime2/issues
 You do not need to read all of these parts to develop with `rachis`.
 If you are interested in creating plugins, then the only part you need to concern yourself with is [](plugin-intro).
 Similarly, if you want to build an interface, you only need [](interface-intro).
-Other parts, such as [](framework-intro) and [](ci-intro), are currently targeted primarily for the development team in the [Caporaso Lab](https://cap-lab.bio).
+Other parts, such as [](framework-intro) and [](ci-intro), are currently targeted primarily for the development team in the [Caporaso Lab](https://www.caplab.dev).
 [](documentation-intro) isn't really written yet, but you will find relevant and up-to-date (as of 2 July 2025) information here if you're interested in writing documentation for developers or users of `rachis`.
 
 

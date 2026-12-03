@@ -269,7 +269,7 @@ las_results, = combine_action(las_results)
 
 Under the hood is where the magic happens here.
 Because we're iterating over a collection of `rachis` Artifacts (the `for` loop above) in a `rachis` `Pipeline`, each `las_result` object is a proxy for a real `rachis` artifact.
-The jobs to create them are distributed as indicated in the user's [`rachis` parallel configuration](https://use.rachis.org/en/latest/references/parallel-configuration.html).
+The jobs to create them are distributed as indicated in the user's [`rachis` parallel configuration](https://use.rachis.org/en/latest/references/parallel-configuration/).
 The code continues executing as if these were real Artifacts, not proxy Artifacts, until something is needed from them.
 At that point, the code will block (i.e., wait) until the proxy Artifacts become real Artifacts, and then continue processing.
 
