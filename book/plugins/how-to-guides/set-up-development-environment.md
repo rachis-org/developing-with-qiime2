@@ -13,14 +13,8 @@ If you expect that you might need help setting up your development environment, 
 
 ## Install Prerequisites
 
-{{ miniconda_url }} provides the ``conda`` environment and package manager, and is currently the only supported way to install `rachis`.
-Follow the instructions for downloading and installing Miniconda.
-
-```{note}
-We are experimentally supporting [miniforge](https://github.com/conda-forge/miniforge) instead of Miniconda.
-miniforge use is more permissive (notably it doesn't ever use Anaconda's `defaults` channel).
-Consider installing and using miniforge instead of Miniconda, and let us know on [the Forum](https://forum.qiime2.org) if you run into any issues.
-```
+[Miniforge](https://github.com/conda-forge/miniforge) provides the ``conda`` environment and package manager, and is the recommended way to install `rachis`.
+Follow the instructions for downloading and installing Miniforge.
 
 After installing and opening a new terminal, make sure you're running the latest version of ``conda``:
 
@@ -81,27 +75,28 @@ You should see something like the following, though the version numbers you'll s
 
 ```
 System versions
-Python version: 3.12.13
-QIIME 2 release: 2026.4
-QIIME 2 version: 2026.4.0.dev0+27.gcb647ee
-q2cli version: 2026.4.0.dev0+2.gcfcff79
+Python version: 3.12.16
+Parsl version: 2026.2.23
+rachis release: 2027.1
+rachis version: 2027.1.0.dev0+28.g0b22992
+rachis-cli version: 2027.1.0.dev0+3.g546881c
 
 Installed plugins
-metadata: 2026.4.0.dev0
-types: 2026.4.0.dev0+2.g3c86994
+metadata: 2027.1.0.dev0
+types: 2027.1.0.dev0+1.g9cc49b9
 
 Application config directory
-/opt/conda/envs/tiny-dev-2026-04-23/var/q2cli
+/opt/conda/envs/tiny-dev-2026-12-02/var/rachis_cli
 
 Config
-Config Source: /opt/conda/envs/tiny-dev-2026-04-23/etc/qiime2_config.toml
+Config Source: /opt/conda/envs/tiny-dev-2026-12-02/etc/qiime2_config.toml
 
 Getting help
 To find help and learning resources, visit https://qiime2.org.
-To get help with configuring and/or understanding QIIME 2 parallelization, visit https://use.rachis.org/en/stable/references/parallel-configuration.html
+To get help with configuring and/or understanding rachis parallelization, visit https://use.qiime2.org/en/stable/references/parallel-configuration.html
 ```
 
-The versions listed here, for QIIME 2, q2cli, q2-types, and q2-metadata are development versions as defined by [versioneer](https://github.com/python-versioneer/python-versioneer), and these indicate that you're working in a QIIME 2 development environment (as opposed to working with a specific release version of QIIME 2).
+The versions listed here, for `rachis`, rachis-cli, q2-types, and q2-metadata are development versions as defined by [versioneer](https://github.com/python-versioneer/python-versioneer), and these indicate that you're working in a `rachis` development environment (as opposed to working with a specific release version of `rachis`).
 
 At this stage you should now have a working development environment - time to start hacking!
 
