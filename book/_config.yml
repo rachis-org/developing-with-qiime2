@@ -5,8 +5,8 @@ exclude_patterns: [_build, Thumbs.db, .DS_Store, "**.ipynb_checkpoints"]
 
 sphinx:
   local_extensions:
-    # resolves {term} roles that book/back-matter/glossary.md doesn't define
-    # against the rachis glossary (intersphinx inventory `rachis`, below)
+    # resolves {term} roles against the rachis glossary (intersphinx
+    # inventory `rachis`, below); this book has no glossary of its own
     rachis_glossary: _ext
   extra_extensions:
     - sphinx.ext.autodoc

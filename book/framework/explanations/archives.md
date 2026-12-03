@@ -20,7 +20,7 @@ type: FeatureTable[Frequency]
 format: BIOMV210DirFmt
 ```
 
-It is possible for `format` to be set as `null` only when `type` is set as `Visualization` (representing a {term}`Visualization (Type)`). 
+It is possible for `format` to be set as `null` only when `type` is set as `Visualization` (representing a {term}`Visualization`). 
 This implies that the `/data/` directory (described below) does not have a schema.
 
 (data-goes-in-data)=
