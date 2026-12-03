@@ -124,7 +124,7 @@ Now that we have a function, `nw_align`, that we want to register as an action i
 #### Define a citation for this action
 
 If the action that you're performing has a relevant citation, adding that during action registration will allow your users to discover what they should be citing when they use your action.
-This is a good way, for example, to ensure that your users know that they should be citing your work (and not just citing QIIME 2).
+This is a good way, for example, to ensure that your users know that they should be citing your work (and not just citing the framework that your plugin builds on).
 
 To associate a citation with our new action, the first thing we'll do is add the bibtex-formatted citation to `q2-dwq2/q2_dwq2/citations.bib`.
 Bibtex is a standard format recognizes by nearly all (or all) citation managers, including Paperpile and EndNote.

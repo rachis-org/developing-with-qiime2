@@ -16,7 +16,7 @@ An Analogy
 ----------
 Suppose we were interested in modeling a system in which there were *hands*,
 *utensils* and *tasks*. We are trying to determine which *utensils* can be used
-to complete which *tasks*. Here *utensils* are like QIIME 2 :term:`artifacts<Artifact>` and *tasks* are QIIME 2 :term:`actions<Action>`.
+to complete which *tasks*. Here *utensils* are like ``rachis`` :term:`artifacts<Artifact>` and *tasks* are ``rachis`` :term:`actions<Action>`.
 Imagine then, that this hand (unlike yours or mine) is not intelligent and will grasp anything to carry out its work without further consideration.
 The *hand* then, represents the computer.
 
@@ -52,7 +52,7 @@ A good type system should be a compromise between the fuzzy (and indistinct) wor
 
 Defining a Type
 ---------------
-In QIIME 2 there are 3 *kinds* of types, all of which use the same underlying grammar.
+In ``rachis`` there are 3 *kinds* of types, all of which use the same underlying grammar.
 Only one of these kinds can be extended, the :term:`Semantic Type`.
 The other two, :term:`Primitive Type` and :term:`Visualization`, are built into the framework.
 
@@ -79,14 +79,14 @@ That's it! Let's define some more:
    Spoon = SemanticType('Spoon')
    Chalk = SemanticType('Chalk')
 
-To let QIIME 2 know that these new types exist, we'll need to register them on
+To let ``rachis`` know that these new types exist, we'll need to register them on
 our :class:`plugin object <qiime2.plugin.Plugin>` with :func:`register_semantic_types<qiime2.plugin.Plugin.register_semantic_types>`:
 
 .. testcode:: utensils
 
    plugin.register_semantic_types(Pencil, Pen, Fork, Spoon, Chalk)
 
-Now QIIME 2 is aware of these types and we can use them.
+Now ``rachis`` is aware of these types and we can use them.
 
 There are only 5 types right now, but imagine we had dozens, it might get a bit
 hard to keep them all straight. To make it easier for us to talk about them, we
@@ -225,7 +225,7 @@ We should :func:`register these<qiime2.plugin.Plugin.register_semantic_types>` b
 
 Primitive Types
 ---------------
-Primitive types are the other main kind of type you'll use in QIIME 2.
+Primitive types are the other main kind of type you'll use in ``rachis``.
 These closely match their associated data types making them simple to work with, but they also have a few
 extra tricks up their sleeves to make it possible to automatically generate rich user :term:`interfaces<Interface>`.
 The purpose of these types is to explain what kinds of parameters can be provided to an :term:`action`.
@@ -496,7 +496,7 @@ We can also evaluate more sophisticated expressions:
    # or more concisely:
    assert      Writing[Pencil | Pen] <= Writing[Pencil | Pen | Chalk]
 
-In QIIME 2, subtyping and equality are *extensional*, meaning that the order and form do not matter, only the meaning.
+In ``rachis``, subtyping and equality are *extensional*, meaning that the order and form do not matter, only the meaning.
 
 In other words, these expressions are the same:
 
@@ -551,7 +551,7 @@ As a matter of practice, it would probably be easier for everyone if "sharpen kn
 
 Intersections
 ^^^^^^^^^^^^^
-There is another kind of type known as the intersection type. Currently QIIME 2 implements this only in a very limited way.
+There is another kind of type known as the intersection type. Currently ``rachis`` implements this only in a very limited way.
 The idea is that you might have an instance that is simultanously many different types. For example, a *spork* is both a fork and a spoon (and good at neither).
 
 Nonetheless, someday you might write something like this:

@@ -11,7 +11,7 @@ Most of our documentation is being built using [Jupyter Book 2](https://next.jup
 ## Resources for documentarians
 
 If you're about to jump into a documentation project, we recommend reading about {{ diataxis }}.
-This approach has guided our restructuring of the QIIME 2 documentation, and (we think!) that it's helping us move toward clearer documentation than we've ever had for the project.
+This approach has guided our restructuring of the [QIIME 2](https://qiime2.org), [MOSHPIT](https://moshpit.qiime2.org), and [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) documentation, and (we think!) that it's helping us move toward clearer documentation than we've ever had for the project.
 
 If you like writing documentation, you may be interested in the [Write the Docs community](https://www.writethedocs.org/).
 They have collected many relevant resources and provide mechanisms for connecting with other documentation authors.

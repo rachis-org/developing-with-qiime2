@@ -1,7 +1,7 @@
 (share-on-qiime2-library)=
 # Distribute plugins on rachis-library
 
-Distributing your plugin on [rachis-library](https://news.rachis.org/en/latest/glossary/#term-rachis-library) is a great way to share your plugin with the QIIME 2 community, and we are regularly adding new functionality to make "the Library" more useful for both users and developers.
+Distributing your plugin on [rachis-library](https://news.rachis.org/en/latest/glossary/#term-rachis-library) is a great way to share your plugin with the [QIIME 2](https://qiime2.org), [MOSHPIT](https://moshpit.qiime2.org), and [`rachis`](https://rachis.org) communities, and we are regularly adding new functionality to make "the Library" more useful for both users and developers.
 
 Having your plugin listed on the Library requires a few specific things, but as long as these are in place it's a simple process.
 

@@ -9,7 +9,7 @@ If you run into issues, please let us know [here](https://github.com/rachis-org/
 
 ```{eval-rst}
 
-QIIME 2 enables you to write *usage examples* that give examples of how plugin actions can be run by your users.
+``rachis`` enables you to write *usage examples* that give examples of how plugin actions can be run by your users.
 It uses `dependency injection <https://en.wikipedia.org/wiki/Dependency_injection>`__
 to generate appropriate usage examples for any interface with a "usage driver".
 You define and register each usage example once,
@@ -102,7 +102,7 @@ depending on implementation details in the usage driver.
 Beyond ensuring that your example is correct and meaningful,
 you don't have to worry about this.
 
-Note that ``UsageInputs`` include both QIIME 2 :term:`Inputs<input>` *and* :term:`parameters<parameter>`.
+Note that ``UsageInputs`` include both ``rachis`` :term:`Inputs<input>` *and* :term:`parameters<parameter>`.
 Metadata must be initialized, but primitive parameters (and collections of parameters) may be passed directly.
 There are examples of this in the `identity_with_metadata_column_get_mdc <https://github.com/rachis-org/rachis/blob/39ac17da01e22057ff38197eb23ad6cca48f4c2e/qiime2/core/testing/examples.py#L178>`__
 and `variadic_input_simple <https://github.com/rachis-org/rachis/blob/39ac17da01e22057ff38197eb23ad6cca48f4c2e/qiime2/core/testing/examples.py#L191>`__
@@ -111,7 +111,7 @@ examples in the framework.
 Registering usage examples
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Like QIIME 2 :term:`Actions<action>`,
+Like ``rachis`` :term:`Actions<action>`,
 the usage examples we have defined must be registered in order to be used.
 
 This registration occurs in ``plugin_setup.py``,
@@ -145,7 +145,7 @@ Testing usage examples
 ~~~~~~~~~~~~~~~~~~~~~~
 You might be wondering how to confirm that your examples are working.
 Great question!
-Support for usage example testing is available via QIIME 2's `TestPluginBase.execute_examples()`
+Support for usage example testing is available via ``rachis``'s `TestPluginBase.execute_examples()`
 and the `results-and-assertions` exposed by the ``UsageVariable`` class
 and optionally implemented in its driver-specific subclasses.
 
@@ -201,7 +201,7 @@ but this hack is clunky, because it's reaching beyond the intended use of this a
                 expression=f'{id}\t{val}'
             )
 
-Asserting correct behavior of QIIME 2 Actions or their underlying python functions
+Asserting correct behavior of ``rachis`` Actions or their underlying python functions
 will probably result in cleaner and more maintainable tests
 than attempting to do the same using usage examples.
 

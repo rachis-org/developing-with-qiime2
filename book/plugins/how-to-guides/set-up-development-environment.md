@@ -6,7 +6,7 @@ The development environment you create will be suitable for creating new or cont
 
 ```{warning}
 `rachis` support for Windows is restricted to Windows Subsystem for Linux (WSL).
-The QIIME 2 development team doesn't have much experience developing `rachis` in the context of Windows.
+Our team doesn't have much experience developing `rachis` in the context of Windows.
 If you're comfortable with creating development environments with WSL, we expect that it should work just fine.
 If you expect that you might need help setting up your development environment, we'll be able to provide better assistance if you're developing on a Linux or macOS system.
 ```

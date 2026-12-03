@@ -19,7 +19,7 @@ You'll also find content in [](framework-explanations) and various other chapter
 Please [let us know](https://github.com/rachis-org/developing-with-qiime2/issues) if you find anything that is inaccurate or outdated.
 ```
 
-**D**eveloping **w**ith **Q**IIME **2** (DWQ2) is split into multiple *Parts* covering topics in `rachis` development, including [](plugin-intro), [](interface-intro), and [](documentation-intro).
+*Developing with `rachis`* is split into multiple *Parts* covering topics in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) development, including [](plugin-intro), [](interface-intro), and [](documentation-intro).
 You do not need to read all of these parts to develop with `rachis`.
 If you are interested in creating plugins, then the only part you need to concern yourself with is [](plugin-intro).
 Similarly, if you want to build an interface, you only need [](interface-intro).
@@ -61,7 +61,7 @@ It does this in a series of sections that focus on different plugin components.
 The template plugin used in [](plugin-tutorial-intro) was derived from [@misialq's plugin template](https://github.com/bokulich-lab/q2-plugin-template).
 
 ## Getting Help
-For the most up-to-date information on how to get help with QIIME 2, as a user or developer, see [here](https://github.com/qiime2/.github/blob/main/SUPPORT.md).
+For the most up-to-date information on how to get help with [QIIME 2](https://qiime2.org), [MOSHPIT](https://moshpit.qiime2.org), and other `rachis`-based tools, as a user or developer, see [here](https://github.com/qiime2/.github/blob/main/SUPPORT.md).
 
 ## Contributing
 To get information on contributing to *Developing with `rachis`*, see [](contributing-to-dwq2).
@@ -72,14 +72,14 @@ This work was funded in part by NIH National Cancer Institute Informatics Techno
 
 This book is built with MyST Markdown and Jupyter Book, which are supported in part with [funding](https://sloan.org/grant-detail/6620) from the Alfred P. Sloan Foundation.
 
-Initial support for the development of QIIME 2 was provided through a [grant](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1565100) from the National Science Foundation.
+Initial support for the development of [QIIME 2](https://news.rachis.org/en/latest/glossary/#term-qiime-2) was provided through a [grant](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1565100) from the National Science Foundation.
 
 ## License
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/rachis-org/developing-with-qiime2/">Developing with <code>rachis</code> (DWQ2)</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://cap-lab.bio">Greg Caporaso and Evan Bolyen</a> is made available under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-ND 4.0 license<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nd.svg?ref=chooser-v1" alt=""></a>.</p>
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/rachis-org/developing-with-qiime2/">Developing with <code>rachis</code></a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.caplab.dev">Greg Caporaso and Evan Bolyen</a> is made available under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-ND 4.0 license<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nd.svg?ref=chooser-v1" alt=""></a>.</p>
 
 The `rachis` plugin [cookiecutter template](https://github.com/caporaso-lab/cookiecutter-qiime2-plugin) is made available under the BSD 3-Clause license.
-Unlike DWQ2, derivative works of that template *are* allowed (i.e., you can build real plugins that you intend to distribute for any purpose, including commercial, from the template).
+Unlike this book, derivative works of that template *are* allowed (i.e., you can build real plugins that you intend to distribute for any purpose, including commercial, from the template).
 
 [^old-docs]: The "old developer documentation", which was previously hosted at `https://dev.qiime2.org`, is now deprecated.
  All content that is still relevant has been ported from that documentation to *Developing with `rachis`*.

@@ -99,7 +99,7 @@ This can lead to arbitrary input files being loaded into artifacts, even if they
 Sometimes this will work fine, but sometimes it will crash and burn in the hands of your users.
 
 If a user provides invalid data that passes through one of these validators, in the best case `rachis` will crash, and most likely with an obscure error message since the `Action(s)` using the data aren't expecting errors in the data (since it has already gone through validation).
-That frustrates users who may walk away with a negative view of your plugin, or a negative view of QIIME 2 as a whole if they are not aware of the differece between QIIME 2 plugins and QIIME 2.
+That frustrates users who may walk away with a negative view of your plugin, or a negative view of [QIIME 2](https://qiime2.org), [MOSHPIT](https://moshpit.qiime2.org), or `rachis` as a whole if they are not aware of the difference between a plugin and the framework it builds on.
 That's bad for everyone.
 Consider how often you go back to use software (e.g., a phone app) that you tried and decided was buggy.
 
