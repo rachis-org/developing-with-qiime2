@@ -8,6 +8,10 @@ build:
     pre_build:
       # Generate the Sphinx configuration for this Jupyter Book so it builds.
       - "jupyter-book config sphinx book/"
+      # The generated conf.py does not put local_extensions on sys.path (only
+      # `jupyter-book build` does). Sphinx runs from book/ with `python -m`,
+      # so a copy of the glossary extension there can be imported.
+      - "cp book/_ext/rachis_glossary.py book/"
 
 conda:
   environment: environment-files/readthedocs.yml
