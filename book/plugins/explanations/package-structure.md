@@ -1,7 +1,7 @@
 (plugin-package-explanation)=
 # The structure of `rachis` plugin packages
 
-[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) doesn't put restrictions on how you structure the Python package that contains your plugin, but there are some conventions that experienced developers follow.
+[`rachis`](https://rachis.org) doesn't put restrictions on how you structure the Python package that contains your plugin, but there are some conventions that experienced developers follow.
 This *Explanation* article will discuss these conventions in the context of the plugin developed in [](plugin-tutorial-intro).
 
 ````{margin}
@@ -51,7 +51,7 @@ q2-dwq2
 ### `q2-dwq2/.copier-answers.yml`
 
 This file contains answers to the Copier prompts that were presented during plugin templating.
-This file is required for [applying updates to your project with Copier](https://copier.readthedocs.io/en/stable/updating/) (which will reduce work needed to keep your plugin current with `rachis`, as we may occasionally make updates to the environment file, GitHub Actions workflows, etc.).
+This file is required for [applying updates to your project with Copier](https://copier.readthedocs.io/en/stable/updating/) (which will reduce work needed to keep your plugin current with [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), as we may occasionally make updates to the environment file, GitHub Actions workflows, etc.).
 You should not edit this file directly.
 
 ### `q2-dwq2/.git`

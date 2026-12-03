@@ -1,7 +1,7 @@
 (plugin-developer-api)=
 # Plugin Development API
 This section details the public API for plugin development.
-Broadly speaking, everything that is necessary to build a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin is
+Broadly speaking, everything that is necessary to build a [`rachis`](https://rachis.org) plugin is
 available in `qiime2.plugin` or `qiime2.metadata`.
 
 ## Individual Topics

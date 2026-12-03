@@ -1,8 +1,8 @@
 (plugin-from-template)=
 # Create your plugin from a template
 
-The easiest way to create a new [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin is using our [Copier template](https://copier.readthedocs.io/en/stable/), which can be found at https://github.com/caporaso-lab/plugin-template.
-Here we'll work through building your `rachis` plugin from this template.
+The easiest way to create a new [`rachis`](https://rachis.org) plugin is using our [Copier template](https://copier.readthedocs.io/en/stable/), which can be found at https://github.com/caporaso-lab/plugin-template.
+Here we'll work through building your [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin from this template.
 
 ## Install the tools needed for templating your plugin
 
@@ -74,7 +74,7 @@ Miscellaneous:
   --help                  Show this message and exit.
 ```
 
-If you'd like to try the action out, you can call your `duplicate-table` action on any `rachis` `FeatureTable[Frequency]` artifact (e.g., you can download one from the QIIME 2 user documentation with [this link](https://gut-to-soil-tutorial.readthedocs.io/en/latest/data/gut-to-soil/asv-table.qza)).
+If you'd like to try the action out, you can call your `duplicate-table` action on any `rachis` `FeatureTable[Frequency]` artifact (e.g., you can download one from the [QIIME 2](https://qiime2.org) user documentation with [this link](https://gut-to-soil-tutorial.readthedocs.io/en/latest/data/gut-to-soil/asv-table.qza)).
 Load your duplicated table with [rachis-view](https://view.rachis.org), and poke through its Provenance to see how data provenance is recorded for your plugin.
 
 ## Initialize a git repository (optional but recommended)

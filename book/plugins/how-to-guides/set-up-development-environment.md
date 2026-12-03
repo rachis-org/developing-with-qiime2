@@ -1,8 +1,8 @@
 (setup-dev-environment)=
 # Set up your development environment
 
-This how-to guide describes how to install and set up a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) development environment.
-The development environment you create will be suitable for creating new or contributing to existing `rachis` plugins or interfaces, or contributing to the development of `rachis`.
+This how-to guide describes how to install and set up a [`rachis`](https://rachis.org) development environment.
+The development environment you create will be suitable for creating new or contributing to existing [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugins or interfaces, or contributing to the development of `rachis`.
 
 ```{warning}
 `rachis` support for Windows is restricted to Windows Subsystem for Linux (WSL).
@@ -33,7 +33,7 @@ conda update conda
 The `rachis` "Tiny Distribution" is a minimal set of `rachis` functionality for building and using plugins through the `rachis` command line, and is intended for use by developers who want a minimal `rachis` environment to work in.
 
 ```{note}
-We recommend starting your development with the "Tiny Distribution", unless you specifically need plugins that are installed in other rachis distributions, such as the QIIME 2 Distribution or MOSHPIT (previously known as the Metagenome Distribution), in which case see [](other-distros).
+We recommend starting your development with the "Tiny Distribution", unless you specifically need plugins that are installed in other rachis distributions, such as the [QIIME 2](https://qiime2.org) Distribution or [MOSHPIT](https://moshpit.qiime2.org) (previously known as the Metagenome Distribution), in which case see [](other-distros).
 ```
 
 ```{note}

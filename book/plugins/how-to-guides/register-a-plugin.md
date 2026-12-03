@@ -1,11 +1,11 @@
 (howto-register-plugin)=
 # Register a `rachis` plugin
 
-This document will describe how to `register` a plugin, allowing this plugin to interact with [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis).
+This document will describe how to `register` a plugin, allowing this plugin to interact with [`rachis`](https://rachis.org).
 
 ## Overview
 
-There are several high-level steps to registering a `rachis` plugin:
+There are several high-level steps to registering a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin:
 
 1. A `rachis` plugin must define one or more Python 3 functions that will be accessible through QIIME.
 2. The plugin must be a Python 3 package that can be installed with `setuptools`.

@@ -1,10 +1,10 @@
 (q2-architecture-overview)=
 # `rachis` architecture overview
 
-The goal of this document is to give the reader a high-level understanding of the components of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), and how they are inter-related.
+The goal of this document is to give the reader a high-level understanding of the components of [`rachis`](https://rachis.org), and how they are inter-related.
 
 
-At the highest level, there are three kinds of components in `rachis`:
+At the highest level, there are three kinds of components in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis):
 
   - The interfaces, which are responsible for translating user intent into action.
   - The framework, whose behavior and purpose will be described in further detail below.

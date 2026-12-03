@@ -1,7 +1,7 @@
 (archive-anatomy)=
 # Anatomy of an Archive
 
-[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) stores data in a directory structure called an {term}`Archive`.
+[`rachis`](https://rachis.org) stores data in a directory structure called an {term}`Archive`.
 These archives are zipped to make moving data simple and convenient.
 
 The directory structure has a single root directory named with a {term}`UUID` which serves as the {term}`identity` of the archive.
@@ -34,7 +34,7 @@ If the archive is an {term}`artifact`, then the payload is determined by the {te
 
 (provenance-goes-in-provenance)=
 ## Provenance Goes In `/provenance/`
-In addition to storing data, `rachis` stores *metadata* including what actions were performed to generate the current `Result`, what versions of `rachis` and other dependencies were used, and what references to cite if the data is used in a publication (for example)
+In addition to storing data, [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) stores *metadata* including what actions were performed to generate the current `Result`, what versions of `rachis` and other dependencies were used, and what references to cite if the data is used in a publication (for example)
 
 As it relates to the archive structure, the `/provenance/` directory is designed to be self-contained and self-referential.
 This means that it duplicates some of the information available in the root of the {term}`archive`, but this simplifies the code responsible for tracking and reading provenance.

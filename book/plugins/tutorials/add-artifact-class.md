@@ -1,8 +1,8 @@
 (plugin-tutorial-add-artifact-class)=
 # Add a new Artifact Class
 
-Now that we've built a basic method and a basic visualizer, let's step into another unique aspect of developing with [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis): defining {term}`artifact classes <artifact class>`.
-*Artifact classes* are closely related to terms you have probably already encountered in the `rachis` ecosystem: {term}`semantic types <semantic type>`, {term}`formats <format>`, and {term}`transformers <transformer>`.
+Now that we've built a basic method and a basic visualizer, let's step into another unique aspect of developing with [`rachis`](https://rachis.org): defining {term}`artifact classes <artifact class>`.
+*Artifact classes* are closely related to terms you have probably already encountered in the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) ecosystem: {term}`semantic types <semantic type>`, {term}`formats <format>`, and {term}`transformers <transformer>`.
 For most of the new `rachis` developers who I've worked with, defining a new artifact class (and the associated semantic type, format(s), and transformer(s)) is the most obscure step.
 However it's what gives `rachis` a lot of its power (for example, its ability to be accessed through different interfaces and to help users avoid analytic errors) and flexibility (for example, its ability to load the same artifact into different data types, depending on what you want to do with it).
 

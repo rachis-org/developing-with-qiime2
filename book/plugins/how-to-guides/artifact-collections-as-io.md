@@ -1,13 +1,13 @@
 (howto-artifact-collections-io)=
 # Use Artifact Collections as Action inputs or outputs
 
-Commands in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) can take collections of Artifacts as singular inputs or return collections of Artifacts as singular outputs.
+Commands in [`rachis`](https://rachis.org) can take collections of Artifacts as singular inputs or return collections of Artifacts as singular outputs.
 They may also take collections of primitives as single parameters.
 
 ## Registering an Action that Takes an Input Collection
 
 Input or parameter collections can be in the form of lists or dictionaries.
-For inputs the type annotation for function registration is the `rachis` artifact class(es) of the Artifacts expected.
+For inputs the type annotation for function registration is the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) artifact class(es) of the Artifacts expected.
 For parameters it is the type of the parameter.
 
 An example of registering collection inputs and parameters is shown below.

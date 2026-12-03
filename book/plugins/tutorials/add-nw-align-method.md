@@ -1,9 +1,9 @@
 # Add a first (real) Method
 
-At the most basic level, a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`Action` is simply an annotation of a Python function that describes in detail the inputs and outputs to that function.
+At the most basic level, a [`rachis`](https://rachis.org) {term}`Action` is simply an annotation of a Python function that describes in detail the inputs and outputs to that function.
 Here we'll create a powerful action that illustrates this idea.
 
-The type of action that we'll create is a {term}`method`, meaning that it will take zero or more `rachis` {term}`artifacts <Artifact>` as input, and it will generate one or more `rachis` artifacts as output.
+The type of action that we'll create is a {term}`method`, meaning that it will take zero or more [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`artifacts <Artifact>` as input, and it will generate one or more `rachis` artifacts as output.
 
 (add-nw-align-method-commit)=
 ```{admonition} tl;dr

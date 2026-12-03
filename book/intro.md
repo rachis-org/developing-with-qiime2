@@ -4,7 +4,7 @@
 
 ```{admonition} Setting up your development environment
 :class: tip, dropdown
-If you just want to find instructions for creating your `rachis` development environment, see [](setup-dev-environment).
+If you just want to find instructions for creating your [`rachis`](https://rachis.org) development environment, see [](setup-dev-environment).
 ```
 
 ```{admonition} Development status of this content
