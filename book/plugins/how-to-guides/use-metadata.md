@@ -1,9 +1,9 @@
 (how-to-use-metadata)=
 # How to use Metadata
 
-Metadata (the `qiime2.metadata.Metadata` class, internally) allows users to annotate a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`Result` with study-specific values: age, elevation, body site, pH, etc.
-`rachis` offers a consistent API for developers to expose their {term}`Methods <Method>` and {term}`Visualizers <Visualizer>` to user-defined metadata.
-For more details about how users might create and utilize metadata in their studies, check out the [Metadata In QIIME 2](https://use.rachis.org/en/latest/explanations/metadata/) tutorial.
+Metadata (the `qiime2.metadata.Metadata` class, internally) allows users to annotate a [`rachis`](https://rachis.org) {term}`Result` with study-specific values: age, elevation, body site, pH, etc.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) offers a consistent API for developers to expose their {term}`Methods <Method>` and {term}`Visualizers <Visualizer>` to user-defined metadata.
+For more details about how users might create and utilize metadata in their studies, check out [*Sample and feature metadata*](https://use.rachis.org/en/latest/explanations/metadata/) in *Using `rachis`*.
 
 ````{margin}
 ```{note}

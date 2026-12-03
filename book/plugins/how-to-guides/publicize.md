@@ -26,14 +26,13 @@ Regardless of how it works, learn from the process and use it to improve your to
 As your tool helps others with their work, their [word-of-mouth](https://en.wikipedia.org/wiki/Word-of-mouth_marketing) and their publications will market your work.
 
 ## rachis-library
-We are currently (23 April 2024) working on a simplified set of tools for sharing your plugins with the QIIME 2 community, and this will ultimately replace [rachis-library](https://library.rachis.org).
-Our end goals are to help you get your software discovered by the large QIIME 2 user community, and to help you make it clear how your tools can be installed, used, and cited.
-It will also enable users to make informed choices about which plugins they want to use by helping them understand if plugins are under active development, if and to what extent they are unit tested, and if they're well-supported by the developers.
-We expect incremental progress on this over the next year.
+[rachis-library](https://library.rachis.org) helps you get your software discovered by the [QIIME 2](https://qiime2.org), [MOSHPIT](https://moshpit.qiime2.org), and [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) user communities, and makes it clear how your tools can be installed, used, and cited.
+See [](share-on-qiime2-library) to learn how to add your plugin.
+We're also working on helping users understand if plugins are under active development, if and to what extent they are unit tested, and if they're well-supported by the developers.
 
 ## Community Contributions on the QIIME 2 Forum
 
-When you create a new `rachis`-based tool and are ready to share it with the QIIME 2 community, we recommend posting a new topic in the [Community Contributions category on the QIIME 2 Forum](https://forum.qiime2.org/c/community-contributions/15).
+When you create a new `rachis`-based tool and are ready to share it with the [QIIME 2](https://news.rachis.org/en/latest/glossary/#term-qiime-2), [MOSHPIT](https://news.rachis.org/en/latest/glossary/#term-moshpit), and `rachis` communities, we recommend posting a new topic in the [Community Contributions category on the QIIME 2 Forum](https://forum.qiime2.org/c/community-contributions/15).
 This is a way to share information on your tool, including what it is and how people can start using it.
 For example, you could include information on the project's website, a brief tutorial, and how users should request technical support.
 

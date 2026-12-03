@@ -9,7 +9,7 @@ There are several namespace considerations to keep in mind when developing
 - {term}`Action` names are **not** globally unique, but rather are namespaced within a plugin's domain.
 - {term}`Semantic types <Semantic Type>`, {term}`artifact classes <artifact class>`, {term}`formats <Format>`, and {term}`transformers <Transformer>` are registered globally, like plugins, again, if you choose to use an existing name, this will prevent users from deploying both offending plugins concurrently.
 
-There are a few strategies the QIIME 2 developers have employed to work within
+There are a few strategies we have employed to work within
 these limits:
 
 - Most {term}`semantic types <semantic type>`, {term}`artifact classes <artifact class>`, {term}`formats <Format>`, and {term}`transformers <Transformer>` are registered in a single {term}`plugin`: [q2-types](https://github.com/qiime2/q2-types).

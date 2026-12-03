@@ -1,6 +1,6 @@
 # User documentation
 
-We recently transitioned from a single source of documentation (previously at `https://docs.qiime2.org`) to multiple sources of documentation: documentation covering distributions; documentation of stand-alone plugins; documentation of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis); and dataset-focused documentations.
+We recently transitioned from a single source of documentation (the [QIIME 2](https://qiime2.org) documentation through release 2024.10, now [archived on Zenodo](https://doi.org/10.5281/zenodo.24082639)) to multiple sources of documentation: documentation covering distributions; documentation of stand-alone plugins; documentation of [`rachis`](https://rachis.org); and dataset-focused documentations.
 You can find more information about this in [this post on the QIIME 2 Forum](https://forum.qiime2.org/t/the-qiime-2-library-stacks/33325).
 You can discover examples of each in the [rachis-library "Stacks"](https://library.rachis.org/docs).
 

@@ -109,7 +109,7 @@ channels:
 - conda-forge
 - bioconda
 dependencies:
-  - qiime2-<target-distribution>
+  - rachis-<target-distribution>
   - pip
   - pip:
     - <repository-name>@git+https://github.com/<owner>/<repository-name>.git@<target-branch>
@@ -117,10 +117,10 @@ dependencies:
 
 With the bracketed terms defined as:
 - `<next-epoch>`: the next `rachis` release epoch.
-QIIME 2 releases are scheduled for the first Wednesday of April and October, so this value is always predictable.
-For example, if the most recent release was 2024.10, your `<next-epoch>` would be 2025.4.
+`rachis` releases follow a fixed quarterly schedule (see [](dev-cycle-structure)), so this value is always predictable.
+For example, if the most recent release was 2026.10, your `<next-epoch>` would be 2027.1.
 - `<target-distribution>`: the `rachis` distribution that your plugin should be installed under (e.g., `qiime2` or `moshpit`).
 - `<target-branch>` (optional): the branch of your repository that testing will be performed against. If not specified, this will default to your repository's *Default branch* (e.g., `main`). If you don't include this, you should leave off the `@` symbol following `.git`.
 
 You can set up any additional GHAs on your repository that you feel will be beneficial to your plugin and general development workflow.
-The actions outlined here are what the QIIME 2 developers recommend having to maintain an active and usable plugin.
+The actions outlined here are what we recommend having to maintain an active and usable plugin.
