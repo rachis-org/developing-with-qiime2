@@ -36,7 +36,7 @@ Among the benefits of this model are:
 
 - Analyses are fully reproducible.
 - Analyses self-document, reducing the reliance on the (possibly incomplete or incomprehensible) notes of the individual who ran the analysis.
-  For example, q2view produces directed provenance graphs, [like this one](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv), that allow any consummer of that result to understand exactly how it was created.
+  For example, q2view produces directed provenance graphs, [like this one](https://view.rachis.org/provenance/?src=https%3A%2F%2Fgut-to-soil-tutorial.readthedocs.io%2Fen%2F2026.10%2Fdata%2Fgut-to-soil%2Fasv-table.qzv), that allow any consummer of that result to understand exactly how it was created.
 - `rachis` Artifacts bring their citations with them.
 - Methods-section text could theoretically be generated from a collection of `rachis` Artifacts. (If you're interested in contributing that functionality, please feel free to get in touch - large language models (LLMs) should make this easier than ever!)
 - Analyses are automatically replay-able {cite}`Keefe2023-oy`, meaning that you can generate new code from existing results.
@@ -88,6 +88,7 @@ That directory contains:
   (This includes "passthrough" citations like those registered to transformers, regardless of the plugin where they are registered.)
 - `action/action.yaml`: A YAML description of the Action and its environment (i.e., the stuff we care most about).
 - `action/metadata.tsv` or other data files (optional): Data captured to provide additional Action context.
+- `conda-env.yaml`: The packages in the conda environment where the Action was run (see [](archive-version-7)).
 
 ### The `action.yaml` file
 
@@ -97,7 +98,7 @@ The `action.yaml` files are broken into three top-level sections, in this order:
 - `action`: Action type, plugin, action, inputs, parameters, etc.
 - `environment`: a description of the system and the Python environment where this action was executed
 
-The sample Visualization we're referring to can be viewed [here](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv).
+The sample Visualization we're referring to can be viewed [here](https://view.rachis.org/provenance/?src=https%3A%2F%2Fgut-to-soil-tutorial.readthedocs.io%2Fen%2F2026.10%2Fdata%2Fgut-to-soil%2Fasv-table.qzv).
 That link will open directly to the *Provenance* tab where you can click on the bottom square in that provenance graph (not the circle within the square!) to cross-reference the information provided here.
 
 #### The `execution` block
@@ -106,15 +107,18 @@ High-level information about this action and its run time.
 
 ```yaml
 execution:
-    uuid: 3611a0c1-e5c5-4308-ac92-ebb5968ebafb
+    uuid: a6e6a0f8-76b1-4726-a7bb-e36e1b77bef2
     runtime:
-        start: 2021-04-21T14:42:16.469998-07:00
-        end: 2021-04-21T14:42:21.080381-07:00
-        duration: 4 seconds, and 610383 microseconds
+        start: 2026-11-24T13:01:21.663810+00:00
+        end: 2026-11-24T13:01:22.203168+00:00
+        duration: 539358 microseconds
+    execution_context:
+        type: synchronous
 ```
 
 - Datetimes are formatted as [ISO 8601 timestamps](https://docs.python.org/3/library/datetime.html#datetime.datetime.isoformat).
 - The `uuid` field captured here is a UUID V4 representing this *Execution*, and *not the Result* it produced.
+- `execution_context` describes how the Action was executed: synchronously, asynchronously, or in parallel using Parsl (see [](archive-version-6)).
 
 (unique-ids)=
 ```{admonition} Unique IDs
@@ -131,11 +135,11 @@ Terminal pipeline Results are redundant "aliases" of "real" Results nested withi
 The `alias-of` UUID in the terminal/"alias" Result points to this "real" inner result.
 Further details are provided in [](pipeline-provenance).
 
-The `unweighted_unifrac_emperor.qzv` described here has three different IDs:
+The `asv-table.qzv` described here has three different IDs:
 
 - The Result UUID, in `metadata.yaml`, which is unique to this Result.
 - The Execution UUID, in `action.yaml`'s `execution` block, which is unique to this Action's current execution, and present in all Archives produced during this Actions's current execution.
-  All Results from a given run of an `Action` (`core-metrics-phylogenetic`, in our current example) share this ID.
+  All Results from a given run of an `Action` (`feature-table summarize`, in our current example) share this ID.
 - The `alias-of` UUID, in `action.yaml`'s `action` block, which is the Result UUID of the "inner" Visualization created during a `Pipeline` execution that is aliased by this Result.
   (Remember that a {term}`Pipeline` is a type of {term}`Action`.)
 
@@ -152,17 +156,14 @@ Details about the action, including action and plugin names, inputs and paramete
 ```yaml
 action:
     type: pipeline
-    plugin: !ref 'environment:plugins:diversity'
-    action: core_metrics_phylogenetic
+    plugin: !ref 'environment:plugins:feature-table'
+    action: summarize
     inputs:
-    -   table: 34b07e56-27a5-4f03-ae57-ff427b50aaa1
-    -   phylogeny: a10d5d44-62c7-4322-afbe-c9811bcaa3e6
+    -   table: 7d516e07-98e0-4b54-9ad2-b9a4feaeae3b
     parameters:
-    -   sampling_depth: 1103
     -   metadata: !metadata 'metadata.tsv'
-    -   n_jobs_or_threads: 1
-    output-name: unweighted_unifrac_emperor
-    alias-of: 2adb9f00-a692-411d-8dd3-a6d07fc80a01
+    output-name: summary
+    alias-of: eb501b16-3580-4aab-ba25-402ae8303691
 ```
 
 - The `type` field describes the *type of the Action*: a {term}`Method`, {term}`Visualizer`, or {term}`Pipeline`.
@@ -188,42 +189,40 @@ For this reason, per-Action logging of system characteristics is useful.
 - `python`: python version details, as captured by `sys.version`.
 - `framework`: Details about the `rachis` version used to perform this Action.
 - `plugin`: The `rachis` plugin, its version, and registered source web site.
-- `python-packages`: Package names and version numbers for all packages in the global `working_set` of the active Python distribution, as collected by [pkg_resources](https://setuptools.readthedocs.io/en/latest/pkg_resources.html#workingset-objects).
+- `python-packages`: Package names and version numbers for all packages installed in the active Python environment, as collected by [importlib.metadata](https://docs.python.org/3/library/importlib.metadata.html#distributions).
 
-```{warning}
-`rachis` currently captures only Python package information in the environment block, and therefore doesn't collect complete information about the environment.
-We plan to expand this to include all relevant packages in the environment regardless of language.
-See [GitHub issue #587](https://github.com/rachis-org/rachis/issues/587) if you are interested in contributing to this effort.
+```{note}
+The environment block captures only Python packages.
+Every package in the conda environment, regardless of language, is captured in the `conda-env.yaml` file in the same provenance directory (see [](archive-version-7)).
 ```
 
 ```yaml
 environment:
-    platform: macosx-10.9-x86_64
+    platform: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
     python: |-
-        3.8.8 | packaged by conda-forge | (default, Feb 20 2021, 16:12:38)
-        [Clang 11.0.1 ]
+        3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]
     framework:
-        version: 2021.4.0
+        version: 2026.10.1
         website: https://qiime2.org
         citations:
-        - !cite 'framework|qiime2:2021.4.0|0'
+        - !cite 'framework|rachis:2026.10.1|0'
     plugins:
-        diversity:
-            version: 2021.4.0
-            website: https://github.com/qiime2/q2-diversity
+        feature-table:
+            version: 2026.10.0
+            website: https://github.com/qiime2/q2-feature-table
     python-packages:
-        zipp: 3.4.1
-        xopen: 1.1.0
+        altair: 6.3.0
+        annotated-doc: 0.0.5
 
         ...
 
-        q2-dada2: 2021.4.0
-        q2-composition: 2021.4.0
-        q2-alignment: 2021.4.0
+        q2-alignment: 2026.10.0
+        q2-boots: 2026.10.0
+        q2-composition: 2026.10.0
 
         ...
 
-        alabaster: 0.7.12
+        zlib-ng: 1.0.0
 ```
 
 (pipeline-provenance)=
@@ -234,21 +233,22 @@ Most Pipelines wrap one or more {term}`Methods<Method>` or {term}`Visualizers<Vi
 Pipeline users are often concerned primarily with ease of use and interpretation, rather than the fine-grained details of the Actions "nested" within the Pipeline.
 With this in mind, provenance viewing interfaces may choose to abstract away nested Actions, displaying only the Pipeline used to run those Actions.
 
-[rachis-view](https://news.rachis.org/en/latest/glossary/#term-rachis-view) works in this way, and the simple graph shown in our [provenance example](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv) is the result of hiding ten nested Actions from view behind the two pipelines that use them.
-The user sees only five of the fifteen captured Results, each of which they ran themselves.
-Because the bottom two are pipelines, this view simply but completely represents the provenance of the Archive being viewed.
+[rachis-view](https://news.rachis.org/en/latest/glossary/#term-rachis-view) works in this way, and the simple graph shown in our [provenance example](https://view.rachis.org/provenance/?src=https%3A%2F%2Fgut-to-soil-tutorial.readthedocs.io%2Fen%2F2026.10%2Fdata%2Fgut-to-soil%2Fasv-table.qzv) is the result of hiding one nested Action, `_summarize`, from view behind the `summarize` pipeline that runs it.
+The graph shows four of the five captured Results, all of them created by Actions that were run directly rather than inside a pipeline.
+Because the bottom one is a pipeline, this view simply but completely represents the provenance of the Archive being viewed.
 
 This is possible because `rachis` captures redundant "terminal" pipeline outputs that alias the "real" pipeline outputs nested in provenance.
 These terminal outputs are of the same {term}`artifact class` as the Results they alias, but capture provenance details at the scope of the Pipeline, rather than at the scope of the Method or Visualizer they alias.
 
 #### Pipeline provenance example
 
-This Artifact's root-level `metadata.yaml`, which can be accessed by clicking the circle within the bottom box of our [example provenance DAG](https://view.rachis.org/provenance/?src=https%3A%2F%2Fdocs.qiime2.org%2F2021.4%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted_unifrac_emperor.qzv), tells us it's a Visualization:
+This Artifact's root-level `metadata.yaml`, which can be accessed by clicking the circle within the bottom box of our [example provenance DAG](https://view.rachis.org/provenance/?src=https%3A%2F%2Fgut-to-soil-tutorial.readthedocs.io%2Fen%2F2026.10%2Fdata%2Fgut-to-soil%2Fasv-table.qzv), tells us it's a Visualization:
 
 ```yaml
-uuid: 87058ae3-e168-4e2f-a416-81b130d538c3
+uuid: 1be4fe0a-e33d-49d6-a9c1-e2338985e1fb
 type: Visualization
 format: null
+data-size: 1.2 MiB
 ```
 
 Next, clicking on the box (rather than the circle within the box) lets us view the `action.yaml` contents.
@@ -260,36 +260,30 @@ Finally, we see the `alias-of` key, whose value is the UUID of the nested "real"
 ```yaml
 action:
     type: pipeline
-    plugin: !ref 'environment:plugins:diversity'
-    action: core_metrics_phylogenetic
+    plugin: !ref 'environment:plugins:feature-table'
+    action: summarize
     inputs:
-    -   table: 34b07e56-27a5-4f03-ae57-ff427b50aaa1
-    -   phylogeny: a10d5d44-62c7-4322-afbe-c9811bcaa3e6
+    -   table: 7d516e07-98e0-4b54-9ad2-b9a4feaeae3b
     parameters:
-    -   sampling_depth: 1103
     -   metadata: !metadata 'metadata.tsv'
-    -   n_jobs_or_threads: 1
-    output-name: unweighted_unifrac_emperor
-    alias-of: 2adb9f00-a692-411d-8dd3-a6d07fc80a01
+    output-name: summary
+    alias-of: eb501b16-3580-4aab-ba25-402ae8303691
 ```
 
-If we were to extract this `.qzv` (e.g., by opening it with an unzip utility), we could use this `alias-of` UUID to drill down into `provenance/artifacts/2adb9.../` to find the `action.yaml` of the aliased Visualization.
+If we were to extract this `.qzv` (e.g., by opening it with an unzip utility), we could use this `alias-of` UUID to drill down into `provenance/artifacts/eb501.../` to find the `action.yaml` of the aliased Visualization.
 There, the action type would be a `visualizer`, and the `inputs` and `parameters` would be those passed to the *Visualizer* within the Pipeline.
-Notably, neither the Visualizer node shown below, nor its PCoA input, are visible in the provenance graph linked above, because they are neither inputs to nor terminal outputs from the containing `Pipeline`.
+Notably, the Visualizer node shown below is not visible in the provenance graph linked above, because it is neither an input to nor a terminal output from the containing `Pipeline`; its `table` input is visible only because the same table is the Pipeline's input.
 
 
 ```yaml
 action:
     type: visualizer
-    plugin: !ref 'environment:plugins:emperor'
-    action: plot
+    plugin: !ref 'environment:plugins:feature-table'
+    action: _summarize
     inputs:
-    -   pcoa: 93224813-ed5d-42b5-a983-cd4015db31da
+    -   table: 7d516e07-98e0-4b54-9ad2-b9a4feaeae3b
     parameters:
-    -   metadata: !metadata 'metadata.tsv'
-    -   custom_axes: null
-    -   ignore_missing_samples: false
-    -   ignore_pcoa_features: false
+    -   sample_metadata: !metadata 'sample_metadata.tsv'
     output-name: visualization
 ```
 
@@ -299,7 +293,7 @@ action:
   Each Result has its own normal provenance directory.
 - "Terminal" pipeline outputs are aliases, mirroring inner Actions.
 - Different terminal outputs from the same pipeline will (generally) have different alias-of's, *because they are aliasing different inner nodes*.
-  For example, a Visualization aliases a Visualization, while the terminal PCoA results point to the inner PCoA results, and these inner Results have different UUIDs.
+  For example, the Visualization from `summarize` aliases the Visualization created by `_summarize`, while its sample and feature frequency tables alias the tables created by `tabulate_sample_frequencies` and `tabulate_feature_frequencies`, and these inner Results have different UUIDs.
 - Pipelines may wrap pipelines, so an arbitrary number of levels of nesting and aliasing are possible.
   Tools that aim to work with nested provenance will likely have to traverse from the terminal node.
   The traversal algorithm is discussed [here](https://github.com/qiime2/dev-docs/pull/44#discussion_r673329452). (Want to port that content over? Get in touch!).
