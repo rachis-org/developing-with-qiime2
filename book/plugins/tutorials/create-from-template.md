@@ -27,7 +27,7 @@ During the plugin templating process, you'll be prompted for information on your
 For the questions about the *Target distribution* and whether you're *targeting the stable or latest development `rachis` release*, use the default values unless you have a specific reason not to.
 For all of the other questions, feel free to customize your plugin by providing whatever values you'd like.
 
-The plugin I'm going to create will be called `q2-dwq2` (for *Developing with QIIME 2*).
+The plugin I'm going to create will be called `q2-dwq2` (for *Developing with QIIME 2*, the original name of this book).
 After you've answered all of the questions, your plugin should have been successfully created and be ready to be installed and used.
 
 ```{note}
