@@ -5,10 +5,15 @@ with mystmd, whose objects.inv lists each glossary term as a `std:label` entry n
 `term-<term in lowercase>`, while Sphinx's {term} role looks for `std:term`
 entries, so intersphinx alone does not resolve {term} roles against it.
 
-This extension handles Sphinx's `missing-reference` event: a {term} role that the
-book's own glossary does not define is linked to the matching entry in the
+This extension handles Sphinx's `missing-reference` event: the book has no glossary
+of its own, so every {term} role is linked to the matching entry in the
 intersphinx inventory named `rachis` (see `intersphinx_mapping` in _config.yml).
-Terms that neither glossary defines still produce Sphinx's usual warning.
+A term that the rachis glossary doesn't define still produces Sphinx's usual
+warning.
+
+The handler runs before intersphinx's own (priority 400, intersphinx uses the
+default 500). Otherwise intersphinx resolves terms that Python's glossary also
+defines (annotation, method, parameter, type) to docs.python.org.
 """
 from docutils import nodes
 
@@ -31,5 +36,5 @@ def resolve_term(app, env, node, contnode):
 
 def setup(app):
     app.setup_extension('sphinx.ext.intersphinx')
-    app.connect('missing-reference', resolve_term)
+    app.connect('missing-reference', resolve_term, priority=400)
     return {'parallel_read_safe': True, 'parallel_write_safe': True}

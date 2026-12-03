@@ -15,8 +15,8 @@ The complete code that I developed to add this action to my plugin can be found 
 
 ## Pairwise sequence alignment
 
-One of the most fundamental algorithms in bioinformatics is {term}`pairwise sequence alignment`.
-{term}`Pairwise sequence alignment` forms the basis of [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi), many genome assemblers, phylogenetic inference from molecular sequence data, assigning taxonomy to environmental DNA sequences, and so much more.
+One of the most fundamental algorithms in bioinformatics is pairwise sequence alignment.
+Pairwise sequence alignment forms the basis of [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi), many genome assemblers, phylogenetic inference from molecular sequence data, assigning taxonomy to environmental DNA sequences, and so much more.
 The first real action that we'll add to our plugin is a method that performs pairwise sequence alignment using the Needleman-Wunsch global pairwise alignment algorithm {cite}`Needleman1970`.
 
 You don't need to understand how the NW algorithm works interally to implement our method, because we're going to work with a Python function that implements the algorithm for us.
