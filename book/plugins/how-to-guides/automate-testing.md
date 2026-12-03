@@ -5,14 +5,14 @@ Automating testing of your plugin is a good way to ensure that you are alerted t
 This How-to guide provides instructions on automating testing of your plugin using GitHub Actions, and assumes that have configured installation of your plugin as described in [](facilitating-installation).
 
 ```{important}
-You will need to adjust the environment file versions in the two Github Actions described below with each new [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) release.
+You will need to adjust the environment file versions in the two Github Actions described below with each new [`rachis`](https://rachis.org) release.
 These are specified as `ci-<repository-name>` and `cron-<repository-name>` in the text below.
 We plan to develop functionality as part of [rachis-library](https://news.rachis.org/en/latest/glossary/#term-rachis-library) that will help to automate this process for plugin developers, but as of now (16 August 2024) this process is manual.
 ```
 
 ## Automated Testing using Continuous Integration (CI) and Github Actions (GHA)
 
-The weekly development builds of the `rachis` distributions can help you make sure your code stays current with the distribution(s) you are targeting as you can automate your testing against them.
+The weekly development builds of the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) distributions can help you make sure your code stays current with the distribution(s) you are targeting as you can automate your testing against them.
 [](setup-dev-environment) will help you install the most recent successful development metapackage build (again, usually weekly, but sometimes the builds fail and take time to debug).
 
 There are a couple of things that we recommend implementing to help you ensure that your plugin remains compatible within the `rachis` ecosystem (discussed below).

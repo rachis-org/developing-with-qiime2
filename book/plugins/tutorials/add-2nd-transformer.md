@@ -2,7 +2,7 @@
 # Add a second transformer
 
 A couple of sections back (in [](plugin-tutorial-add-artifact-class)), I noted that adding transformers was an obscure step for a lot of new plugin developers.
-Let's circle back to that now with the goal of developing a better understanding of the role of transformers in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), and also to simplify the code for generating usage examples that we just wrote.
+Let's circle back to that now with the goal of developing a better understanding of the role of transformers in [`rachis`](https://rachis.org), and also to simplify the code for generating usage examples that we just wrote.
 
 Take a minute to review the helper function we defined in our `_examples.py` file, and try to describe in a sentence or two what that code is doing.
 Here it is again, for reference:
@@ -16,7 +16,7 @@ def _create_seq_artifact(seq: skbio.DNA):
 
 ```{dropdown} Here's my description of what this is doing, but come up with your own before looking at this.
 
-This code is transforming (or converting) an `skbio.DNA` object into a `q2_dwq2.SingleRecordDNAFASTAFormat` object, and then importing that format into a `rachis` artifact.
+This code is transforming (or converting) an `skbio.DNA` object into a `q2_dwq2.SingleRecordDNAFASTAFormat` object, and then importing that format into a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) artifact.
 ```
 
 Transformers in `rachis` are designed to handle converstions between objects behind the scenes, so that users don't ever have to think about this, and developers can think about it as infrequently as possible.

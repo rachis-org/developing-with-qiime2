@@ -2,7 +2,7 @@
 
 In this chapter we'll add our first {term}`Pipeline` to our plugin.
 Pipelines allow developers to define workflows composed of Methods and Visualizers that can be run as a single step.
-Pipelines are a type of {term}`Action` in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), like {term}`Methods <Method>` and {term}`Visualizers <Visualizer>`, but they differ in a few ways.
+Pipelines are a type of {term}`Action` in [`rachis`](https://rachis.org), like {term}`Methods <Method>` and {term}`Visualizers <Visualizer>`, but they differ in a few ways.
 
 * Unlike Methods, which exclusively produce one or more {term}`Artifacts <Artifact>` as output, or Visualizers, which exclusively produce one or more {term}`Visualizations <Visualization>` as output, Pipelines create one or more Artifacts *and/or* Visualizations as output.
 * To support calling other Actions from within a Pipeline, the function that is registered as a Pipeline takes `qiime2.Artifact` objects as input.
@@ -10,7 +10,7 @@ Pipelines are a type of {term}`Action` in [`rachis`](https://news.rachis.org/en/
 * Also in support of calling other Actions from within a Pipeline, functions registered as Pipelines need to interact with a {term}`deployment's <Deployment>` {term}`Plugin Manager`, while the functions registered as `Methods` and `Visualizers` never interact with a Plugin Manager directly.
  Functions registered as Pipelines do this by taking an object that enables this communication, called `ctx` (short for *context*) by convention, as their first argument.
 * Pipelines provide formal support for parallel computing, unlike Methods or Visualizers which can only provide access to parallel computing support that they define (such as providing access to multi-threaded execution of external applications that they run).
- As a result, Pipelines are critical for supporting workflows that are computationally expensive in `rachis`.
+ As a result, Pipelines are critical for supporting workflows that are computationally expensive in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis).
 
 In this section, we'll develop our first simple Pipeline which will chain the `nw-align` and `summarize-alignment` {term}`Actions <Action>` that we previously wrote together in a new action that produces the alignment and the alignment summary from one command call.
 This will illustrate how to use Pipelines to simplify common workflows for your users.

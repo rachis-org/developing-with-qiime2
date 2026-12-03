@@ -1,8 +1,8 @@
 (plugin-how-to-maximize-compatibility)=
 # Maximize compatibility between your plugin(s) and existing `rachis` distribution(s)
 
-You can build your [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) tools in your own way.
-Your new tool doesn't need to live in the [QIIME 2 GitHub organization](https://github.com/qiime2) or be part of one of the `rachis` distributions developed and maintained in the [Caporaso Lab](https://cap-lab.bio).
+You can build your [`rachis`](https://rachis.org) tools in your own way.
+Your new tool doesn't need to live in the [QIIME 2 GitHub organization](https://github.com/qiime2) or be part of one of the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) distributions developed and maintained in the [Caporaso Lab](https://www.caplab.dev).
 
 If you want your `rachis` plugin(s) or other tools to work with existing `rachis` {term}`distribution(s) <Distribution>`, your focus should be on maximizing compatibility between your plugin(s) and the relevant `rachis` distribution(s).
 To do this, you can observe the {term}`artifact classes <Artifact class>` that are used in the target distribution(s), and make your functionality compatible with those.

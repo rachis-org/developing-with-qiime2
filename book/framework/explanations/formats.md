@@ -1,10 +1,10 @@
 (formats-explanation)=
 # File Formats and Directory Formats
 
-{term}`Formats <Format>` in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) are on-disk representations of data.
+{term}`Formats <Format>` in [`rachis`](https://rachis.org) are on-disk representations of data.
 When associated with an {term}`artifact class`, they define how data are stored in or read from the `data/` directory of {term}`artifacts <Artifact>`.
 
-`rachis` doesn't have much of an opinion on how data should be represented or stored, so long as it *can* be represented or stored in an {term}`archive`.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) doesn't have much of an opinion on how data should be represented or stored, so long as it *can* be represented or stored in an {term}`archive`.
 
 ## File Formats
 

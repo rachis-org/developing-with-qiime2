@@ -12,7 +12,7 @@ More information on how to create and format a release environment file can be f
 ``````
 
 A GitHub workflow is included upon creation of your plugin (using our plugin template) that will automatically run when a new GitHub release is published on your plugin's repository.
-This workflow will mint a new *release* environment file that includes the latest [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) release of the given distribution you specified upon plugin creation, as well as the newly minted release version of your plugin.
+This workflow will mint a new *release* environment file that includes the latest [`rachis`](https://rachis.org) release of the given distribution you specified upon plugin creation, as well as the newly minted release version of your plugin.
 Once this new environment file is created, a pull request will be opened on your plugin's repository that contains these changes.
 An additional automated check will then run to test that installation of this newest version of your plugin, and a comment will be added on that pull request that will provide the status of this check (either success or failure).
 

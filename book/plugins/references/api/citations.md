@@ -1,6 +1,6 @@
 (Citations-api-docs)=
 # Citations
-[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) can automatically track citations as a user performs an analysis.
+[`rachis`](https://rachis.org) can automatically track citations as a user performs an analysis.
 This is done via <project:#CitationRecord> and lists of them
 (<inv:python:py:class:#list> and <project:#Citations>).
 

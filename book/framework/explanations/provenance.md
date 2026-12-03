@@ -1,10 +1,10 @@
 (provenance-explanation)=
 # Decentralized retrospective provenance tracking
 
-[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) provides automatic, integrated, and decentralized tracking of analysis metadata, including information about the host system, the computing environment, Actions performed, parameters passed, primary sources cited, and more {cite}`Keefe2023-oy`.
+[`rachis`](https://rachis.org) provides automatic, integrated, and decentralized tracking of analysis metadata, including information about the host system, the computing environment, Actions performed, parameters passed, primary sources cited, and more {cite}`Keefe2023-oy`.
 We describe all of this information about *how an analysis was performed to produce a result* as the result's **provenance**.
 
-The notion of a `rachis` {term}`Result` is central here.
+The notion of a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`Result` is central here.
 Whenever an {term}`Action` is performed on some data with `rachis`, the framework captures relevant metadata about the action and environment in a {term}`Result` object, which is backed by an {term}`Archive`.
 If that Result is saved as a `.qza` or `.qzv`, the captured provenance data persists within that zip archive.
 [](provenance-goes-in-provenance) contains a detailed discussion of the file structure which holds provenance metadata.

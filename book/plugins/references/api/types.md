@@ -22,7 +22,7 @@
 ```
 
 ## Primitive types
-These are types that all [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) interfaces will recognize and generate
+These are types that all [`rachis`](https://rachis.org) interfaces will recognize and generate
 user affordances for.
 
 ### Basic types

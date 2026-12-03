@@ -1,7 +1,7 @@
 # Add a first Visualizer
 
 In the last section we created a first method for our plugin which performed pairwise alignment of DNA sequences.
-We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis).
+We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from [`rachis`](https://rachis.org).
 In this lesson we'll address that by adding a simple {term}`Visualizer` to our plugin which takes a `TabularMSA` artifact as input (which is what our previous action generated as output), and generates a `Visualization` that we can review using [rachis-view](https://view.rachis.org).
 
 (add-alignment-visualizer-commit)=
@@ -13,7 +13,7 @@ The complete code that I developed to add this visualizer to my plugin can be fo
 ## Write the visualizer function
 
 As with adding our alignment method, the first thing we'll do to define a new visualizer is write the underlying Python function.
-Visualizer functions, at a minimum, take an `output_dir` (directory where output files should be written) as a string as input, but they also generally take one or more `rachis` artifacts, as well as metadata, as input.
+Visualizer functions, at a minimum, take an `output_dir` (directory where output files should be written) as a string as input, but they also generally take one or more [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) artifacts, as well as metadata, as input.
 Our action will take the sequence alignment artifact that we generated as input, in addition to the `output_dir` parameter.
 
 The main function of a visualizer is to write some content to `output_dir`.

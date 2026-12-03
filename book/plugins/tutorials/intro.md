@@ -13,9 +13,9 @@ I'll come back to software testing shortly.
 This tutorial is a work-in-progress. 🚜
 ```
 
-This tutorial will walk step-by-step through building a first [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin, and is intended to be read from beginning to end.
+This tutorial will walk step-by-step through building a first [`rachis`](https://rachis.org) plugin, and is intended to be read from beginning to end.
 
-The plugin you'll create will provide support for some of the most fundamental algorithms in bioinformatics, and will ultimately contain a mix of `rachis` {term}`methods <Method>`, {term}`visualizers <Visualizer>`, and {term}`pipelines <Pipeline>`.
+The plugin you'll create will provide support for some of the most fundamental algorithms in bioinformatics, and will ultimately contain a mix of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`methods <Method>`, {term}`visualizers <Visualizer>`, and {term}`pipelines <Pipeline>`.
 You'll learn to define new {term}`artifact classes <Artifact class>`, which let you expand `rachis` in new directions, and how artifact classes relate to {term}`formats <Format>`, {term}`transformers <Transformer>`, {term}`semantic types <Semantic Type>`.
 You'll add parallel computing support to a {term}`method` that is initially implemented without parallel support.
 You'll develop executable usage examples, so your users can learn how to apply your plugin, and you can receive automated notifications if changes you (or others) make to your code are backward incompatible, necessitating changes to the documentation.

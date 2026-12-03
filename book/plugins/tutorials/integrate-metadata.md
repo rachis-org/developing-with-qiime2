@@ -18,7 +18,7 @@ The code that I wrote for this section can be found here: {{ dwq2_integrate_meta
 
 ## The input metadata
 
-In this example, the reference metadata will be a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) metadata file that has reference sequence ids as its identifiers, and some number of additional columns containing the actual metadata.
+In this example, the reference metadata will be a [`rachis`](https://rachis.org) metadata file that has reference sequence ids as its identifiers, and some number of additional columns containing the actual metadata.
 For example, the tab-separated text (`.tsv`) metadata file could look like:
 
 ```text
@@ -31,7 +31,7 @@ ref-seq3	Bacteria	Actinomycetota	Cryptosporangium	arvum
 This metadata file will be passed into `tabulate_las_results` along with the `LocalAlignmentSearchResults` artifact that it already takes.
 
 ```{note}
-By convention in `rachis`, all relevant identifiers (in our case, those that could be present in the `LocalAlignmentSearchResults` artifact) should be represented in the metadata, or an error should be raised.
+By convention in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), all relevant identifiers (in our case, those that could be present in the `LocalAlignmentSearchResults` artifact) should be represented in the metadata, or an error should be raised.
 However, "extra" identifiers in the metadata that do not show up in the corresponding artifacts (again, the `LocalAlignmentSearchResults` in this example) are allowed.
 
 The goal of this convention is that we want to facilitate users maintaining only a single metadata file.

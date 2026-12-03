@@ -9,7 +9,7 @@ We haven't reviewed/updated this section for this yet.
 
 In any software project, data needs to be stored (or persisted).
 The way that this is accomplished can impact every facet of the software's design.
-In order to better demonstrate *why* certain aspects of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) exist as they are we will highlight what goals or constraints `rachis` has, and then demonstrate how `rachis` achieves each goal.
+In order to better demonstrate *why* certain aspects of [`rachis`](https://rachis.org) exist as they are we will highlight what goals or constraints [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) has, and then demonstrate how `rachis` achieves each goal.
 
 
 ## Goals for data storage in `rachis`

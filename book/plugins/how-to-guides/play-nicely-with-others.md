@@ -2,7 +2,7 @@
 # How to play nicely with other plugins
 
 There are several namespace considerations to keep in mind when developing
-[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`plugins <Plugin>` or {term}`actions <Action>`.
+[`rachis`](https://rachis.org) {term}`plugins <Plugin>` or {term}`actions <Action>`.
 
 - {term}`Plugin` names are unique, and collisions are not tolerated by the framework.
   This means if you want to name your plugin ``dada2``, users will not be able to have your plugin **and** the [DADA2](https://github.com/qiime2/q2-dada2) plugin installed in the same {term}`deployment` at the same time.

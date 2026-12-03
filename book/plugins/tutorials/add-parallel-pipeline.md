@@ -39,12 +39,12 @@ The new visualizer, `tabulate_las_results` (where `las` is an abbreviation of *l
 Finally, the new pipeline, `search_and_summarize`, will link `local_alignment_search` and `tabulate_las_results` together, returning both the `LocalAlignmentSearchResults` data artifact and the human-readable visualization.
 
 Since you've already done all of this type of work before for other functionality in your plugin, we won't go through this in detail.
-Use this as an opportunity to read and interpret [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin code.
+Use this as an opportunity to read and interpret [`rachis`](https://rachis.org) plugin code.
 Review the code added in {{ dwq2_add_parallel_pipeline_commit_1_url }} and add it to your plugin.
 
 ## Add parallel computing support to `search_and_summarize`
 
-`rachis`'s formal support for parallel computing makes use of [Parsl](https://parsl-project.org/), and enables developers to create parallel `Pipelines` that can run on compute resources ranging from multi-core laptops to multi-node high performance computer clusters.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis)'s formal support for parallel computing makes use of [Parsl](https://parsl-project.org/), and enables developers to create parallel `Pipelines` that can run on compute resources ranging from multi-core laptops to multi-node high performance computer clusters.
 Parallel `Pipelines` follow the *split-apply-combine* strategy.
 In the *split* stage, input data is divided into smaller data sets, generally of the same type as the input.
 Then, in the *apply* stage, the intended operation of the `Pipeline` is applied to each of the smaller data sets in parallel.
