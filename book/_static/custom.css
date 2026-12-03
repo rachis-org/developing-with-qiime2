@@ -65,3 +65,22 @@ dl[class]:not(.option-list, .field-list, .footnote, .glossary, .simple) > dd {
   margin-left: 0.25rem;
   margin-bottom: 3rem;
 }
+/* Inline code as Jupyter Book 2 (mystmd's book theme) shows it: colored
+   monospace without the box; in links and headings it takes their color. */
+html:not([data-theme]), html[data-theme="light"] {
+    --pst-color-inline-code: #be185d;
+}
+
+html[data-theme="dark"] {
+    --pst-color-inline-code: #f472b6;
+}
+
+code.literal {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6, a) code.literal {
+    color: inherit;
+}
