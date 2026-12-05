@@ -21,6 +21,14 @@ sphinx:
     - sphinxcontrib.mermaid
     - q2doc.linkcode
   config:
+    # Privacy-friendly analytics by Plausible (https://stats.rachis.org):
+    # the tracker, then the inline snippet that starts it.
+    html_js_files:
+      - - https://stats.rachis.org/js/pa-XCpnYZYwJ8uv1p6Stm1cf.js
+        - async: async
+      - - null
+        - body: 'window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()'
+
     html_theme_options:
       logo:
         image_light: _static/rachis-logo-lightmode.png
