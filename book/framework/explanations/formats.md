@@ -1,10 +1,10 @@
 (formats-explanation)=
 # File Formats and Directory Formats
 
-{term}`Formats <Format>` in QIIME 2 are on-disk representations of data.
+{term}`Formats <Format>` in [`rachis`](https://rachis.org) are on-disk representations of data.
 When associated with an {term}`artifact class`, they define how data are stored in or read from the `data/` directory of {term}`artifacts <Artifact>`.
 
-QIIME 2 doesn't have much of an opinion on how data should be represented or stored, so long as it *can* be represented or stored in an {term}`archive`.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) doesn't have much of an opinion on how data should be represented or stored, so long as it *can* be represented or stored in an {term}`archive`.
 
 ## File Formats
 
@@ -88,7 +88,7 @@ An example of one of these formats is the [`FastqGzFormat`](https://github.com/q
 ## Directory Formats
 
 While many formats can accurately be described using a single file, many formats exist that require the presence of more than one file present together as a set.
-QIIME 2 allows more than one `FileFormat` to be combined together as a `DirectoryFormat` (`qiime2.plugin.DirectoryFormat`).
+`rachis` allows more than one `FileFormat` to be combined together as a `DirectoryFormat` (`qiime2.plugin.DirectoryFormat`).
 
 ### Fixed Layouts
 
@@ -128,7 +128,7 @@ class CasavaOneEightSingleLanePerSampleDirFmt(model.DirectoryFormat):
 ```
 
 ## Single File Directory Formats
-Currently QIIME 2 requires that all formats registered to an {term}`artifact class` be a directory format.
+Currently `rachis` requires that all formats registered to an {term}`artifact class` be a directory format.
 For those cases, there exists a factory for quickly constructing directory layouts that contain *only a single file*.
 This requirement might be removed in the future, but for now it is a necessary evil (and also isn't too much extra work for format developers).
 
@@ -141,5 +141,5 @@ DNASequencesDirectoryFormat = model.SingleFileDirectoryFormat(
 
 Formats on their own aren't of much use.
 It is only once they are associated with a {term}`semantic type` to define an *artifact class* that things become interesting.
-Artifact classes define the data that can be provided as input or generated as output by QIIME 2 `Actions`.
+Artifact classes define the data that can be provided as input or generated as output by `rachis` `Actions`.
 An example of this can be seen in the [registration of the `SampleData[PairedEndSequencesWithQuality]` artifact class](https://github.com/qiime2/q2-types/blob/e25f9355958755343977e037bbe39110cfb56a63/q2_types/per_sample_sequences/_type.py#L66).

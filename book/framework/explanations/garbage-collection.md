@@ -1,14 +1,14 @@
 (garbage-collection-explanation)=
 # Garbage Collection
 
-This page does not offer any particularly deep or useful answers, but seeks to serve as a warning that this part of QIIME 2 is *difficult* to understand.
+This page does not offer any particularly deep or useful answers, but seeks to serve as a warning that this part of [`rachis`](https://rachis.org) is *difficult* to understand.
 If you think you have a better or more robust way to manage resource allocation, we would love to hear from you!
 
-Because QIIME 2 {term}`Artifacts<Artifact>` are really directory structures, synchronizing filesystem state with memory can be difficult.
+Because [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) {term}`Artifacts<Artifact>` are really directory structures, synchronizing filesystem state with memory can be difficult.
 It is further excacerbated by the lifetimes of the objects being unkown.
 For example viewing an artifact can produce anything from a in-memory object to an entirely new directory structure.
 
-Currently, QIIME 2 chooses to tie the filesystem state directly with an objects lifetime in memory.
+Currently, `rachis` chooses to tie the filesystem state directly with an objects lifetime in memory.
 This means that instead of allocating a location and automatically destroying it with a static lifetime (e.g. RAII/context manager) it is handled dynamically.
 It is up to the Python garbage collector to invoke a destructor that cleans the filesystem when appropriate.
 This pushes the issue off from managing lifetimes, to ensuring that destruction occurs and that the data *should* be destroyed (e.g. it is not user-input).

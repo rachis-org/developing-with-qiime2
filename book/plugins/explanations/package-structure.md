@@ -1,7 +1,7 @@
 (plugin-package-explanation)=
-# The structure of QIIME 2 plugin packages
+# The structure of `rachis` plugin packages
 
-QIIME 2 doesn't put restrictions on how you structure the Python package that contains your plugin, but there are some conventions that experienced developers follow.
+[`rachis`](https://rachis.org) doesn't put restrictions on how you structure the Python package that contains your plugin, but there are some conventions that experienced developers follow.
 This *Explanation* article will discuss these conventions in the context of the plugin developed in [](plugin-tutorial-intro).
 
 ````{margin}
@@ -51,7 +51,7 @@ q2-dwq2
 ### `q2-dwq2/.copier-answers.yml`
 
 This file contains answers to the Copier prompts that were presented during plugin templating.
-This file is required for [applying updates to your project with Copier](https://copier.readthedocs.io/en/stable/updating/) (which will reduce work needed to keep your plugin current with QIIME 2, as we may occasionally make updates to the environment file, GitHub Actions workflows, etc.).
+This file is required for [applying updates to your project with Copier](https://copier.readthedocs.io/en/stable/updating/) (which will reduce work needed to keep your plugin current with [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), as we may occasionally make updates to the environment file, GitHub Actions workflows, etc.).
 You should not edit this file directly.
 
 ### `q2-dwq2/.git`
@@ -102,14 +102,14 @@ If you manage your project on GitHub, this will be displayed on the repository's
 The `pyproject.toml` file is Python's modern standard for defining project metadata, dependencies, and build configuration all in one place, replacing the older `setup.py` approach.
 It uses the TOML format and tells tools like pip how to install your package and what other packages it needs to work properly. [^ai-disclosure]
 
-An important component in this file for QIIME 2 is that the `qiime2.plugins` entry point is defined:
+An important component in this file for `rachis` is that the `qiime2.plugins` entry point is defined:
 
 ```toml
 [project.entry-points.'qiime2.plugins']
 "q2-dwq2" = "q2_dwq2.plugin_setup:plugin"
 ```
 
-This allows the QIIME 2 `PluginManager` to load the module and determine if one or more QIIME 2 plugins are defined in the module, and if so where they can be imported from.
+This allows the `rachis` `PluginManager` to load the module and determine if one or more `rachis` plugins are defined in the module, and if so where they can be imported from.
 In this case, one plugin is registered (`q2-dwq2`) and it can be imported from `q2_dwq2.plugin_setup` through the variable name `plugin`.
 If you prefer to not follow the naming convention described above with respect to `plugin_setup.py`, this is where you can let the `PluginManager` know where it should be looking for your plugin(s).
 
@@ -140,12 +140,12 @@ You shouldn't ever edit this file directly.
 
 #### `q2-dwq2/q2_dwq2/citations.bib`
 
-This file stores any citations that QIIME 2 will reference for this plugin in [BibTeX](https://www.bibtex.org/) format.
+This file stores any citations that `rachis` will reference for this plugin in [BibTeX](https://www.bibtex.org/) format.
 The relative filepath is specified when the Plugin object is initialized, so can be called whatever you'd like.
 
 #### `q2-dwq2/q2_dwq2/plugin_setup.py`
 
-By convention, this file is where the QIIME 2 `Plugin` object is instantiated and where actions and other information are registered to the plugin.
+By convention, this file is where the `rachis` `Plugin` object is instantiated and where actions and other information are registered to the plugin.
 Again, this file can be called anything and live in other places, but it's pretty standard across plugins at this stage so it's a good idea to just adopt this naming convention in your plugin.
 (For example, the first thing I typically do when someone sends me their plugin for feedback is read their `plugin_setup.py` file.)
 

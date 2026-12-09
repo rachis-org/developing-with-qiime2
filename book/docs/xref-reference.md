@@ -14,7 +14,7 @@ For example, Level 2 resources should only xref to resources in Levels 0 or 1.
 This information is used when documentation is rebuilt.
 Builds are performed in numeric order of the levels - so first all Level 0 resources build, then all Level 1 resources, and so on.
 This is particularly important for xref-embedded content: it ensures that most recent version of content is embedded in a Level N resource from a Level N-1 resource when the Level N resource is built.
-An example of this is the glossary, which is [embedded in *Using QIIME 2*](https://github.com/rachis-org/using-qiime2/blob/main/book/back-matter/glossary.md?plain=1) and [in amplicon-docs](https://github.com/qiime2/amplicon-docs/blob/main/docs/back-matter/glossary.md?plain=1) through an xref to content in [*Rachis News*](https://github.com/rachis-org/news.rachis.org/blob/main/blog/glossary.md?plain=1).
+An example of this is the glossary, which is [embedded in *Using `rachis`*](https://github.com/rachis-org/using-qiime2/blob/main/book/back-matter/glossary.md?plain=1) and [in amplicon-docs](https://github.com/qiime2/amplicon-docs/blob/main/docs/back-matter/glossary.md?plain=1) through an xref to content in [*Rachis News*](https://github.com/rachis-org/news.rachis.org/blob/main/blog/glossary.md?plain=1).
 
 Build order within a level is not important.
 
@@ -23,14 +23,14 @@ Build order within a level is not important.
 | Name | Description | Target | URL |
 | ---- | ----------- | ------ | --- |
 | `rachis` news | glossary source (and potentially other broadly referenced source content in the future) | `rachis-news-target` | <https://news.rachis.org/en/latest/> |
-| library | plugin references | `rachis-library-target` | <https://library.qiime2.org> |
+| library | plugin references | `rachis-library-target` | <https://library.rachis.org> |
 
 ## Level 1: framework references
 
 | Name | Description | Target | URL |
 | ---- | ----------- | ------ | --- |
-| Developing with QIIME 2 | developer manual | `developing-with-rachis-target` | <https://develop.qiime2.org/> |
-| Using QIIME 2 | rachis user manual | `using-rachis-target` | <https://use.qiime2.org/> |
+| Developing with `rachis` | developer manual | `developing-with-rachis-target` | <https://develop.rachis.org/> |
+| Using `rachis` | rachis user manual | `using-rachis-target` | <https://use.rachis.org/> |
 
 ## Level 2: data-set focused tutorials
 
@@ -46,7 +46,7 @@ For that reason, canonical targets aren't yet defined.
 
 | Name | Description | Target | URL |
 | ---- | ----------- | ------ | --- |
-| amplicon-docs | QIIME 2 user manual | *no target defined* | <https://amplicon-docs.qiime2.org/> |
+| amplicon-docs | QIIME 2 user manual | *no target defined* | <https://docs.qiime2.org/> |
 | moshpit docs | MOSHPIT user manual | *no target defined* | <https://moshpit.qiime2.org/> |
 | genome-sampler docs | `genome-sampler` documentation | *no target defined* | <https://genome-sampler.readthedocs.io/> |
 | q2-fmt docs | `q2-fmt` documentation | *no target defined* | <https://q2-fmt.readthedocs.io/> |

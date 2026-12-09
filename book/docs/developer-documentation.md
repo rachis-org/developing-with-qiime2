@@ -1,12 +1,12 @@
 (contributing-to-dwq2)=
 # Developer documentation
 
-*Developing with QIIME 2* is the primary source of developer documentation and is being authored by [Greg Caporaso](https://github.com/gregcaporaso) and [Evan Bolyen](https://github.com/ebolyen).
+*Developing with `rachis`* is the primary source of developer documentation and is being authored by [Greg Caporaso](https://github.com/gregcaporaso) and [Evan Bolyen](https://github.com/ebolyen).
 
-Contributions from others are welcomed and acknowledged via the project's [GitHub contributors page](https://github.com/caporaso-lab/developing-with-qiime2/graphs/contributors) in [](acknowledgements).
-At the moment we're accepting only [specific contributions](https://github.com/caporaso-lab/developing-with-qiime2/labels/help%20wanted).
+Contributions from others are welcomed and acknowledged via the project's [GitHub contributors page](https://github.com/rachis-org/developing-with-qiime2/graphs/contributors) in [](acknowledgements).
+At the moment we're accepting only [specific contributions](https://github.com/rachis-org/developing-with-qiime2/labels/help%20wanted).
 
-If you have suggestions or feedback [we'd love to hear from you](https://github.com/caporaso-lab/developing-with-qiime2/issues).
+If you have suggestions or feedback [we'd love to hear from you](https://github.com/rachis-org/developing-with-qiime2/issues).
 
 ```{note}
 For API documentation, the source of documentation for code entities will be defined by their respective docstrings.

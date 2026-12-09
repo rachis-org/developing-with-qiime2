@@ -1,33 +1,33 @@
 (howto-register-plugin)=
-# Register a QIIME 2 plugin
+# Register a `rachis` plugin
 
-This document will describe how to `register` a plugin, allowing this plugin to interact with the QIIME 2 framework.
+This document will describe how to `register` a plugin, allowing this plugin to interact with [`rachis`](https://rachis.org).
 
 ## Overview
 
-There are several high-level steps to registering a QIIME 2 plugin:
+There are several high-level steps to registering a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin:
 
-1. A QIIME 2 plugin must define one or more Python 3 functions that will be accessible through QIIME.
+1. A `rachis` plugin must define one or more Python 3 functions that will be accessible through QIIME.
 2. The plugin must be a Python 3 package that can be installed with `setuptools`.
 3. The plugin must then instantiate a `qiime2.plugin.Plugin` object and define some information including the name of the plugin and its URL. In the plugin package’s `setup.py` file, this instance will be defined as an `entry point`.
-4. The plugin must then register its functions as QIIME 2 Actions, which will be accessible to users through any of the QIIME 2 interfaces.
-5. Optionally, the plugin could be distributed through [Anaconda](https://anaconda.org/) or [pypi](https://pypi.org/) as that will simplify installation for QIIME 2 users.
+4. The plugin must then register its functions as `rachis` Actions, which will be accessible to users through any of the `rachis` interfaces.
+5. Optionally, the plugin could be distributed through [Anaconda](https://anaconda.org/) or [pypi](https://pypi.org/) as that will simplify installation for `rachis` users.
 
 These steps are covered in detail below.
 
-Writing a simple QIIME 2 plugin should be a straightforward process.
-For example, the [`q2-emperor`](https://github.com/qiime2/q2-emperor) plugin, which connects Emperor to QIIME 2, is written in a little over 100 lines of code (excluding unit tests and assets).
-It is a standalone plugin that defines how and which functionality in Emperor should be accessible through QIIME 2.
+Writing a simple `rachis` plugin should be a straightforward process.
+For example, the [`q2-emperor`](https://github.com/qiime2/q2-emperor) plugin, which connects Emperor to `rachis`, is written in a little over 100 lines of code (excluding unit tests and assets).
+It is a standalone plugin that defines how and which functionality in Emperor should be accessible through `rachis`.
 Plugins will vary in their complexity.
 For example, a plugin that defines a lot of new functionality would likely be quite a bit bigger.
 [q2-diversity](https://github.com/qiime2/q2-diversity) is a good example of this.
 Unlike `q2-emperor`, there is some specific functionality (and associated unit tests) defined in this project, and it depends on several other Python 3 compatible libraries.
 
-Before starting to write a plugin, you should install QIIME 2 and some plugins to familiarize yourself with the system and to provide a means for testing your plugin.
+Before starting to write a plugin, you should install `rachis` and some plugins to familiarize yourself with the system and to provide a means for testing your plugin.
 
 ## Instantiating a plugin
 
-The next step is to instantiate a QIIME 2 `Plugin` object.
+The next step is to instantiate a `rachis` `Plugin` object.
 This might look like the following:
 
 ```python
@@ -49,7 +49,7 @@ plugin = Plugin(
 
 This will provide QIIME with essential information about your `Plugin`.
 
-The `name` parameter is the name that users will use to access your plugin from within different QIIME 2 interfaces.
+The `name` parameter is the name that users will use to access your plugin from within different `rachis` interfaces.
 It should be a "command-line-friendly" name, so should not contain spaces or punctuation.
 (Avoiding uppercase characters and using dashes (`-`) instead of underscores (`_`) are preferable in the plugin `name`, but not required).
 
@@ -60,10 +60,10 @@ It should be a "command-line-friendly" name, so should not contain spaces or pun
 `package` should be the Python package name for your plugin.
 
 `description` should give a brief description of this plugin's functionality.
-This will be displayed when that plugin's help documentation is accessed via the QIIME 2 framework.
+This will be displayed when that plugin's help documentation is accessed via `rachis`.
 
 `short_description` should give a very brief description of this plugin's functionality.
-This will be displayed when the QIIME 2 help documentation is accessed.
+This will be displayed when the `rachis` help documentation is accessed.
 
 While not shown in the previous example, plugin developers can optionally provide the following parameters to `qiime2.plugin.Plugin`:
 

@@ -1,9 +1,13 @@
-title: Developing with QIIME 2
+title: Developing with rachis
 author: Greg Caporaso and Evan Bolyen
 copyright: "2024"
 exclude_patterns: [_build, Thumbs.db, .DS_Store, "**.ipynb_checkpoints"]
 
 sphinx:
+  local_extensions:
+    # resolves {term} roles against the rachis glossary (intersphinx
+    # inventory `rachis`, below); this book has no glossary of its own
+    rachis_glossary: _ext
   extra_extensions:
     - sphinx.ext.autodoc
     - sphinx.ext.autosummary
@@ -27,8 +31,8 @@ sphinx:
 
     html_theme_options:
       logo:
-        image_light: _static/dwq2-light.png
-        image_dark: _static/dwq2-dark.png
+        image_light: _static/rachis-logo-lightmode.png
+        image_dark: _static/rachis-logo-darkmode.png
       show_navbar_depth: 2
 
     # Don't include the prompt (or outputs) in the copied text
@@ -58,6 +62,7 @@ sphinx:
 
     intersphinx_mapping:
       python: ['https://docs.python.org/3.9', null]
+      rachis: ['https://news.rachis.org/en/latest/', null]
 
 execute:
   execute_notebooks: force
@@ -70,7 +75,7 @@ bibtex_bibfiles:
   - _static/references.bib
 
 repository:
-  url: https://github.com/caporaso-lab/developing-with-qiime2
+  url: https://github.com/rachis-org/developing-with-qiime2
   path_to_book: book
   branch: main
 
@@ -82,7 +87,6 @@ html:
 parse:
   myst_substitutions:
     diataxis: "[Diátaxis](https://diataxis.fr/)"
-    miniconda_url: "[Miniconda](https://conda.io/miniconda.html)"
     developer_discussion: "[QIIME 2 Forum Developer Discussion](https://forum.qiime2.org/c/dev-discussion)"
     dwq2_gh_commit_url: "https://github.com/caporaso-lab/q2-dwq2/commit/{}"
     dwq2_cookiecutter_build_commit: "3465ea40b18ae15825411a5930cfd24016f5d872"

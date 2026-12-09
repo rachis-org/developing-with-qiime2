@@ -1,9 +1,9 @@
 (how-to-use-metadata)=
 # How to use Metadata
 
-Metadata (the `qiime2.metadata.Metadata` class, internally) allows users to annotate a QIIME 2 {term}`Result` with study-specific values: age, elevation, body site, pH, etc.
-QIIME 2 offers a consistent API for developers to expose their {term}`Methods <Method>` and {term}`Visualizers <Visualizer>` to user-defined metadata.
-For more details about how users might create and utilize metadata in their studies, check out the [Metadata In QIIME 2](https://docs.qiime2.org/2018.4/tutorials/metadata/) tutorial.
+Metadata (the `qiime2.metadata.Metadata` class, internally) allows users to annotate a [`rachis`](https://rachis.org) {term}`Result` with study-specific values: age, elevation, body site, pH, etc.
+[`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) offers a consistent API for developers to expose their {term}`Methods <Method>` and {term}`Visualizers <Visualizer>` to user-defined metadata.
+For more details about how users might create and utilize metadata in their studies, check out [*Sample and feature metadata*](https://use.rachis.org/en/latest/explanations/metadata/) in *Using `rachis`*.
 
 ````{margin}
 ```{note}
@@ -17,15 +17,15 @@ Actions may request an entire `Metadata` object to work on.
 At its core, `Metadata` is just a pandas [pd.Dataframe](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html), but the `Metadata` object provides many convenience methods and properties, and unifies the code necessary for handling these data (or metadata).
 Examples of {term}`Actions <Action>`  that consume and operate on `Metadata` include:
 
-- [q2-longitudinal's `volatility`](https://docs.qiime2.org/2018.4/plugins/available/longitudinal/volatility/)
-- [q2-metadata's `tabulate`](https://docs.qiime2.org/2018.4/plugins/available/metadata/tabulate/)
-- [q2-feature-table's `filter-features`](https://docs.qiime2.org/2018.4/plugins/available/feature-table/filter-features/)
+- [q2-longitudinal's `volatility`](https://library.rachis.org/plugins/qiime2/q2-longitudinal/overview#q2-action-longitudinal-volatility)
+- [q2-metadata's `tabulate`](https://library.rachis.org/plugins/qiime2/q2-metadata/overview#q2-action-metadata-tabulate)
+- [q2-feature-table's `filter-features`](https://library.rachis.org/plugins/qiime2/q2-feature-table/overview#q2-action-feature-table-filter-features)
 - And many more
 
 Plugins may work with metadata directly, or they may choose to filter, regroup, partition, pivot, etc. - it all depends on the intended outcome relevant to the {term}`method <Method>` or {term}`visualizer <Visualizer>` in question.
 
 `Metadata` is subject to framework-level validations, normalization, and verification.
-We recommend [familiarizing yourself](https://docs.qiime2.org/2018.4/tutorials/metadata/) with this behavior before utilizing `Metadata` in your {term}`Action`.
+We recommend [familiarizing yourself](https://use.rachis.org/en/latest/references/metadata/) with this behavior before utilizing `Metadata` in your {term}`Action`.
 We think having this kind of behavior available via a centralized API helps ensure consistency for all users of `Metadata`.
 
 ```python
@@ -36,11 +36,11 @@ def my_viz(output_dir: str, md: qiime2.Metadata) -> None:
 
 ## Metadata Columns
 
-Plugin {term}`Actions <Action>` may also request one or more `MetadataColumns` (the `qiime2.metadata.MetadataColumn`, internally) to operate on, a good example of this is identifying which column of metadata contains barcodes, when using [q2-demux's `emp-single`](https://docs.qiime2.org/2018.4/plugins/available/demux/emp-single/) or [q2-cutadapt's `demux-paired`](https://docs.qiime2.org/2018.4/plugins/available/cutadapt/demux-paired/), for example.
+Plugin {term}`Actions <Action>` may also request one or more `MetadataColumns` (the `qiime2.metadata.MetadataColumn`, internally) to operate on, a good example of this is identifying which column of metadata contains barcodes, when using [q2-demux's `emp-single`](https://library.rachis.org/plugins/qiime2/q2-demux/overview#q2-action-demux-emp-single) or [q2-cutadapt's `demux-paired`](https://library.rachis.org/plugins/qiime2/q2-cutadapt/overview#q2-action-cutadapt-demux-paired), for example.
 
 Instances of `MetadataColumn` exist as one of two concrete classes: `NumericMetadataColumn` (`qiime2.metadata.NumericMetadataColumn`) and `CategoricalMetadataColumn` (`qiime2.metadata.CategoricalMetadataColumn`).
 
-By default, QIIME 2 will attempt to infer the type of each metadata column: if the column consists only of numbers or missing data, the column is inferred to be numeric.
+By default, `rachis` will attempt to infer the type of each metadata column: if the column consists only of numbers or missing data, the column is inferred to be numeric.
 Otherwise, if the column contains any non-numeric values, the column is inferred to be categorical.
 Missing data (i.e. empty cells) are supported in categorical columns as well as numeric columns.
 
@@ -74,7 +74,7 @@ All types of data columns can be instantiated as `CategoricalMetadataColumn` - v
 
 ## How can the Metadata API Help Me?
 
-The `qiime2.metadata.Metadata` API has many interesting features - here are some of the more commonly utlitized elements amongst the plugins within the Amplicon {term}`Distribution`.
+The `qiime2.metadata.Metadata` API has many interesting features - here are some of the more commonly utlitized elements amongst the plugins within the [QIIME 2](https://qiime2.org) {term}`Distribution`.
 
 ### Merging Metadata
 
@@ -86,7 +86,7 @@ When working with a single metadata metadata column, plugin code can determine i
 
 ### Normalizing TSV Files
 
-By saving (`qiime2.metadata.Metadata.save`) a materialized `Metadata` instance, visualizations that want to provide data exports can do so in a consistent manner (e.g. [q2-longitudinal's `volatility`](https://docs.qiime2.org/2018.4/plugins/available/longitudinal/volatility/), and the [relevant code](https://github.com/qiime2/q2-longitudinal/blob/93558f4d6b5f34c9a01f8d7a63175dfba249b361/q2_longitudinal/_longitudinal.py#L330).
+By saving (`qiime2.metadata.Metadata.save`) a materialized `Metadata` instance, visualizations that want to provide data exports can do so in a consistent manner (e.g. [q2-longitudinal's `volatility`](https://library.rachis.org/plugins/qiime2/q2-longitudinal/overview#q2-action-longitudinal-volatility), and the [relevant code](https://github.com/qiime2/q2-longitudinal/blob/93558f4d6b5f34c9a01f8d7a63175dfba249b361/q2_longitudinal/_longitudinal.py#L330).
 
 ### Advanced Filtering
 
@@ -116,12 +116,12 @@ Cool!
 
 ## Generating metadata as output from visualizations
 
-In most cases, if you want to output something that looks like metadata from a QIIME 2 action, you should [assign it an artifact class that has a transformer to `Metadata`](artifacts-as-metadata).
+In most cases, if you want to output something that looks like metadata from a `rachis` action, you should [assign it an artifact class that has a transformer to `Metadata`](artifacts-as-metadata).
 However in some cases you may want to output actual metadata.
 In this case, you can create an output for your action of artifact class `ImmutableMetadata`.
 This will generate an artifact containing the metadata that your function provides as output.
 
-`ImmutableMetadata` artifacts can be [viewed as `Metadata`](artifacts-as-metadata), so they can be used anywhere that a typical metadata `.tsv` file can be provided as input in QIIME 2.
+`ImmutableMetadata` artifacts can be [viewed as `Metadata`](artifacts-as-metadata), so they can be used anywhere that a typical metadata `.tsv` file can be provided as input in `rachis`.
 This includes q2-metadata's `tabulate` visualizer.
-Additionally, if you want to obtain a `.tsv` file representation of an `ImmutableMetadata` artifact, you can [export it](https://docs.qiime2.org/2024.2/tutorials/exporting/).
+Additionally, if you want to obtain a `.tsv` file representation of an `ImmutableMetadata` artifact, you can [export it](https://docs.qiime2.org/en/latest/how-to-guides/how-to-export/).
 

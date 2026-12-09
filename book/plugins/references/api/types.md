@@ -22,7 +22,7 @@
 ```
 
 ## Primitive types
-These are types that all QIIME 2 interfaces will recognize and generate
+These are types that all [`rachis`](https://rachis.org) interfaces will recognize and generate
 user affordances for.
 
 ### Basic types
