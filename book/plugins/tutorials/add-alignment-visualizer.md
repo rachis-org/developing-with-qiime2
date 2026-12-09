@@ -1,8 +1,8 @@
 # Add a first Visualizer
 
 In the last section we created a first method for our plugin which performed pairwise alignment of DNA sequences.
-We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from QIIME 2.
-In this lesson we'll address that by adding a simple {term}`Visualizer` to our plugin which takes a `TabularMSA` artifact as input (which is what our previous action generated as output), and generates a `Visualization` that we can review using [QIIME 2 View](https://view.qiime2.org).
+We were able to run this to generate an alignment, but we didn't have any way to visualize the result without exporting it from [`rachis`](https://rachis.org).
+In this lesson we'll address that by adding a simple {term}`Visualizer` to our plugin which takes a `TabularMSA` artifact as input (which is what our previous action generated as output), and generates a `Visualization` that we can review using [rachis-view](https://view.rachis.org).
 
 (add-alignment-visualizer-commit)=
 ```{admonition} tl;dr
@@ -13,12 +13,12 @@ The complete code that I developed to add this visualizer to my plugin can be fo
 ## Write the visualizer function
 
 As with adding our alignment method, the first thing we'll do to define a new visualizer is write the underlying Python function.
-Visualizer functions, at a minimum, take an `output_dir` (directory where output files should be written) as a string as input, but they also generally take one or more QIIME 2 artifacts, as well as metadata, as input.
+Visualizer functions, at a minimum, take an `output_dir` (directory where output files should be written) as a string as input, but they also generally take one or more [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) artifacts, as well as metadata, as input.
 Our action will take the sequence alignment artifact that we generated as input, in addition to the `output_dir` parameter.
 
 The main function of a visualizer is to write some content to `output_dir`.
-This information will all be packaged as part of the output {term}`Visualization` that QIIME 2 creates when the visualizer is called.
-When the visualization is viewed by a user using a QIIME 2 result viewer (such as [QIIME 2 View](https://view.qiime2.org)), the viewer looks for an `index` file in the directory content created by the visualization, and presents that through the viewer.
+This information will all be packaged as part of the output {term}`Visualization` that `rachis` creates when the visualizer is called.
+When the visualization is viewed by a user using a `rachis` result viewer (such as [rachis-view](https://view.rachis.org)), the viewer looks for an `index` file in the directory content created by the visualization, and presents that through the viewer.
 Most often, the `index` file is an HTML file (`index.html`), though technically other file types are possible.
 Visualizers are intentionally very flexible.
 As long as content can be packaged as HTML content and doesn't require a server, it should work ok in the visualizer.
@@ -72,7 +72,7 @@ As templates like this get bigger or more complex, it often makes sense to store
 
 The other bit of code in here is our viusalizer function.
 As described above, this takes an `output_dir` (always the first parameter to a visualizer) and our multiple sequence alignment as input, and doesn't `return` anything.
-As with all Python functions that get registered as plugin actions, our function employs type hints so that QIIME 2 knows what data type should be provided as input for each parameter.
+As with all Python functions that get registered as plugin actions, our function employs type hints so that `rachis` knows what data type should be provided as input for each parameter.
 In our case, `output_dir` is provided as a string (`str`), `msa` is provided as a `skbio.alignment.TabularMSA`, and the return type is `None`, indicating no return value.
 
 Our visualizer code is short and sweet.
@@ -117,7 +117,7 @@ class SummarizeAlignmentTests(TestPluginBase):
 
 ```
 
-Our test again uses `qiime2.plugin.testing.TestPluginBase`, which is good practice for all tests of your QIIME 2 plugin functions as it provides some convenient functionality.
+Our test again uses `qiime2.plugin.testing.TestPluginBase`, which is good practice for all tests of your `rachis` plugin functions as it provides some convenient functionality.
 We then create a `TabularMSA`, similar to how we created our `expected` values in our `nw_align` tests in the previous section.
 Then, we use `TestPluginBase`'s `temp_dir` property as an output directory, and call our `summarize_alignment` function providing the `output_dir` and the alignment as input.
 
@@ -173,10 +173,10 @@ plugin.visualizers.register_function(
 This is very similar to how we registered our `nw_align` function, except that because this is a `visualizer`, we're calling `plugin.`**`visualizers`**`.register_function`, rather than `plugin.`**`methods`**`.register_function`.
 We still provide the `function` we want to register, `inputs` and `input_descriptions`, `parameters` and `parameter_descriptions`, a `name`, a `description`, and `citations` if we had any (but we don't here).
 
-If you now save this file, and call `qiime dev refresh-cache`, you should be able to see and use your visualizer.
+If you now save this file, and call `rachis dev refresh-cache`, you should be able to see and use your visualizer.
 Try out your new visualizer by providing one of the `FeatureData[AlignedSequence]` artifacts that you generated as output from calling your `nw-align` action.
-To see what it looks like, load the visualizer with [QIIME 2 View](https://view.qiime2.org).
-You should see something like this at QIIME 2 View:
+To see what it looks like, load the visualizer with [rachis-view](https://view.rachis.org).
+You should see something like this at rachis-view:
 
 ```
 TabularMSA[DNA]

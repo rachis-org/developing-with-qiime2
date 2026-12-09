@@ -113,6 +113,7 @@ parts:
       chapters:
           - file: back-matter/intro
             sections:
-                - file: back-matter/glossary
+                - url: https://news.rachis.org/en/latest/glossary/
+                  title: Glossary
                 - file: back-matter/bibliography
                 - file: back-matter/genindex

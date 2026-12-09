@@ -1,10 +1,10 @@
 (plugin-tutorial-add-artifact-class)=
 # Add a new Artifact Class
 
-Now that we've built a basic method and a basic visualizer, let's step into another unique aspect of developing with QIIME 2: defining {term}`artifact classes <artifact class>`.
-*Artifact classes* are closely related to terms you have probably already encountered in the QIIME 2 ecosystem: {term}`semantic types <semantic type>`, {term}`formats <format>`, and {term}`transformers <transformer>`.
-For most of the new QIIME 2 developers who I've worked with, defining a new artifact class (and the associated semantic type, format(s), and transformer(s)) is the most obscure step.
-However it's what gives QIIME 2 a lot of its power (for example, its ability to be accessed through different interfaces and to help users avoid analytic errors) and flexibility (for example, its ability to load the same artifact into different data types, depending on what you want to do with it).
+Now that we've built a basic method and a basic visualizer, let's step into another unique aspect of developing with [`rachis`](https://rachis.org): defining {term}`artifact classes <artifact class>`.
+*Artifact classes* are closely related to terms you have probably already encountered in the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) ecosystem: {term}`semantic types <semantic type>`, {term}`formats <format>`, and {term}`transformers <transformer>`.
+For most of the new `rachis` developers who I've worked with, defining a new artifact class (and the associated semantic type, format(s), and transformer(s)) is the most obscure step.
+However it's what gives `rachis` a lot of its power (for example, its ability to be accessed through different interfaces and to help users avoid analytic errors) and flexibility (for example, its ability to load the same artifact into different data types, depending on what you want to do with it).
 
 [Recall that when we initially built our `nw-align` method](suboptimal-initial-types), we used artifact classes that were suboptimal because there weren't relevant existing ones.
 Two questions may arise here.
@@ -24,12 +24,12 @@ The code that I developed to transition my `nw-align` action to use my new artif
 
 ## Artifact classes
 
-I'm going to begin by defining an {term}`artifact class` as **a kind of QIIME 2 artifact that can exist**.
+I'm going to begin by defining an {term}`artifact class` as **a kind of `rachis` artifact that can exist**.
 A new artifact class can be registered by a plugin developer by associating a {term}`semantic type` with a {term}`format`.
 Let's briefly discuss both of those terms.
 
 Semantic types define the meaning of the data - i.e., what it represents.
-For example, QIIME 2 defines a `Phylogeny[Rooted]` artifact class, and the semantic type associated with the artifact class is `Phylogeny` (i.e., a phylogenetic tree) with a sub-semantic-type `Rooted` (i.e., implying that the phylogenetic tree contains a specified root node).
+For example, `rachis` defines a `Phylogeny[Rooted]` artifact class, and the semantic type associated with the artifact class is `Phylogeny` (i.e., a phylogenetic tree) with a sub-semantic-type `Rooted` (i.e., implying that the phylogenetic tree contains a specified root node).
 Together, therefore, the `Phylogeny[Rooted]` artifact class can be described as a rooted phylogenetic tree.
 
 Formats describe how the data will be represented inside the artifact when it is serialized for storage (generally meaning written to file, in this context).
@@ -38,23 +38,23 @@ Similarly, a single file format can be used to store semantically different info
 
 This means that formats are inherently independent of semantic types: a semantic type doesn't imply a specific format, and a format doesn't imply a specific semantic type.
 When a new artifact class is registered by a developer, they associate a semantic type with a format.
-This enables QIIME 2 to know what an artifact class is intended to represent, and how it can be read from and written to disk.
+This enables `rachis` to know what an artifact class is intended to represent, and how it can be read from and written to disk.
 With this information, an artifact class can exist.
 
 {term}`Transformers <transformer>`, which we'll come back to later, can be associated with formats and used to convert (transform) between formats, load formats in data types, and more.
-Among other things, transformers enable a given artifact class to update its format in new versions of QIIME 2, for example if a more efficient format becomes available, without end-users needing to know that anything changed.
+Among other things, transformers enable a given artifact class to update its format in new versions of `rachis`, for example if a more efficient format becomes available, without end-users needing to know that anything changed.
 
 ## Discovering artifact classes
 
-The main way that plugin developers become aware of the existing artifact classes that are relevant for their plugin is through familiarity from using QIIME 2.
+The main way that plugin developers become aware of the existing artifact classes that are relevant for their plugin is through familiarity from using `rachis`.
 For example, if you're planning to add a new method for feature table normalization, you may know that you start with the same feature table artifact class that is used by the `rarefy` action in the `q2-feature-table` plugin.
 That gives you a lead on the artifact class you're going to use.
 
-On the other hand, if you're searching to see what artifact classes are available, the best approach right now is to call `qiime tools list-types`, which lists the artifact classes that are available.
+On the other hand, if you're searching to see what artifact classes are available, the best approach right now is to call `rachis tools list-types`, which lists the artifact classes that are available.
 If you do this in your development environment, you should see something like the following:
 
 ```shell
-$ qiime tools list-types
+$ rachis tools list-types
 
 Bowtie2Index
 	No description
@@ -87,7 +87,7 @@ Some of these are self-explanatory and some are a bit opaque.
 Take a minute to review this list to identify artifact classes that you've used before, and any others that might be relevant in your work.
 
 ```{note}
-A how-to article is [planned](https://github.com/caporaso-lab/developing-with-qiime2/issues/58) that will provide additional detail on identifying an existing artifact class for use in your plugin.
+A how-to article is [planned](https://github.com/rachis-org/developing-with-qiime2/issues/58) that will provide additional detail on identifying an existing artifact class for use in your plugin.
 In the meantime, please feel free to reach out through the {{ developer_discussion }} if you're struggling to identify a relevant semantic type - we know this can be challenging, and we don't mind helping.
 ```
 
@@ -118,7 +118,7 @@ Defining new semantic types is the easier part of defining new artifact classes.
 
 The next thing we'll do is define a file format that we'll use with this semantic type to define our artifact class. We'll call our file format `SingleRecordDNAFASTAFormat`, implying that it is a fasta-formatted file for storing a single DNA sequence record.
 
-Our `SingleRecordDNAFASTAFormat` will be a subclass of QIIME 2's `TextFileFormat` class.
+Our `SingleRecordDNAFASTAFormat` will be a subclass of `rachis`'s `TextFileFormat` class.
 The only requirement of our subclass is that it define a method called `_validate_`, and that method should take a validation `level` as input and not return any output.
 `level` will always be provided as either `max` (the default) or `min`.
 If a problem is discovered during validation, a `qiime2.plugin.ValidationError` should be raised.
@@ -131,7 +131,7 @@ Minimal validation on the other hand can be very quick, but may allow some error
 You don't have to do anything differently inside of `_validate_` based on whether a user requests minimal or maximal validation, but it's a good idea to vary what is being done if maximal validation will be slow.
 
 ```{note}
-As a practical example of when minimal validation can be helpful, think of the case where large machine-generated fastq files are associated with a QIIME 2 format (e.g., during import).
+As a practical example of when minimal validation can be helpful, think of the case where large machine-generated fastq files are associated with a `rachis` format (e.g., during import).
 Validating each file in its entirety can take a very long time, and since the fastq files are machine generated, they're (presumably) unlikely to contain errors because the developers of the code that wrote that fastq (presumably) tested that code well.
 
 The less you trust the creator of a file, the more important validation is. If your users are manually creating a file, that's an important case for extensive validation.
@@ -209,13 +209,13 @@ How is the validation level being used here?
 
 ### Defining a new directory format
 
-In the previous sections we discussed that QIIME 2 uses file formats to describe how data is organized in artifacts for specific artifact classes.
-In a QIIME 2 artifact, the relevant data is stored in the `data/` directory.
+In the previous sections we discussed that `rachis` uses file formats to describe how data is organized in artifacts for specific artifact classes.
+In a `rachis` artifact, the relevant data is stored in the `data/` directory.
 For some artifact classes, including the one we're building here, all of the relevant data is contained in a single file.
 However in other cases, there may be multiple files and/or subdirectories.
 Because we're defining the contents of a directory when registering a new artifact class, we actually need to associate a `qiime2.plugin.DirectoryFormat` with our new artifact class.
 
-For simple cases like ours, where there will only be a single file in that directory, QIIME 2 has a helper function, `qiime2.plugin.model.SingleFileDirectoryFormat`, which we can use to create a directory format.
+For simple cases like ours, where there will only be a single file in that directory, `rachis` has a helper function, `qiime2.plugin.model.SingleFileDirectoryFormat`, which we can use to create a directory format.
 Add the following code to `_types_and_formats.py` to define your directory format.
 
 ```python
@@ -302,12 +302,12 @@ The final method call in that block is the one we've been working toward - it's 
 At this point, your plugin has defined a new artifact class and you should see it in the list of artifact classes if you run the following commands:
 
 ```shell
-qiime dev refresh-cache
-qiime tools list-types
+rachis dev refresh-cache
+rachis tools list-types
 ```
 
 ```{note}
-As mentioned earlier, when you add or update actions, types, or formats you'll need to run `qiime dev refresh-cache` to see those modifications through {term}`q2cli`.
+As mentioned earlier, when you add or update actions, types, or formats you'll need to run `rachis dev refresh-cache` to see those modifications through {term}`rachis-cli`.
 ```
 
 ## Defining and registering a transformer
@@ -315,7 +315,7 @@ As mentioned earlier, when you add or update actions, types, or formats you'll n
 There are a couple of last things that we need to do before we're ready to use our new artifact class.
 The first is define how an instance of our artifact class (e.g., an artifact stored in a `.qza` file) can be loaded in the form that we want to use it in inside of our action.
 
-In QIIME 2 jargon, we review to the different ways an artifact can be used inside of an action as different **views of an artifact class**.
+In `rachis` jargon, we review to the different ways an artifact can be used inside of an action as different **views of an artifact class**.
 For example, if we want to recieve the fasta file directly, we can request to *view* the artifact as a `SingleRecordDNAFASTAFormat`.
 Inside of our action, we could then open that and do whatever we need to with it.
 This approach of working with file formats or directory formats directly is common, for example, when processing raw sequence data such as collections of demutiplexed sequence reads.
@@ -363,8 +363,8 @@ In our case, we're opening the file format (`ff`) object provided as input, and 
 
 ````{note}
 You may have noticed that our artifact class stores data as defined in our  `SingleRecordDNAFASTADirectoryFormat` class, but we're working with it here in a `SingleRecordDNAFASTAFormat` object.
-QIIME 2 automatically creates transformers from directory formats to file formats for single-file directory formats when they are created with `model.SingleFileDirectoryFormat`, as we did above.
-QIIME 2 also knows how to chain transformers, such that when we attempt to view an instance of our artifact class as `skbio.DNA`, it will first transform from `SingleRecordDNAFASTADirectoryFormat` to `SingleRecordDNAFASTAFormat`, and then transform from `SingleRecordDNAFASTAFormat` to `skbio.DNA`.
+`rachis` automatically creates transformers from directory formats to file formats for single-file directory formats when they are created with `model.SingleFileDirectoryFormat`, as we did above.
+`rachis` also knows how to chain transformers, such that when we attempt to view an instance of our artifact class as `skbio.DNA`, it will first transform from `SingleRecordDNAFASTADirectoryFormat` to `SingleRecordDNAFASTAFormat`, and then transform from `SingleRecordDNAFASTAFormat` to `skbio.DNA`.
 If you're concerned that a chained transformation will be too slow, you can also define a transformer that skips the intermediate step.
 In this case, that might have a signature like:
 
@@ -556,7 +556,7 @@ Start by looking at the changes in `test_methods.py`, and adapt your code in the
 Notice that in the second test case (`test_simple2`), we're using `qiime2.plugin.util.transform` to load files stored in our `tests/data` directory into `skbio.DNA` objects for use in the tests.
 
 ```{note}
-Pending [a fix for an oversight in `TestPluginBase`](https://github.com/qiime2/qiime2/issues/757), it will be possible to use `qiime2.plugin.testing.TestPluginBase.transform_format` for performing the fasta file to `skbio.DNA` transformation.
+Pending [a fix for an oversight in `TestPluginBase`](https://github.com/rachis-org/rachis/issues/757), it will be possible to use `qiime2.plugin.testing.TestPluginBase.transform_format` for performing the fasta file to `skbio.DNA` transformation.
 This will enable tests of actions to use the same machinery used during testing of transformers.
 ```
 
@@ -565,7 +565,7 @@ That's expected, as we updated the tests but haven't yet updated the code.
 Let's now update the code, and we'll know we're done when these tests pass.
 
 First, update the method itself, as I did in `q2-dwq2/q2_dwq2/_methods.py`.
-Here you're telling QIIME 2 to use a different view type inside this function, and then we're removing some of the clunky code that we no longer need.
+Here you're telling `rachis` to use a different view type inside this function, and then we're removing some of the clunky code that we no longer need.
 Here's my `nw_align` function after making these changes:
 
 ```python
@@ -596,7 +596,7 @@ plugin.methods.register_function(
 ```
 
 After making the changes that I made, all tests should pass when you run `make tests`.
-Once all tests are passing, run `qiime dev refresh-cache` and call help on your plugin's `nw-align` action.
+Once all tests are passing, run `rachis dev refresh-cache` and call help on your plugin's `nw-align` action.
 You should see the new types associated with the `seq1` and `seq2` inputs.
 Refer back to [where we tried out the nw-align action](trying-nw-align) for the first time.
 Using those same fasta files (or any others you'd like), adapt the commands in that section to import sequence data into artifacts of our new artifact class, and run `nw-align` on them.

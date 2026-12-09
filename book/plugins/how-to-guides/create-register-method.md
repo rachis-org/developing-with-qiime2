@@ -2,8 +2,8 @@
 # Create and register a Method
 
 
-A `method` accepts some combination of QIIME 2 `artifacts` and parameters as input, and produces one or more QIIME 2 artifacts as output.
-These output artifacts could subsequently be used as input to other QIIME 2 `methods` or `visualizers`.
+A `method` accepts some combination of [`rachis`](https://rachis.org) `artifacts` and parameters as input, and produces one or more [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) artifacts as output.
+These output artifacts could subsequently be used as input to other `rachis` `methods` or `visualizers`.
 
 ## Create a function to register as a Method
 

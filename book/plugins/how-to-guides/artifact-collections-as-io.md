@@ -1,13 +1,13 @@
 (howto-artifact-collections-io)=
 # Use Artifact Collections as Action inputs or outputs
 
-Commands in QIIME 2 can take collections of Artifacts as singular inputs or return collections of Artifacts as singular outputs.
+Commands in [`rachis`](https://rachis.org) can take collections of Artifacts as singular inputs or return collections of Artifacts as singular outputs.
 They may also take collections of primitives as single parameters.
 
 ## Registering an Action that Takes an Input Collection
 
 Input or parameter collections can be in the form of lists or dictionaries.
-For inputs the type annotation for function registration is the QIIME 2 artifact class(es) of the Artifacts expected.
+For inputs the type annotation for function registration is the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) artifact class(es) of the Artifacts expected.
 For parameters it is the type of the parameter.
 
 An example of registering collection inputs and parameters is shown below.
@@ -52,7 +52,7 @@ We will provide advance warning of this backward incompatible change on the QIIM
 
 ## Registering an Action that Returns an Output Collection
 
-Returning an output collection works much the same as returning anything else in QIIME 2.
+Returning an output collection works much the same as returning anything else in `rachis`.
 Using the same example method as earlier, you register your return as a Collection of the type of Artifact you are returning.
 
 ```python
@@ -87,7 +87,7 @@ def example_function(int_list: int,
 ```
 
 In this instance, the value `ints` that is returned is a list, but it could also have been a dict.
-The actual QIIME 2 Result you get is a `ResultCollection` object which is essentially a wrapper around a dictionary.
+The actual `rachis` Result you get is a `ResultCollection` object which is essentially a wrapper around a dictionary.
 If the original return is a list, the `ResultCollection` uses the list indices as keys.
 
 ## Using Collections
@@ -106,7 +106,7 @@ De-facto collections of parameters and inputs may also be created on the CLI by 
 For example, the following will create a collection of foo.qza and bar.qza for the ints input.
 
 ```bash
-qiime plugin action --i-ints foo.qza --i-ints bar.qza
+rachis plugin action --i-ints foo.qza --i-ints bar.qza
 ```
 
 The collection will be loaded in the order the arguments are presented to the command line in so in this case `[foo, bar]` if ints wants a list or `{'0': foo, '1': bar}` if it wants a dict.
@@ -114,7 +114,7 @@ The collection will be loaded in the order the arguments are presented to the co
 You may also explicitly key the values as follows:
 
 ```bash
-qiime plugin action --i-ints foo:foo.qza --i-ints bar:bar.qza
+rachis plugin action --i-ints foo:foo.qza --i-ints bar:bar.qza
 ```
 
 As you might imagine, this would look like `{'foo': foo, 'bar': bar}` internally if ints wanted a dict.
@@ -122,8 +122,8 @@ If ints wanted a list, it would just strip the keys and be `[foo, bar]` again.
 
 ### Using Collections with the Python API
 
-When working through QIIME 2's Python API, you can pass in a list or a dict and it follows the same rules as the CLI.
-Internally QIIME 2 will turn it into the collection type it needs.
+When working through `rachis`'s Python API, you can pass in a list or a dict and it follows the same rules as the CLI.
+Internally `rachis` will turn it into the collection type it needs.
 If it needs a dict but you gave it a list it will use list indices as keys.
 If it needs a list but you gave it a dict, it will strip the keys and make a list of the values.
 
@@ -133,7 +133,7 @@ If it needs a list but you gave it a dict, it will strip the keys and make a lis
 The following content will be moved to the *Reference* chapter as API documentation.
 ```
 
-QIIME 2 outputs collections in the form of `ResultCollection` objects.
+`rachis` outputs collections in the form of `ResultCollection` objects.
 On the CLI, these objects are handled internally, but in the Python API they must be interacted with directly.
 Fortunately, these objects are very simple.
 

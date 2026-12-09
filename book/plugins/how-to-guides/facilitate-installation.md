@@ -2,9 +2,9 @@
 # Facilitating installation of your plugin for users
 
 (install-in-existing-distro)=
-## Installing your plugin on top of an existing QIIME 2 Distribution (recommended)
+## Installing your plugin on top of an existing `rachis` Distribution (recommended)
 
-The easiest way to instruct users to install your plugin in the context of an existing QIIME 2 Distribution is to create a conda environment file that they can use to install a specific distribution of QIIME 2 including your plugin, all while using a single command.
+The easiest way to instruct users to install your plugin in the context of an existing [`rachis`](https://rachis.org) Distribution is to create a conda environment file that they can use to install a specific distribution of [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) including your plugin, all while using a single command.
 
 In the top-level directory of your plugin, create the following directory:
 
@@ -30,15 +30,15 @@ dependencies:
 ```
 
 With the following terms defined:
-- `<target-epoch>`: the QIIME 2 epoch that your plugin should be installed under (e.g., `2026.1` or `2026.4`)
-- `<target-distribution>`: the QIIME 2 distribution that your plugin should be installed under (e.g., `qiime2` or `moshpit`)
+- `<target-epoch>`: the `rachis` epoch that your plugin should be installed under (e.g., `2026.1` or `2026.4`)
+- `<target-distribution>`: the `rachis` distribution that your plugin should be installed under (e.g., `qiime2` or `moshpit`)
 - `<package-name>`: your plugin's package name (e.g., `q2-dwq2`)
 - `<owner>`: the github organization your plugin is hosted under, or your personal github account name
 - `<repository-name>`: the name of your plugin repository on GitHub (this often will be the same as your plugin's package name, e.g., `q2-dwq2`)
 - `<target-branch>` (optional): the relevant branch that users should be utilizing to install your plugin - if not specified, this will default to your repository's *Default branch* (e.g., `main`). If you don't include this, you should leave off the `@` symbol following `.git`
 
 ``````{Note}
-In the examples provided in this guide, we utilize the `released` channel for our QIIME 2 packages (i.e. `packages.qiime2.org/qiime2/<target-epoch>/<target-distribution>/released`).
+In the examples provided in this guide, we utilize the `released` channel for our `rachis` packages (i.e. `packages.qiime2.org/qiime2/<target-epoch>/<target-distribution>/released`).
 If you are interested in creating and/or sharing instructions for installing a version of your plugin that relies on one of our development environments (meaning the current development cycle environment prior to an official release version), you'll want to target the `passed` channel of that particular distribution.
 Here's an example of what this channel might look like (as of June 2026, prior to the 2026.7 release):
 ```
@@ -155,7 +155,7 @@ dependencies:
 ```
 
 In this example, the plugin being developed (`q2-dwq2`) requires `q2-feature-table` and `q2-composition`, but we're assuming that it's not compatible with the entire qiime2 distribution.
-Because this plugin still requires a basic QIIME 2 environment, the `rachis-tiny` distribution will be installed from the first channel listed.
+Because this plugin still requires a basic `rachis` environment, the `rachis-tiny` distribution will be installed from the first channel listed.
 The `q2-feature-table` and `q2-composition` dependencies are not part of the `rachis-tiny` distribution however, but are a part of the qiime2 distribution.
 Therefore the second channel listed is the `qiime2` channel.
 We then list the dependencies as `rachis-tiny` (the `tiny` distribution) and then the two additional plugins.

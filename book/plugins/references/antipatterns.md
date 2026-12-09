@@ -7,15 +7,15 @@ This section documents common anti-patterns that we observe in plugin developmen
 Generally speaking, the things documented on this page lead to plugins that, for the most part, work.
 So why avoid them?
 
-The extra work of making your methods accessible through QIIME 2, including things like defining the artifact classes of your inputs and outputs, pays off in that you get things like cross-interface support and [Provenance Replay](https://doi.org/10.1371/journal.pcbi.1011676) for your methods for free.
+The extra work of making your methods accessible through [`rachis`](https://rachis.org), including things like defining the artifact classes of your inputs and outputs, pays off in that you get things like cross-interface support and [Provenance Replay](https://doi.org/10.1371/journal.pcbi.1011676) for your methods for free.
 You don't have to test these things: we promise they'll work (and if they don't there is probably a bug somewhere that is our responsibility to fix - please do let us know).
 If you find yourself feeling like you need to apply one of these anti-patterns in your plugin, feel free to reach out through the {{ developer_discussion }}.
 We'll help you figure out the QIIME-y way to achieve your goal.
 
 ```{warning}
-If you adopt the anti-patterns described on this page, the QIIME 2 framework developers explicitly provide no guarantee that your plugins will produce useful, replayable provenance, will be fully accessible (or even minimally functional) across the different interfaces that exist (e.g., Python and R APIs, command line interfaces, and graphical interfaces), or won't fail in other weird ways. We also provide no guarantee that these anti-patterns will continue to work with future versions of the QIIME 2 framework.
+If you adopt the anti-patterns described on this page, the [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) developers explicitly provide no guarantee that your plugins will produce useful, replayable provenance, will be fully accessible (or even minimally functional) across the different interfaces that exist (e.g., Python and R APIs, command line interfaces, and graphical interfaces), or won't fail in other weird ways. We also provide no guarantee that these anti-patterns will continue to work with future versions of `rachis`.
 
-If features such as access to your methods through different interfaces or their compatibility with Provenance Replay aren't a priority for your work (e.g., because you are prototyping, or because you have a provenance tracking mechanism external to QIIME 2), the extra effort required to build QIIME 2 plugins may not be worth it.
+If features such as access to your methods through different interfaces or their compatibility with Provenance Replay aren't a priority for your work (e.g., because you are prototyping, or because you have a provenance tracking mechanism external to `rachis`), the extra effort required to build `rachis` plugins may not be worth it.
 ```
 
 ## Providing input or output filepaths as parameters
@@ -63,22 +63,22 @@ plugin.methods.register_function(
 ```
 
 This approach circumvents the need to associate `an_input_filepath` and `an_output_filepath` with an artifact class (which may need to be defined, if it's a new type).
-This is convenient for the developer, and under some circumstances QIIME 2 will appear to work ok, but it's problematic for at least a couple of reasons.
+This is convenient for the developer, and under some circumstances `rachis` will appear to work ok, but it's problematic for at least a couple of reasons.
 
-First, some QIIME 2 interfaces (e.g., web-based interfaces, such as the QIIME 2 Galaxy interface) won't work correctly.
+First, some `rachis` interfaces (e.g., web-based interfaces, such as the `rachis` Galaxy interface) won't work correctly.
 The user would have to type the values for `an_input_filepath` and `an_output_filepath` in text fields, such as `C:\Path\to\my\input.txt` or `/path/to/my/input.txt`, not for example select paths on their system through a file upload/download dialog box, as they would most likely expect when providing files to or receiving files from a web server through their browser.
 They likely won't know path to type (it would have to be a file on the web server, since the `Action` only knows that this is a string, not that handling as a filepath is needed), and even if they managed to provide the correct input path, they wouldn't have access to the output that is created through the interface that they're interacting with, because it's just being written somewhere on the web server (which probably wouldn't even be allowed).
 Expecting arbitrary paths to the two Python `open` calls in this example to work on the server would be unreliable at best.
 In practice, this just won't work.
 
-Next, and more broadly problematic, the entries for `an_input_filepath` and `an_output_filepath` in QIIME 2's data provenance would simply be the paths that were provided when the action was called.
+Next, and more broadly problematic, the entries for `an_input_filepath` and `an_output_filepath` in `rachis`'s data provenance would simply be the paths that were provided when the action was called.
 This will result in incomplete data provenance for *all* downstream `Results`.
-There will be no UUID associated with `an_input_filepath` and `an_output_filepath` (so the data they contain couldn't be unambiguously identified by QIIME 2).
+There will be no UUID associated with `an_input_filepath` and `an_output_filepath` (so the data they contain couldn't be unambiguously identified by `rachis`).
 As a result, the entries in provenance will only be meaningful to provenance consumers (users or machines) that know how to interpret the paths (e.g., what computer the paths are relative to) and are confident that the files at those locations haven't changed since the action was run.
 
-All data that is provided as input to or generated as output from QIIME 2 `Action(s)` should be in the form of QIIME 2 Artifacts.
+All data that is provided as input to or generated as output from `rachis` `Action(s)` should be in the form of `rachis` Artifacts.
 This is essential for ensuring that workflows using your `Action(s)` will be fully reproducible, and that your plugin will be accessible to users with varying levels of computational expertise.
-These are two of the key benefits of making your methods accessible through QIIME 2 plugins, and are expectations of QIIME 2 users.
+These are two of the key benefits of making your methods accessible through `rachis` plugins, and are expectations of `rachis` users.
 The cost is going through the upfront work of associating inputs with artifact classes.
 
 (antipattern-skipping-validation)=
@@ -95,11 +95,11 @@ class MyNewFormat(model.TextFileFormat):
 ```
 
 This can lead to arbitrary input files being loaded into artifacts, even if they contain some errors or aren't even remotely the right type of data to be associated with an artifact class.
-QIIME 2 actions that use an artifact created with this format will assume that validation has already been performed to avoid costly validation processed being applied multiple times to the same data.
+`rachis` actions that use an artifact created with this format will assume that validation has already been performed to avoid costly validation processed being applied multiple times to the same data.
 Sometimes this will work fine, but sometimes it will crash and burn in the hands of your users.
 
-If a user provides invalid data that passes through one of these validators, in the best case QIIME 2 will crash, and most likely with an obscure error message since the `Action(s)` using the data aren't expecting errors in the data (since it has already gone through validation).
-That frustrates users who may walk away with a negative view of your plugin, or a negative view of QIIME 2 as a whole if they are not aware of the differece between QIIME 2 plugins and QIIME 2.
+If a user provides invalid data that passes through one of these validators, in the best case `rachis` will crash, and most likely with an obscure error message since the `Action(s)` using the data aren't expecting errors in the data (since it has already gone through validation).
+That frustrates users who may walk away with a negative view of your plugin, or a negative view of [QIIME 2](https://qiime2.org), [MOSHPIT](https://moshpit.qiime2.org), or `rachis` as a whole if they are not aware of the difference between a plugin and the framework it builds on.
 That's bad for everyone.
 Consider how often you go back to use software (e.g., a phone app) that you tried and decided was buggy.
 
@@ -111,7 +111,7 @@ If this is something you'll use only in your own work, and you know the input is
 However if you're planning to distribute your plugin to users, you'll never know where their data is coming from.
 Performing input validation can save you and your users lots of time and frustration.
 
-If you're skipping validation to reduce run time, you should instead consider allowing for different levels of validation, which is built into QIIME 2's format validation process.
+If you're skipping validation to reduce run time, you should instead consider allowing for different levels of validation, which is built into `rachis`'s format validation process.
 You can read about how to use this in [](howto-format-validation-levels).
 But be aware that validation that is too minimal can lead to all of the same problems as no validation at all.
 

@@ -18,7 +18,7 @@ The code that I wrote for this section can be found here: {{ dwq2_integrate_meta
 
 ## The input metadata
 
-In this example, the reference metadata will be a QIIME 2 metadata file that has reference sequence ids as its identifiers, and some number of additional columns containing the actual metadata.
+In this example, the reference metadata will be a [`rachis`](https://rachis.org) metadata file that has reference sequence ids as its identifiers, and some number of additional columns containing the actual metadata.
 For example, the tab-separated text (`.tsv`) metadata file could look like:
 
 ```text
@@ -31,7 +31,7 @@ ref-seq3	Bacteria	Actinomycetota	Cryptosporangium	arvum
 This metadata file will be passed into `tabulate_las_results` along with the `LocalAlignmentSearchResults` artifact that it already takes.
 
 ```{note}
-By convention in QIIME 2, all relevant identifiers (in our case, those that could be present in the `LocalAlignmentSearchResults` artifact) should be represented in the metadata, or an error should be raised.
+By convention in [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis), all relevant identifiers (in our case, those that could be present in the `LocalAlignmentSearchResults` artifact) should be represented in the metadata, or an error should be raised.
 However, "extra" identifiers in the metadata that do not show up in the corresponding artifacts (again, the `LocalAlignmentSearchResults` in this example) are allowed.
 
 The goal of this convention is that we want to facilitate users maintaining only a single metadata file.
@@ -94,7 +94,7 @@ This looks like a lot, but it's really a few simple actions.
 1. First, convert the `qiime2.Metadata` object to a `pd.DataFrame` using the built-in method on `qiime2.Metadata`.
 1. Then, remove the index from `hits` to prepare it for a `pd.merge` operation.
 1. Next, cache the metadata's index name because - importantly - we don't know exactly what this index name will be.
-   The QIIME 2 metadata format allows for a few available options, including `id`, `sample-id`, `feature-id`, and several others, and we don't want to restrict a user to providing any specific one of these.
+   The `rachis` metadata format allows for a few available options, including `id`, `sample-id`, `feature-id`, and several others, and we don't want to restrict a user to providing any specific one of these.
    We also cache the list of metadata columns, and remove the index to prepare it for the `pd.merge` operation with `hits`.
    Remember that we also don't know what metadata columns the user will provide, and in this example we're not putting any restrictions on this.
 1. Then, we confirm that all ids that are represented in `hits` are present in `reference_metadata`, and we throw an informative error message if any are missing.
@@ -140,7 +140,7 @@ _tabulate_las_parameter_descriptions = {
 Recall that we reuse these dictionaries when we register `search-and-summarize`, so we only need to add this parameter and description in this one place.
 
 At this point, you should be ready to use this new functionality with your plugin.
-Open a terminal in a environment where your implementation of `q2-dwq2` is installed, run `qiime dev refresh-cache`, and you should see the new parameter in calls to `qiime dwq2 tabulate-las-results --help` and `qiime dwq2 search-and-summarize --help`.
+Open a terminal in a environment where your implementation of `q2-dwq2` is installed, run `rachis dev refresh-cache`, and you should see the new parameter in calls to `rachis dwq2 tabulate-las-results --help` and `rachis dwq2 search-and-summarize --help`.
 
 ## Add unit tests and update the `search-and-summarize` usage example
 

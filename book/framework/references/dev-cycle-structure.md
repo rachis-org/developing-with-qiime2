@@ -1,12 +1,13 @@
-# QIIME 2 Development and Release Cycle Structure
+(dev-cycle-structure)=
+# `rachis` Development and Release Cycle Structure
 
-In the sections below, we will go through the development cycle structure and release process for QIIME 2.
+In the sections below, we will go through the development cycle structure and release process for [`rachis`](https://rachis.org).
 The aim is to provide insight into our structure for other research software engineering teams that may want to utilize any/all of these processes, as well as to assist our community developers in knowing what timeline/deadlines they should be aware of within each development/release cycle.
 If you have any questions on this process, please don't hesitate to reach out on our user forum under the [Developer Discussion](https://forum.qiime2.org/c/dev-discussion) category!
 
-## QIIME 2 Release Cycle Structure
+## `rachis` Release Cycle Structure
 
-As of 2025.4, QIIME 2 Distributions releases occur as follows:
+As of 2025.4, [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) distribution releases occur as follows:
  - bi-annual full releases, on the first Wednesday of April and October, and
  - bi-annual feature releases, on the first Wednesday of January and July.
 
@@ -17,9 +18,9 @@ These feature releases contain all development work that has taken place over th
 This allows users access to additional new features or updates we weren’t able to complete in the previous full release, while ensuring that developers still know what to expect in terms of environment solvability.
 
 Once a feature release has been announced, we will subsequently finalize any first order dependency changes that may be required (or desired) for the next full release.
-The next month is spent integrating and testing these dependency updates to ensure compatibility within each relevant QIIME 2 distribution.
+The next month is spent integrating and testing these dependency updates to ensure compatibility within each relevant `rachis` distribution.
 At the end of this month (2 months prior to the next full release), the list of dependency updates within each distribution will be announced and no further dependency updates will be made in the final two months of the development epoch.
-This allows our development community enough time to make any requisite changes to their plugins in order to remain compatible with a QIIME 2 distribution.
+This allows our development community enough time to make any requisite changes to their plugins in order to remain compatible with a `rachis` distribution.
 
 The important dates mentioned above within each development cycle are as follows:
  - Immediately following each feature release (Jan/July) we will decide what (if any) external dependency versions we will be updating for the upcoming full release (i.e. bumping python/pandas/etc, removing/adding any deps).
@@ -52,15 +53,15 @@ The following diagram outlines relevant timepoints between each release, with te
 :width: 300
 ```
 
-- `20XX.FULL`: The most current, (full) released version of QIIME 2.
-- `20XX.FEAT`: The most current, (feature) released version of QIIME 2.
-- `20XX.FULL+1`: The upcoming (full) release version for QIIME 2.
+- `20XX.FULL`: The most current, (full) released version of `rachis`.
+- `20XX.FEAT`: The most current, (feature) released version of `rachis`.
+- `20XX.FULL+1`: The upcoming (full) release version for `rachis`.
 - `'Approved but Unscheduled' Project Board`: One of the QIIME 2 Github Project Boards, used to store issues/pull requests that we think are good ideas, but don't have the immediate bandwidth to address.
-- `External dependency version changes`: Any changes to the external (non-QIIME 2) dependencies within any of our Distributions. These changes include bumping a dependency's version to either a newer/older pin, or removing/adding dependencies.
-- `Development cycle environment files`: These can be found under the QIIME 2 Distributions repository under `20XX.REL+1/<distro>/passed/` (with `<distro>` being each QIIME 2 Distribution), and reflect our current development cycle (i.e. non-release versioned) environment files.
-- `Repository freeze`: All plugin repositories within any QIIME 2 Distribution will not commit any code changes to the main branch from the Friday prior to the scheduled release date until the `20XX.REL+1` announcement goes live on the user forum.
+- `External dependency version changes`: Any changes to the external (non-`rachis`) dependencies within any of our Distributions. These changes include bumping a dependency's version to either a newer/older pin, or removing/adding dependencies.
+- `Development cycle environment files`: These can be found under the QIIME 2 Distributions repository under `20XX.REL+1/<distro>/passed/` (with `<distro>` being each `rachis` distribution), and reflect our current development cycle (i.e. non-release versioned) environment files.
+- `Repository freeze`: All plugin repositories within any `rachis` distribution will not commit any code changes to the main branch from the Friday prior to the scheduled release date until the `20XX.REL+1` announcement goes live on the user forum.
 
-## QIIME 2 Development Cycle Structure
+## `rachis` Development Cycle Structure
 
 Our current development cycle structure aims to strike a balance between completing our team's grant funded deliverables and managing new/ongoing community contributions.
 We have several project boards within the QIIME 2 Github Organization that aid in this, which we will outline below.
@@ -74,7 +75,7 @@ We have several project boards within the QIIME 2 Github Organization that aid i
 - This project board is for issues or pull requests that contain improvements or new feature requests that we've approved conceptually, but that we don't currently have the bandwidth and/or funding to support work on. We will review this board at the beginning and middle of each development cycle (specific dates listed in the release cycle diagram above) as we are sorting through what each team member should be prioritizing for the upcoming release, and will move things from this board to the current release project board as we have time/funding.
 
 **Current Dev Cycle Project Board (20XX.REL+1)**
-- This project board is where we track all issues and pull requests that we aim to complete within the current *development* cycle (i.e. the *next* release of QIIME 2). This view of the board shows the following:
+- This project board is where we track all issues and pull requests that we aim to complete within the current *development* cycle (i.e. the *next* release of `rachis`). This view of the board shows the following:
   - **Backlog**: Items that haven't been picked up by a developer yet.
   - **In Development**: Items that are currently in progress (i.e. someone on our team is actively working on them).
   - **Needs Review**: Items that require a code review before they can be merged.
@@ -87,7 +88,7 @@ We have several project boards within the QIIME 2 Github Organization that aid i
 - This view of our current dev cycle project board shows which developer on our team is assigned to particular issues and/or pull requests, along with the type of project these assignments fall under. We do a weekly review of each team member's assignments, provide additional tasks to everyone as needed (capping anyone's current workload at ten assignments at any given time). Assignments can fall under the following project types:
   - **Urgent**: This is something that requires immediate attention (typically a bug that will warrant a patch release).
   - **Funded Objective**: This is something that is required for our current grant deliverables, and must be completed within the designated time frame.
-  - **Maintenance**: This is something that is required for general software upkeep within the QIIME 2 ecosystem. Examples of this include documentation updates, changes to our packaging infrastructure, and general code updates related to deprecated dependency versions/actions/etc.
+  - **Maintenance**: This is something that is required for general software upkeep within the `rachis` ecosystem. Examples of this include documentation updates, changes to our packaging infrastructure, and general code updates related to deprecated dependency versions/actions/etc.
   - **Weekly**: This is something that doesn't fall in any of the categories above, but will be assigned to someone on our team as a weekly round-robin task. This is typically where our community contributions/requests will be managed on a more regular basis, so that we can continue integrating helpful ideas/features/requests from our developer community!
 
 We hope this helps provide more insight into what's happening behind the scenes, and can help each of you to better understand what we're prioritizing and currently working on.

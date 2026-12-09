@@ -1,8 +1,8 @@
 (share-on-github)=
 # Distribute plugins on GitHub
 
-GitHub is a straight-forward way to share your QIIME 2 plugin.
-This tutorial will walk you through creating a QIIME 2 plugin from template, and then sharing it with installation instructions on GitHub.
+GitHub is a straight-forward way to share your [`rachis`](https://rachis.org) plugin.
+This tutorial will walk you through creating a [`rachis`](https://news.rachis.org/en/latest/glossary/#term-rachis) plugin from template, and then sharing it with installation instructions on GitHub.
 
 This tutorial assumes that you have `git` and the [GitHub command line interface](https://cli.github.com/) installed on your computer.
 If you don't have these installed, do that now using the GitHub command line interface [installation instructions](https://github.com/cli/cli#installation), which should install `git` if you don't already have it installed.
@@ -16,7 +16,7 @@ The GitHub command line interface is used here as it's easier to document and te
 
 Create a new template plugin, according to the instructions in [](plugin-from-template).
 Pay attention to the question about the "target distribution" - this enables templating of installation instructions and test machinery against the distribution of your choice.
-For example, if you want your plugin to expand upon the `amplicon` distribution, this is where you indicate that.
+For example, if you want your plugin to expand upon the `qiime2` distribution, this is where you indicate that.
 
 After completing those steps, return to this page.
 

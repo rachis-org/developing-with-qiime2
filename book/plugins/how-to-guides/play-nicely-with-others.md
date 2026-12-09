@@ -2,14 +2,14 @@
 # How to play nicely with other plugins
 
 There are several namespace considerations to keep in mind when developing
-QIIME 2 {term}`plugins <Plugin>` or {term}`actions <Action>`.
+[`rachis`](https://rachis.org) {term}`plugins <Plugin>` or {term}`actions <Action>`.
 
 - {term}`Plugin` names are unique, and collisions are not tolerated by the framework.
   This means if you want to name your plugin ``dada2``, users will not be able to have your plugin **and** the [DADA2](https://github.com/qiime2/q2-dada2) plugin installed in the same {term}`deployment` at the same time.
 - {term}`Action` names are **not** globally unique, but rather are namespaced within a plugin's domain.
 - {term}`Semantic types <Semantic Type>`, {term}`artifact classes <artifact class>`, {term}`formats <Format>`, and {term}`transformers <Transformer>` are registered globally, like plugins, again, if you choose to use an existing name, this will prevent users from deploying both offending plugins concurrently.
 
-There are a few strategies the QIIME 2 developers have employed to work within
+There are a few strategies we have employed to work within
 these limits:
 
 - Most {term}`semantic types <semantic type>`, {term}`artifact classes <artifact class>`, {term}`formats <Format>`, and {term}`transformers <Transformer>` are registered in a single {term}`plugin`: [q2-types](https://github.com/qiime2/q2-types).
